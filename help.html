@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>วิธีติดตั้ง Let's Roll</title>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Mali:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2140;--mute:#646d8f;--line:#e2e7f7;--sky:#4a74ff;--sun:#ffd23f;--red:#d93a4a;--bg:#f3f6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Anuphan,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+h1{font:700 28px Mali,sans-serif;margin:6px 0 2px}h1 span{color:var(--red)}
+.sub{color:var(--mute);margin:0 0 18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.tabs button{min-height:52px;border-radius:16px;border:2px solid var(--line);background:#fff;font:700 17px Anuphan,sans-serif;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li{background:#fff;border-radius:20px;padding:14px 16px 14px 62px;position:relative;box-shadow:0 2px 0 var(--line)}
+li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font:700 18px Mali,sans-serif}
+ol{counter-reset:s}
+li b{display:block;font-size:18px}li small{color:var(--mute);display:block;margin-top:2px}
+.k{display:inline-block;min-width:28px;padding:0 8px;border:2px solid var(--line);border-radius:8px;background:#f7f8fc;font-weight:700;text-align:center}
+.go{display:block;text-align:center;margin:18px 0;padding:16px;border-radius:18px;background:var(--red);color:#fff;font:700 20px Mali,sans-serif;text-decoration:none}
+.note{background:#fff7d6;border-radius:16px;padding:12px 14px;margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Let's <span>Roll</span> 🚗</h1>
+<p class="sub">แอปเรียกรถของบ้านเรา — ทำตามทีละข้อได้เลย</p>
+<div class="tabs"><button type="button" data-os="android" aria-pressed="true">Android</button><button type="button" data-os="ios" aria-pressed="false">iPhone</button></div>
+
+<ol id="android">
+<li><b>เปิดใน Chrome</b>ถ้าลิงก์เปิดอยู่ใน LINE ให้กด <span class="k">⋮</span> มุมขวาบน แล้วเลือก <b style="display:inline">เปิดในเบราว์เซอร์อื่น</b> หรือ <b style="display:inline">Chrome</b></li>
+<li><b>ติดตั้งแอป</b>ใน Chrome กด <span class="k">⋮</span> มุมขวาบน → <b style="display:inline">ติดตั้งแอป</b> (หรือ <b style="display:inline">เพิ่มไปยังหน้าจอหลัก</b>) → กด <b style="display:inline">ติดตั้ง</b><small>ถ้ามีป้ายขึ้นมาว่า “ติดตั้ง Let's Roll” กดได้เลยเหมือนกัน</small></li>
+<li><b>เปิดจากหน้าจอหลัก</b>หาไอคอน Let's Roll บนหน้าจอมือถือ แล้วแตะเปิด</li>
+<li><b>พิมพ์อีเมลของตัวเอง</b>แล้วกดปุ่มสีเหลือง <b style="display:inline">เข้า</b><small>ไม่ต้องใช้รหัส ไม่ต้องใช้รหัสผ่าน</small></li>
+<li><b>เลือกภาษาไทย</b>กดปุ่ม <span class="k">ไทย</span> ด้านบน</li>
+</ol>
+
+<ol id="ios" hidden>
+<li><b>เปิดใน Safari</b>ถ้าลิงก์เปิดอยู่ใน LINE ให้กด <span class="k">⋯</span> แล้วเลือก <b style="display:inline">เปิดใน Safari</b></li>
+<li><b>เพิ่มไปยังหน้าจอโฮม</b>กดปุ่มแชร์ <span class="k">↑</span> ด้านล่าง → เลื่อนลง → <b style="display:inline">เพิ่มไปยังหน้าจอโฮม</b> → <b style="display:inline">เพิ่ม</b></li>
+<li><b>เปิดจากหน้าจอโฮม</b>แตะไอคอน Let's Roll</li>
+<li><b>พิมพ์อีเมลของตัวเอง</b>แล้วกดปุ่มสีเหลือง <b style="display:inline">เข้า</b></li>
+<li><b>เลือกภาษาไทย</b>กดปุ่ม <span class="k">ไทย</span> ด้านบน</li>
+</ol>
+
+<a class="go" href="/">👉 เปิดแอป Let's Roll</a>
+
+<div class="note"><b>ใช้ทำอะไรได้บ้าง</b><br>จองรถ: เลือกเวลา พิมพ์ที่ที่จะไป แล้วกด Let's Roll!<br>ดูงานของแต่ละวัน: แตะวันที่ในปฏิทิน<br>ติดตรงไหน แคปหน้าจอส่งใน LINE ได้เลย 💛</div>
+</main>
+<script>
+document.querySelectorAll("[data-os]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-os]").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("android").hidden=b.dataset.os!=="android";document.getElementById("ios").hidden=b.dataset.os!=="ios"});
+if(/iPhone|iPad/.test(navigator.userAgent))document.querySelector('[data-os=ios]').click();
+</script>
+</body>
+</html>
