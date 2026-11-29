@@ -289,6 +289,15 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 .rmi .r button{min-height:44px;padding:0 14px;border-radius:12px;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .rmi .r .ok{background:var(--red);border-color:var(--red);color:#fff}
 .pendtag{grid-column:1/-1;font-size:13px;font-weight:700;color:#b06d00;background:light-dark(#fff1c2,#3a3110);border-radius:10px;padding:4px 8px}
+.dsum{display:grid;gap:12px}.dsum .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dsum .top h2{margin:0;font-size:21px}.dsum .big{font:800 30px Mali,sans-serif;color:var(--ink);text-align:right;line-height:1}.dsum .big small{display:block;font:600 12px Anuphan,sans-serif;color:var(--mute);margin-top:4px}
+.dsum .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dsum .kpis div{background:var(--sky2);border-radius:14px;padding:8px 10px}.dsum .kpis b{display:block;font:800 18px Mali,sans-serif}.dsum .kpis small{color:var(--mute);font-size:12px}
+.dsum ol.stops{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.dsum ol.stops li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:start;padding:7px 0;border-top:1px dashed var(--line)}
+.dsum ol.stops li:first-child{border-top:0}.dsum ol.stops .n{width:24px;height:24px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font:800 12px Anuphan,sans-serif}
+.dsum ol.stops li:last-child .n{background:var(--red)}.dsum ol.stops small{display:block;color:var(--mute);font-size:12.5px}.dsum ol.stops .t{font-weight:700;white-space:nowrap}
+.dsum .bill{display:grid;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.dsum .bill div{display:flex;justify-content:space-between;gap:8px;padding:7px 12px;border-top:1px solid var(--line)}.dsum .bill div:first-child{border-top:0}
+.dsum .bill .tt{background:light-dark(#fff7d6,#2a2614);font-weight:800}.dsum .sec{font-weight:800;font-size:15px;margin:0}
 .ql{display:grid;gap:10px}.ql .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .ql label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .ql input{width:100%;min-width:0;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
@@ -399,6 +408,7 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
     <p class="status" id="fStatus" role="status"></p>
   </section>
   <section class="card rmp" id="rmPanel" hidden></section>
+  <section class="card dsum" id="daySum" hidden></section>
   <section class="card" id="ticket" aria-live="polite"></section>
   <section class="card" id="hoursDay" hidden></section>
   <section class="card" id="quickLog" hidden></section>
@@ -781,6 +791,28 @@ document.addEventListener("click",async e=>{const ok=e.target.closest("[data-rmo
   if(kp){const p=rmCache[+kp.dataset.rmk];if(p)await rmKeep(p.kind,p.loc)}});
 setInterval(()=>{document.querySelectorAll("[data-since]").forEach(el=>{const v=el.dataset.since,b=el.querySelector("b");if(!b)return;
   const m=v[0]==="@"?Math.max(0,Math.round((Date.now()-new Date(v.slice(1)))/60000)):sinceMins(...v.split("|"));b.textContent=fmtDur(m)})},20000);
+function trailSvg(ps){if(ps.length<2)return"";const la=ps.map(p=>p.lat),ln=ps.map(p=>p.lng),x0=Math.min(...ln),x1=Math.max(...ln),y0=Math.min(...la),y1=Math.max(...la),W=320,H=120,pd=16,sp=Math.max(x1-x0,y1-y0,0.002);
+  const X=v=>pd+(v.lng-x0+(sp-(x1-x0))/2)/sp*(W-2*pd),Y=v=>H-pd-(v.lat-y0+(sp-(y1-y0))/2)/sp*(H-2*pd);
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:var(--card);border-radius:14px;border:1px solid var(--line)" role="img" aria-label="Route"><polyline points="${ps.map(p=>X(p).toFixed(1)+","+Y(p).toFixed(1)).join(" ")}" fill="none" stroke="#ff7a45" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>${ps.map((p,i)=>`<circle cx="${X(p).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="10" fill="${i===ps.length-1?"#d93a4a":"#4a74ff"}"/><text x="${X(p).toFixed(1)}" y="${(Y(p)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${i+1}</text>`).join("")}</svg>`}
+function renderDaySum(){const el=$("daySum");if(!el)return;if(!db||!(isAdult||!fam())){el.hidden=true;return}const th=isTh(),k=sel,rate=+pay.rate||0;
+  const pins=Object.values(visits).filter(v=>v.date===k).sort((a,b)=>(a.at||"").localeCompare(b.at||"")),legs=(hours[k]||{}).legs||[],ex=((hours[k]||{}).expenses||[]).filter(x=>+x.amount),t=trips[k];
+  if(!pins.length&&!legs.length&&!ex.length&&!t){el.hidden=true;return}el.hidden=false;
+  const mins=dayMins(k),drive=mins/60*rate,exT=ex.reduce((a,x)=>a+(+x.amount||0),0),tot=drive+exT,km=legs.reduce((a,g)=>a+(+g.km||0),0);
+  const tm=iso=>new Date(iso).toLocaleTimeString(th?"th-TH":"en-GB",{hour:"2-digit",minute:"2-digit"}),dmin=(a,b)=>Math.max(0,Math.round((new Date(b)-new Date(a))/60000));
+  const isToday=k===ymd(new Date());
+  const stayTot=pins.reduce((a,v,i)=>{const end=v.leftAt||pins[i+1]?.at||(isToday?new Date().toISOString():null);return a+(end?dmin(v.at,end):0)},0);
+  const route=pins.length?pins.map(v=>v.name||(th?"หมุด":"Pin")).join(" → "):(t?.stops||[]).map(x=>x.pid&&places[x.pid]?(th?places[x.pid].nameTh||places[x.pid].name:places[x.pid].name):(x.en||x.th||"")).filter(Boolean).join(" → ");
+  const c=v=>v.lat+","+v.lng,rt=pins.length>1?`https://www.google.com/maps/dir/?api=1&origin=${c(pins[0])}&destination=${c(pins.at(-1))}${pins.length>2?"&waypoints="+pins.slice(1,-1).slice(0,9).map(c).join("|"):""}`:"";
+  el.innerHTML=`<div class="top"><div><h2>📅 ${esc(fmtDay(k,th,{weekday:"long",day:"numeric",month:"short"}))}</h2>${route?`<div style="color:var(--mute);font-size:14px;margin-top:2px">${esc(route)}</div>`:""}</div>
+    <div class="big">${baht(tot)}<small>${th?"รวมวันนี้":"day total"}</small></div></div>
+   <div class="kpis"><div><b>${fmtDur(mins)}</b><small>${th?"ชั่วโมงขับ":"driving"}</small></div><div><b>${pins.length}</b><small>${th?"จุดแวะ":"stops"}${stayTot?` · ${fmtDur(stayTot)}`:""}</small></div><div><b>${km?km+" km":baht(exT)}</b><small>${km?(th?"ระยะทาง":"distance"):(th?"ค่าใช้จ่าย":"expenses")}</small></div></div>
+   ${pins.length?`<p class="sec">🗺 ${th?"เส้นทาง":"Route"}${rt?` <a href="${rt}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600">${th?"เปิดแผนที่":"open map"} ↗</a>`:""}</p>${trailSvg(pins)}
+    <ol class="stops">${pins.map((v,i)=>{const end=v.leftAt||pins[i+1]?.at,live=!end&&isToday,st=end?dmin(v.at,end):live?dmin(v.at,new Date().toISOString()):0;
+      return `<li><span class="n">${i+1}</span><span><b>${esc(v.name||(th?"หมุดที่ปัก":"Dropped pin"))}</b><small>${tm(v.at)}${v.leftAt?" – "+tm(v.leftAt):""}${v.by?" · "+esc(v.by):""}</small></span><span class="t"${live?` data-since="@${esc(v.at)}"`:""}>${live?"🟢 ":"🕒 "}<b>${end||live?fmtDur(st):"—"}</b></span></li>`}).join("")}</ol>`:""}
+   <p class="sec">💰 ${th?"ค่าใช้จ่ายวันนี้":"What it cost"}</p>
+   <div class="bill">${legs.length?`<div><span>🚗 ${th?"ขับรถ":"Driving"} ${legs.map(g=>esc(g.out||"?")+"–"+esc(g.back||"…")).join(", ")}<br><small style="color:var(--mute)">${fmtDur(mins)} × ${baht(rate)}/hr</small></span><b>${baht(drive)}</b></div>`:""}
+    ${ex.map(x=>`<div><span>⛽ ${esc(x.label||(th?"ค่าใช้จ่าย":"Expense"))}${x.receipt?` <a href="${esc(x.receipt)}" target="_blank" rel="noopener">🧾</a>`:""}</span><b>${baht(+x.amount)}</b></div>`).join("")}
+    <div class="tt"><span>${th?"รวมทั้งวัน":"Total for the day"}</span><span>${baht(tot)}</span></div></div>`}
 let qlPhoto="";
 const me=()=>{const m=window.lrMember;return m&&m.role!=="owner"&&m.role!=="buddy"?{name:m.name||String(m.email||"").split("@")[0],email:m.email||""}:null};
 const forName=k=>trips[k]?.bookedBy?.name||"";
@@ -934,7 +966,7 @@ $("veil").addEventListener("click",async e=>{if(e.target===$("veil"))return clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetOpen)closeSheet()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-al]");if(!b||!db)return;
   try{if(b.dataset.al==="coming")await db.doc("alerts/current").update({status:"coming"});else await db.doc("alerts/current").update({active:false})}catch(err){}});
-function render(){renderBal();renderRm();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderTicket();renderUpcoming();renderPlaces();if(!$("dropBox").contains(document.activeElement))renderDrop()}
+function render(){renderBal();renderRm();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderDaySum();renderTicket();renderUpcoming();renderPlaces();if(!$("dropBox").contains(document.activeElement))renderDrop()}
 
 /* ---------- translation ---------- */
 async function translate(names,note){const fb={stops:names.map(()=>""),note:""};if(!sample||(!names.some(Boolean)&&!note))return fb;
@@ -1095,10 +1127,10 @@ render();
     ()=>{clearTimeout(timer);$("conn").textContent=L().late});
   db.doc("settings/buddy").onSnapshot(d=>{buddyPin=d.exists&&d.data().pin?String(d.data().pin):null},()=>{});
   if(window.lrLine)db.collection("linefollowers").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.userId)o[x.id]=v});lineFollowers=o;if(sheetOpen&&sheetKind==="send"&&editContact)renderSheet()},()=>{});
-  db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visits=o;renderRm();renderHead();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
+  db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visits=o;renderRm();renderHead();renderDaySum();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
   db.collection("notes").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});notes=o;if(!document.activeElement||document.activeElement.id!=="nText")renderNotes()},()=>{});
-  db.doc("settings/pay").onSnapshot(d=>{pay=d.exists?Object.assign({rate:200,kitty:[]},d.data()):{rate:200,kitty:[]};renderPay();renderBal();renderRm()},()=>{});
-  db.collection("hours").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&(v.legs||v.expenses))o[x.id]=v});hours=o;renderHoursDay();renderHoursSum();renderPay();renderBal();renderRm()},()=>{});
+  db.doc("settings/pay").onSnapshot(d=>{pay=d.exists?Object.assign({rate:200,kitty:[]},d.data()):{rate:200,kitty:[]};renderPay();renderBal();renderRm();renderDaySum()},()=>{});
+  db.collection("hours").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&(v.legs||v.expenses))o[x.id]=v});hours=o;renderHoursDay();renderHoursSum();renderPay();renderBal();renderRm();renderDaySum()},()=>{});
   db.collection("contacts").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.name)o[x.id]=v});contacts=o;if(sheetOpen&&sheetKind==="send")renderSheet()},()=>{});
   db.collection("items").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.name)o[x.id]=v});customItems=o;if(sheetOpen&&sheetKind==="bring")rerenderBring()},()=>{});
   db.doc("settings/items").onSnapshot(d=>{hiddenItems=d.exists&&Array.isArray(d.data().hidden)?d.data().hidden:[];if(sheetOpen&&sheetKind==="bring")rerenderBring()},()=>{});
