@@ -113,8 +113,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .when span{color:var(--mute)}
 .long{display:inline-block;background:var(--sun);color:#3b2b00;font-weight:600;font-size:14px;padding:3px 10px;border-radius:8px}
 ol.stops{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.stops li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:18px;background:var(--sky2)}
-.stops .bdg{width:52px;height:52px;font-size:17px}.stops .bdg.slab b{font-size:19px}.stops .bdg small{font-size:6px}
+.stops li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--sky2)}
+.stops li .addr,.stops li .tip,.stops li .full,.stops li .mapbtn,.stops li .sph{grid-column:1/-1}
+.stops li .addr{font-size:16px;line-height:1.45;overflow-wrap:anywhere;background:var(--card);border-radius:12px;padding:8px 10px}
+.stops li .tip{font-weight:700}.stops li .mapbtn{min-height:50px;font-size:17px;display:grid;place-items:center;width:100%}
+.stops .bdg{width:48px;height:48px;font-size:16px}.stops .bdg.slab b{font-size:19px}.stops .bdg small{font-size:6px}
 .stops .nm{font-weight:600;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.stops .sub{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
 .pimg{grid-column:1/-1;width:100%;max-height:220px;object-fit:cover;border-radius:14px}
 .tel{color:var(--sky);font-weight:600;text-decoration:none;font-size:15px}
@@ -298,6 +301,10 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 .dsum ol.stops li:last-child .n{background:var(--red)}.dsum ol.stops small{display:block;color:var(--mute);font-size:12.5px}.dsum ol.stops .t{font-weight:700;white-space:nowrap}
 .dsum .bill{display:grid;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.dsum .bill div{display:flex;justify-content:space-between;gap:8px;padding:7px 12px;border-top:1px solid var(--line)}.dsum .bill div:first-child{border-top:0}
 .dsum .bill .tt{background:light-dark(#fff7d6,#2a2614);font-weight:800}.dsum .sec{font-weight:800;font-size:15px;margin:0}
+.pchips{display:flex;gap:6px;flex-wrap:wrap}.pchip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:light-dark(#efe6ff,#2a2140);font-size:14px;font-weight:600;border:0;color:var(--ink);cursor:pointer}
+.pchip.on{background:#7b4dff;color:#fff}.pchip .x{font-weight:800;color:var(--red);margin-left:2px}
+.padd{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;gap:6px}.padd input{min-width:0;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.ph{display:grid;gap:6px}.ph .row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 10px;border-radius:12px;background:var(--sky2)}.ph small{color:var(--mute)}
 .ql{display:grid;gap:10px}.ql .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .ql label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .ql input{width:100%;min-width:0;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
@@ -413,6 +420,7 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
   <section class="card" id="hoursDay" hidden></section>
   <section class="card" id="quickLog" hidden></section>
   <section class="card" id="dropBox" hidden></section>
+  <section class="card" id="prodBox" hidden></section>
   <section><h3 id="upTitle">Coming up</h3><div class="list" id="upcoming"></div></section>
   <section class="hsum" id="hoursSum" hidden></section>
   <section class="pay" id="paySum" hidden></section>
@@ -520,7 +528,8 @@ function stopHtml(s,i,th){const p=s.pid&&places[s.pid];
   let main=th?(s.labelTh||s.label||s.th||s.en):(s.label||s.en),sub=s.label?(th?(s.th||s.en):s.en):(th?(s.th&&s.th!==s.en?s.en:""):(s.th&&s.th!==s.en?s.th:""));
   if(isUrl(main))main=th?"ลิงก์แผนที่":"Map link";
   const tel=p&&p.phone?`<div><a class="tel" href="tel:${esc(p.phone.replace(/[^0-9+]/g,""))}">☎ ${esc(p.phone)}</a></div>`:"";
-  return `<li>${badge(p,s.label||(i+1)+"")}<div><div class="nm">${i+1}. ${esc(main)}</div>${sub&&!isUrl(sub)?`<div class="sub">${esc(sub)}</div>`:""}${p&&p.tip?`<div><b>★ ${esc(th?(p.tipTh||p.tip):p.tip)}</b></div>`:""}${tel}</div><a class="btn" href="${esc(mapLink(s.link||s.en))}" target="_blank" rel="noopener">${L().map}</a>${p&&okImg(p.photo)?`<details class="sph"><summary>📷 ${th?"ดูรูปทางเข้า":"Entrance photo"}</summary><img class="pimg" src="${esc(p.photo)}" alt=""></details>`:""}</li>`}
+  const addr=p?(th?(p.addressTh||p.address):(p.address||p.addressTh)):"";
+  return `<li>${badge(p,s.label||(i+1)+"")}<div class="nm">${i+1}. ${esc(main)}${sub&&!isUrl(sub)?`<div class="sub">${esc(sub)}</div>`:""}</div>${addr&&!isUrl(addr)?`<div class="addr">📍 ${esc(addr)}</div>`:""}${p&&p.tip?`<div class="tip">★ ${esc(th?(p.tipTh||p.tip):p.tip)}</div>`:""}${tel?`<div class="full">${tel}</div>`:""}<a class="btn mapbtn" href="${esc(mapLink(s.link||s.en))}" target="_blank" rel="noopener">🗺 ${L().map}</a>${p&&okImg(p.photo)?`<details class="sph"><summary>📷 ${th?"ดูรูปทางเข้า":"Entrance photo"}</summary><img class="pimg" src="${esc(p.photo)}" alt=""></details>`:""}</li>`}
 function renderTicket(){const t=trips[sel],l=L(),th=isTh(),bud=!fam(),el=$("ticket");
   if(fam()&&!$("planner").hidden){el.hidden=true;return}el.hidden=false;
   const head=`<div class="thead"><h2>${esc(fmtDay(sel,th,{weekday:"long",day:"numeric",month:"long"}))}</h2>${t?(t.status==="accepted"?`<span class="stamp${stampAnim?" anim":""}">${l.stamp}</span>`:`<span class="pill ${esc(t.date<ymd(new Date())&&(t.status==="accepted"||t.status==="pending")?"accepted":t.status)}">${(t.date<ymd(new Date())&&(t.status==="accepted"||t.status==="pending")?(isTh()?"✓ เสร็จแล้ว":"✓ Done"):l[t.status])||l.pending}</span>`):""}</div>`;
@@ -723,6 +732,7 @@ function renderDrop(){const el=$("dropBox");if(!db||!canWrite){el.hidden=true;re
     html+=`<div class="vis">${pendTag(v.rmReq)}<div class="t"><b><span style="font:800 18px Mali,sans-serif;color:var(--sky)">${esc(tm(v))}</span> 📍 ${esc(v.name||(th?"หมุดที่ปัก":"Dropped pin"))}</b><small>${v.by?esc(v.by):""}</small></div>
      ${liveP}${stay?`<div style="font-weight:700">${stay}</div>`:(today&&!nx?`<button class="btn" type="button" data-vleft="${id}" style="min-height:48px;background:#ffcc00;color:#111;border:0;font-weight:800">🚗 ${th?"ออกจากที่นี่แล้ว":"Leaving now"}</button>`:"")}
      ${v.photo?`<a href="${v.photo}" target="_blank" rel="noopener"><img src="${v.photo}" alt="Photo" style="max-height:110px;border-radius:10px"></a>`:""}
+     ${prodBlock(id,v,th)}
      <div class="r"><input value="${esc(v.name||"")}" data-vname="${id}" placeholder="${th?"ตั้งชื่อที่นี่…":"Name this place…"}" aria-label="Name"></div>
      <div class="r"><a href="${mapUrl(v)}" target="_blank" rel="noopener">🗺 ${th?"แผนที่":"Map"}</a>
       <label style="cursor:pointer">📷<input type="file" accept="image/*" capture="environment" data-vpic="${id}" hidden></label>
@@ -794,25 +804,65 @@ setInterval(()=>{document.querySelectorAll("[data-since]").forEach(el=>{const v=
 function trailSvg(ps){if(ps.length<2)return"";const la=ps.map(p=>p.lat),ln=ps.map(p=>p.lng),x0=Math.min(...ln),x1=Math.max(...ln),y0=Math.min(...la),y1=Math.max(...la),W=320,H=120,pd=16,sp=Math.max(x1-x0,y1-y0,0.002);
   const X=v=>pd+(v.lng-x0+(sp-(x1-x0))/2)/sp*(W-2*pd),Y=v=>H-pd-(v.lat-y0+(sp-(y1-y0))/2)/sp*(H-2*pd);
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:var(--card);border-radius:14px;border:1px solid var(--line)" role="img" aria-label="Route"><polyline points="${ps.map(p=>X(p).toFixed(1)+","+Y(p).toFixed(1)).join(" ")}" fill="none" stroke="#ff7a45" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>${ps.map((p,i)=>`<circle cx="${X(p).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="10" fill="${i===ps.length-1?"#d93a4a":"#4a74ff"}"/><text x="${X(p).toFixed(1)}" y="${(Y(p)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${i+1}</text>`).join("")}</svg>`}
+let sumMode="day";
+function renderWeekSum(el){const th=isTh(),rate=+pay.rate||0,d0=parse(sel),mon=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()-((d0.getDay()+6)%7)),days=[...Array(7)].map((_,i)=>ymd(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i))),today=ymd(new Date());
+  const pinsOn=k=>Object.values(visits).filter(v=>v.date===k).length;
+  const rows=days.map(k=>{const m=dayMins(k),e=dayExp(k);return{k,m,e,dr:m/60*rate,n:pinsOn(k),t:trips[k]}});
+  const M=rows.reduce((a,r)=>a+r.m,0),E=rows.reduce((a,r)=>a+r.e,0),D=M/60*rate,T=D+E,N=rows.reduce((a,r)=>a+r.n,0);
+  const kit=(pay.kitty||[]).filter(x=>x.date>=days[0]&&x.date<=days[6]).reduce((a,x)=>a+(+x.amount||0),0);
+  const lbl=k=>fmtDay(k,th,{day:"numeric",month:"short"});
+  el.innerHTML=`${modeTabs()}<div class="top"><div style="display:flex;align-items:center;gap:8px"><button class="btn ghost" type="button" data-wk="-1" aria-label="Previous week" style="min-height:44px;min-width:44px;font-size:22px">‹</button><h2 style="margin:0;font-size:18px">${esc(lbl(days[0]))} – ${esc(lbl(days[6]))}</h2><button class="btn ghost" type="button" data-wk="1" aria-label="Next week" style="min-height:44px;min-width:44px;font-size:22px">›</button></div>
+    <div class="big">${baht(T)}<small>${th?"รวมสัปดาห์":"week total"}</small></div></div>
+   <div class="kpis"><div><b>${fmtDur(M)}</b><small>${th?"ชั่วโมงขับ":"driving"}</small></div><div><b>${baht(E)}</b><small>${th?"ค่าใช้จ่าย":"expenses"}</small></div><div><b>${N}</b><small>${th?"จุดแวะ":"stops"}</small></div></div>
+   <div class="bill">${rows.map(r=>`<div data-wday="${r.k}" style="cursor:pointer${r.k===today?";background:var(--sky2)":""}"><span><b>${esc(fmtDay(r.k,th,{weekday:"short",day:"numeric"}))}</b>${r.m||r.e||r.n?`<br><small style="color:var(--mute)">${r.m?"⏱ "+fmtDur(r.m)+" ":""}${r.e?"⛽ "+baht(r.e)+" ":""}${r.n?"📍"+r.n:""}</small>`:`<br><small style="color:var(--mute)">—</small>`}</span><b>${r.m||r.e?baht(r.dr+r.e):""}</b></div>`).join("")}
+    <div><span>🚗 ${th?"ค่าขับรถ":"Driving"} <small style="color:var(--mute)">${fmtDur(M)} × ${baht(rate)}/hr</small></span><b>${baht(D)}</b></div>
+    <div><span>⛽ ${th?"ค่าใช้จ่าย":"Expenses"}</span><b>${baht(E)}</b></div>
+    <div class="tt"><span>${th?"รวมทั้งสัปดาห์":"Total for the week"}</span><span>${baht(T)}</span></div>
+    ${kit?`<div><span>💵 ${th?"เติมกองกลางสัปดาห์นี้":"Paid into kitty this week"}</span><b>${baht(kit)}</b></div>`:""}</div>
+   <p class="hint" style="margin:0">${th?"แตะวันเพื่อดูรายละเอียด":"Tap a day to see its route and costs."}</p>`}
+const modeTabs=()=>{const th=isTh();return `<div class="tabs2" style="display:flex;gap:6px"><button type="button" data-sm="day" class="btn ${sumMode==="day"?"main":"ghost"}" style="flex:1;min-height:44px">📅 ${th?"รายวัน":"Day"}</button><button type="button" data-sm="week" class="btn ${sumMode==="week"?"main":"ghost"}" style="flex:1;min-height:44px">🗓 ${th?"รายสัปดาห์":"Week"}</button></div>`};
+document.addEventListener("click",e=>{const sm=e.target.closest("[data-sm]");if(sm){sumMode=sm.dataset.sm;renderDaySum();return}
+  const wk=e.target.closest("[data-wk]");if(wk){const d=parse(sel);d.setDate(d.getDate()+7*(+wk.dataset.wk));sel=ymd(d);editing=false;plan=null;render();return}
+  const wd=e.target.closest("[data-wday]");if(wd){sel=wd.dataset.wday;sumMode="day";editing=false;plan=null;render();setTimeout(()=>$("daySum").scrollIntoView({block:"start",behavior:"smooth"}),40)}});
 function renderDaySum(){const el=$("daySum");if(!el)return;if(!db||!(isAdult||!fam())){el.hidden=true;return}const th=isTh(),k=sel,rate=+pay.rate||0;
+  if(sumMode==="week"){el.hidden=false;renderWeekSum(el);return}
   const pins=Object.values(visits).filter(v=>v.date===k).sort((a,b)=>(a.at||"").localeCompare(b.at||"")),legs=(hours[k]||{}).legs||[],ex=((hours[k]||{}).expenses||[]).filter(x=>+x.amount),t=trips[k];
-  if(!pins.length&&!legs.length&&!ex.length&&!t){el.hidden=true;return}el.hidden=false;
+  if(!pins.length&&!legs.length&&!ex.length&&!t){el.hidden=false;el.innerHTML=modeTabs()+`<p class="hint" style="margin:0">${th?"วันนี้ยังไม่มีบันทึก":"Nothing logged on this day yet."}</p>`;return}el.hidden=false;
   const mins=dayMins(k),drive=mins/60*rate,exT=ex.reduce((a,x)=>a+(+x.amount||0),0),tot=drive+exT,km=legs.reduce((a,g)=>a+(+g.km||0),0);
   const tm=iso=>new Date(iso).toLocaleTimeString(th?"th-TH":"en-GB",{hour:"2-digit",minute:"2-digit"}),dmin=(a,b)=>Math.max(0,Math.round((new Date(b)-new Date(a))/60000));
   const isToday=k===ymd(new Date());
   const stayTot=pins.reduce((a,v,i)=>{const end=v.leftAt||pins[i+1]?.at||(isToday?new Date().toISOString():null);return a+(end?dmin(v.at,end):0)},0);
   const route=pins.length?pins.map(v=>v.name||(th?"หมุด":"Pin")).join(" → "):(t?.stops||[]).map(x=>x.pid&&places[x.pid]?(th?places[x.pid].nameTh||places[x.pid].name:places[x.pid].name):(x.en||x.th||"")).filter(Boolean).join(" → ");
   const c=v=>v.lat+","+v.lng,rt=pins.length>1?`https://www.google.com/maps/dir/?api=1&origin=${c(pins[0])}&destination=${c(pins.at(-1))}${pins.length>2?"&waypoints="+pins.slice(1,-1).slice(0,9).map(c).join("|"):""}`:"";
-  el.innerHTML=`<div class="top"><div><h2>📅 ${esc(fmtDay(k,th,{weekday:"long",day:"numeric",month:"short"}))}</h2>${route?`<div style="color:var(--mute);font-size:14px;margin-top:2px">${esc(route)}</div>`:""}</div>
+  el.innerHTML=modeTabs()+`<div class="top"><div><h2>📅 ${esc(fmtDay(k,th,{weekday:"long",day:"numeric",month:"short"}))}</h2>${route?`<div style="color:var(--mute);font-size:14px;margin-top:2px">${esc(route)}</div>`:""}</div>
     <div class="big">${baht(tot)}<small>${th?"รวมวันนี้":"day total"}</small></div></div>
    <div class="kpis"><div><b>${fmtDur(mins)}</b><small>${th?"ชั่วโมงขับ":"driving"}</small></div><div><b>${pins.length}</b><small>${th?"จุดแวะ":"stops"}${stayTot?` · ${fmtDur(stayTot)}`:""}</small></div><div><b>${km?km+" km":baht(exT)}</b><small>${km?(th?"ระยะทาง":"distance"):(th?"ค่าใช้จ่าย":"expenses")}</small></div></div>
    ${pins.length?`<p class="sec">🗺 ${th?"เส้นทาง":"Route"}${rt?` <a href="${rt}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600">${th?"เปิดแผนที่":"open map"} ↗</a>`:""}</p>${trailSvg(pins)}
     <ol class="stops">${pins.map((v,i)=>{const end=v.leftAt||pins[i+1]?.at,live=!end&&isToday,st=end?dmin(v.at,end):live?dmin(v.at,new Date().toISOString()):0;
-      return `<li><span class="n">${i+1}</span><span><b>${esc(v.name||(th?"หมุดที่ปัก":"Dropped pin"))}</b><small>${tm(v.at)}${v.leftAt?" – "+tm(v.leftAt):""}${v.by?" · "+esc(v.by):""}</small></span><span class="t"${live?` data-since="@${esc(v.at)}"`:""}>${live?"🟢 ":"🕒 "}<b>${end||live?fmtDur(st):"—"}</b></span></li>`}).join("")}</ol>`:""}
+      return `<li><span class="n">${i+1}</span><span><b>${esc(v.name||(th?"หมุดที่ปัก":"Dropped pin"))}</b><small>${tm(v.at)}${v.leftAt?" – "+tm(v.leftAt):""}${v.by?" · "+esc(v.by):""}</small>${(v.products||[]).length?`<small>🏷 ${esc(v.products.map(x=>x.name+(x.price?" "+baht(+x.price):"")).join(", "))}</small>`:""}</span><span class="t"${live?` data-since="@${esc(v.at)}"`:""}>${live?"🟢 ":"🕒 "}<b>${end||live?fmtDur(st):"—"}</b></span></li>`}).join("")}</ol>`:""}
    <p class="sec">💰 ${th?"ค่าใช้จ่ายวันนี้":"What it cost"}</p>
    <div class="bill">${legs.length?`<div><span>🚗 ${th?"ขับรถ":"Driving"} ${legs.map(g=>esc(g.out||"?")+"–"+esc(g.back||"…")).join(", ")}<br><small style="color:var(--mute)">${fmtDur(mins)} × ${baht(rate)}/hr</small></span><b>${baht(drive)}</b></div>`:""}
     ${ex.map(x=>`<div><span>⛽ ${esc(x.label||(th?"ค่าใช้จ่าย":"Expense"))}${x.receipt?` <a href="${esc(x.receipt)}" target="_blank" rel="noopener">🧾</a>`:""}</span><b>${baht(+x.amount)}</b></div>`).join("")}
     <div class="tt"><span>${th?"รวมทั้งวัน":"Total for the day"}</span><span>${baht(tot)}</span></div></div>`}
+let prodSel="";
+const prodNames=()=>{const set=new Map();Object.values(visits).forEach(v=>(v.products||[]).forEach(x=>{const n=String(x.name||"").trim();if(n)set.set(n.toLowerCase(),n)}));return[...set.values()].sort((a,b)=>a.localeCompare(b))};
+function prodBlock(id,v,th){const ps=v.products||[];
+  return `<div class="pchips">🏷 ${ps.length?ps.map((x,i)=>`<span class="pchip">${esc(x.name)}${x.price?` · ${baht(+x.price)}`:""}${canWrite?`<button type="button" class="x" data-prm="${id}|${i}" aria-label="Remove" style="border:0;background:none;cursor:pointer">×</button>`:""}</span>`).join(""):`<small style="color:var(--mute)">${th?"ยังไม่มีสินค้า":"No products noted"}</small>`}</div>
+   ${canWrite?`<div class="padd"><input list="prodList" data-pn="${id}" placeholder="${th?"สินค้าที่เห็น/ขายที่นี่":"Product seen / sold here"}"><input inputmode="decimal" data-pp2="${id}" placeholder="฿"><button class="btn" type="button" data-padd="${id}">+</button></div>`:""}`}
+function renderProd(){const el=$("prodBox");if(!el)return;if(!db){el.hidden=true;return}const th=isTh(),names=prodNames();el.hidden=false;
+  const hist=[];Object.entries(visits).forEach(([id,v])=>(v.products||[]).forEach(x=>hist.push({id,v,x})));
+  const count=n=>new Set(hist.filter(h=>h.x.name.toLowerCase()===n.toLowerCase()).map(h=>(h.v.name||"")+h.v.lat.toFixed(3)+h.v.lng.toFixed(3))).size;
+  const sel2=prodSel&&hist.filter(h=>h.x.name.toLowerCase()===prodSel.toLowerCase()).sort((a,b)=>(b.v.at||"").localeCompare(a.v.at||""));
+  el.innerHTML=`<datalist id="prodList">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+   <h3 style="margin:0">🏷 ${th?"ติดตามสินค้า":"Product tracker"} <small style="font-weight:400;color:var(--mute)">${th?"ร้านไหนขายอะไร":"where products were seen"}</small></h3>
+   ${names.length?`<div class="pchips">${names.map(n=>`<button type="button" class="pchip${n===prodSel?" on":""}" data-psel="${esc(n)}">${esc(n)} <small>${count(n)}</small></button>`).join("")}</div>`:`<p class="hint" style="margin:0">${th?"ปักหมุดที่ร้าน แล้วเพิ่มสินค้าที่เห็นในหมุดนั้น":"Drop a pin at a shop, then add the products you saw there."}</p>`}
+   ${sel2?`<div class="ph"><b>${esc(prodSel)} · ${count(prodSel)} ${th?"ร้าน":"places"}</b>${sel2.map(h=>`<div class="row"><span><b>${esc(h.v.name||(th?"หมุดที่ปัก":"Dropped pin"))}</b><br><small>${esc(fmtDay(h.v.date,th,{weekday:"short",day:"numeric",month:"short"}))} ${esc(new Date(h.v.at).toLocaleTimeString(th?"th-TH":"en-GB",{hour:"2-digit",minute:"2-digit"}))}${h.v.by?" · "+esc(h.v.by):""}${h.x.price?" · "+baht(+h.x.price):""}</small></span><a class="btn ghost" href="${mapUrl(h.v)}" target="_blank" rel="noopener" style="min-height:40px">🗺</a></div>`).join("")}</div>`:""}`}
+document.addEventListener("click",async e=>{const t=e.target;
+  const ps=t.closest("[data-psel]");if(ps){prodSel=prodSel===ps.dataset.psel?"":ps.dataset.psel;renderProd();return}
+  const pa=t.closest("[data-padd]");if(pa&&db){const id=pa.dataset.padd,v=visits[id];if(!v)return;const n=(document.querySelector(`[data-pn="${id}"]`)?.value||"").trim();if(!n)return;
+    const pr=parseFloat(String(document.querySelector(`[data-pp2="${id}"]`)?.value||"").replace(/[^0-9.]/g,""))||0;const known=prodNames().find(x=>x.toLowerCase()===n.toLowerCase())||n;
+    try{await db.doc("visits/"+id).set({...v,products:[...(v.products||[]),{name:known,...(pr?{price:pr}:{}),by:whoAmI()}]});toast((isTh()?"บันทึกสินค้า ":"Noted ")+known)}catch(err){toast(L().ro)}return}
+  const pr=t.closest("[data-prm]");if(pr&&db){const [id,i]=pr.dataset.prm.split("|"),v=visits[id];if(!v)return;const l=[...(v.products||[])];l.splice(+i,1);try{await db.doc("visits/"+id).set({...v,products:l})}catch(err){toast(L().ro)}}});
 let qlPhoto="";
 const me=()=>{const m=window.lrMember;return m&&m.role!=="owner"&&m.role!=="buddy"?{name:m.name||String(m.email||"").split("@")[0],email:m.email||""}:null};
 const forName=k=>trips[k]?.bookedBy?.name||"";
@@ -966,7 +1016,7 @@ $("veil").addEventListener("click",async e=>{if(e.target===$("veil"))return clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetOpen)closeSheet()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-al]");if(!b||!db)return;
   try{if(b.dataset.al==="coming")await db.doc("alerts/current").update({status:"coming"});else await db.doc("alerts/current").update({active:false})}catch(err){}});
-function render(){renderBal();renderRm();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderDaySum();renderTicket();renderUpcoming();renderPlaces();if(!$("dropBox").contains(document.activeElement))renderDrop()}
+function render(){renderBal();renderRm();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
 
 /* ---------- translation ---------- */
 async function translate(names,note){const fb={stops:names.map(()=>""),note:""};if(!sample||(!names.some(Boolean)&&!note))return fb;
@@ -1127,7 +1177,7 @@ render();
     ()=>{clearTimeout(timer);$("conn").textContent=L().late});
   db.doc("settings/buddy").onSnapshot(d=>{buddyPin=d.exists&&d.data().pin?String(d.data().pin):null},()=>{});
   if(window.lrLine)db.collection("linefollowers").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.userId)o[x.id]=v});lineFollowers=o;if(sheetOpen&&sheetKind==="send"&&editContact)renderSheet()},()=>{});
-  db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visits=o;renderRm();renderHead();renderDaySum();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
+  db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visits=o;renderRm();renderHead();renderDaySum();if(!$("prodBox").contains(document.activeElement))renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
   db.collection("notes").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});notes=o;if(!document.activeElement||document.activeElement.id!=="nText")renderNotes()},()=>{});
   db.doc("settings/pay").onSnapshot(d=>{pay=d.exists?Object.assign({rate:200,kitty:[]},d.data()):{rate:200,kitty:[]};renderPay();renderBal();renderRm();renderDaySum()},()=>{});
   db.collection("hours").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&(v.legs||v.expenses))o[x.id]=v});hours=o;renderHoursDay();renderHoursSum();renderPay();renderBal();renderRm();renderDaySum()},()=>{});
