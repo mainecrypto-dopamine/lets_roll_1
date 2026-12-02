@@ -281,7 +281,8 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 .live{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:light-dark(#e3f8ee,#163326);font-weight:700}.live b{font:800 20px Mali,sans-serif;color:#0f7a4f}.live small{color:var(--mute);font-weight:500}
 .hnav{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:8px;text-align:center}.hnav small{display:block;color:var(--mute);font-size:14px}.hnav b{font-size:19px}
 .hnav button{min-height:56px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:30px;line-height:1;cursor:pointer}.hnav button:disabled{opacity:.3}
-.drop{display:grid;gap:10px}.drop .big{min-height:60px;font-size:19px;border-radius:18px;border:0;background:linear-gradient(135deg,#ff5a5f,#ff8a3d);color:#fff;font-weight:800;cursor:pointer}
+.drop{display:grid;gap:10px}.drop>summary::-webkit-details-marker{display:none}
+.pintab>summary{cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap;list-style:none}.pintab>summary::-webkit-details-marker{display:none}.pintab[open]>summary{margin-bottom:6px}.drop .big{min-height:60px;font-size:19px;border-radius:18px;border:0;background:linear-gradient(135deg,#ff5a5f,#ff8a3d);color:#fff;font-weight:800;cursor:pointer}
 .drop .big:disabled{opacity:.6}.vis{display:grid;gap:6px;padding:10px 12px;border-radius:14px;background:var(--sky2)}
 .vis .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.vis small{color:var(--mute)}
 .vis .r{display:flex;gap:6px;flex-wrap:wrap}.vis .r>*{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
@@ -742,7 +743,8 @@ function renderDrop(){const el=$("dropBox");if(!db||!canWrite){el.hidden=true;re
     const liveP=!v.leftAt&&today&&!nx?`<div class="live" data-since="@${esc(v.at)}">🟢 ${th?"อยู่ที่นี่มาแล้ว":"Here for"} <b>${fmtDur(dm(v.at,new Date().toISOString()))}</b></div>`:"";
     const stay=v.leftAt?`🕒 ${th?"อยู่":"Stayed"} ${fmtDur(dm(v.at,v.leftAt))} · ${th?"ออก":"left"} ${esc(tm({at:v.leftAt}))}`:"";
     const hop=nx?`<small>↓ ${th?"ถึงจุดถัดไป":"next stop"} ${esc(tm(nx))} (${fmtDur(dm(v.leftAt||v.at,nx.at))} ${v.leftAt?(th?"เดินทาง":"on the road"):(th?"หลังจากนี้":"later")})</small>`:"";if(v.date!==last){last=v.date;const ps=all.filter(([,x])=>x.date===v.date),rt=dayRoute(v.date);html+=`<div class="vday" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span>${esc(fmtDay(v.date,th,{weekday:"short",day:"numeric",month:"short"}))} · ${ps.length} ${th?"หมุด":"pins"} · ${tm(ps[0][1])}–${tm(ps[ps.length-1][1])}</span>${rt?`<a href="${rt}" target="_blank" rel="noopener" style="font-size:14px;font-weight:700">🗺 ${th?"ดูเส้นทาง":"Open route"}</a>`:""}</div>${trail(v.date)}`}
-    html+=`<div class="vis">${pendTag(v.rmReq)}<div class="t"><b><span style="font:800 18px Mali,sans-serif;color:var(--sky)">${esc(tm(v))}</span> 📍 ${esc(v.name||(th?"หมุดที่ปัก":"Dropped pin"))}</b><small>${v.by?esc(v.by):""}</small></div>
+    const stayS=v.leftAt?fmtDur(dm(v.at,v.leftAt)):(today&&!nx?"🟢":"");
+    html+=`<details class="vis pintab" data-vtab="${id}"${pinOpen.has(id)?" open":""}><summary><span style="font:800 16px Mali,sans-serif;color:var(--sky)">${esc(tm(v))}</span> <b>📍 ${esc(v.name||(th?"หมุดที่ปัก":"Dropped pin"))}</b>${(v.products||[]).length?` <small>🏷${v.products.length}</small>`:""}${v.rmReq?" ⏳":""}<small style="margin-left:auto;color:var(--mute)">${stayS}</small></summary>${pendTag(v.rmReq)}<div class="t"><small>${v.by?esc(v.by):""}</small></div>
      ${liveP}${stay?`<div style="font-weight:700">${stay}</div>`:(today&&!nx?`<button class="btn" type="button" data-vleft="${id}" style="min-height:48px;background:#ffcc00;color:#111;border:0;font-weight:800">🚗 ${th?"ออกจากที่นี่แล้ว":"Leaving now"}</button>`:"")}
      ${v.photo?`<a href="${v.photo}" target="_blank" rel="noopener"><img src="${v.photo}" alt="Photo" style="max-height:110px;border-radius:10px"></a>`:""}
      ${prodBlock(id,v,th)}
@@ -750,13 +752,14 @@ function renderDrop(){const el=$("dropBox");if(!db||!canWrite){el.hidden=true;re
      <div class="r"><a href="${mapUrl(v)}" target="_blank" rel="noopener">🗺 ${th?"แผนที่":"Map"}</a>
       <label style="cursor:pointer">📷<input type="file" accept="image/*" capture="environment" data-vpic="${id}" hidden></label>
       ${fam()?`<button type="button" data-vsave="${id}">⭐ ${th?"บันทึกเป็นสถานที่":"Save to places"}</button>`:""}
-      <button type="button" data-vrm="${id}" style="color:var(--red);border-color:var(--red)">${th?"ลบ":"Remove"}</button></div>${hop}</div>`});
-  el.innerHTML=`<div class="drop"><h3 style="margin:0">📍 ${th?"ปักหมุด":"Drop a pin"}</h3>
-   ${isToday?`<button class="big" type="button" id="dropBtn" ${dropBusy?"disabled":""}>${dropBusy?(th?"กำลังหาตำแหน่ง…":"Finding you…"):"📍 "+(th?"ปักหมุดที่นี่":"Drop a pin here")}</button>`:""}
-   <h3 style="margin:8px 0 0">🗺 ${q?(th?"ผลการค้นหา":"Search results"):(th?"เส้นทาง ":"Route · ")+esc(dayLbl)} <small style="font-weight:400;color:var(--mute)">${list.length} ${th?"หมุด":"pins"}</small></h3>
+      <button type="button" data-vrm="${id}" style="color:var(--red);border-color:var(--red)">${th?"ลบ":"Remove"}</button></div>${hop}</details>`});
+  el.innerHTML=`<details class="drop" id="dropWrap"${dropOpen?" open":""}><summary style="cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none"><h3 style="margin:0">📍 ${q?(th?"ผลการค้นหา":"Search results"):(th?"หมุด ":"Pins · ")+esc(dayLbl)} <small style="font-weight:400;color:var(--mute)">${list.length}</small></h3><span style="margin-left:auto;color:var(--sky);font-weight:700">${dropOpen?(th?"ซ่อน":"Hide"):(th?"ดู":"Show")} ▾</span></summary>
+   ${isToday&&!openLeg()?`<button class="btn ghost" type="button" id="dropBtn" ${dropBusy?"disabled":""} style="min-height:46px">${dropBusy?(th?"กำลังหาตำแหน่ง…":"Finding you…"):"📍 "+(th?"ปักหมุดที่นี่":"Drop a pin here")}</button>`:""}
    ${all.length?`<input id="visQ" value="${esc(visQ)}" placeholder="🔎 ${th?"ค้นหาทุกวัน…":"Search all days…"}" style="font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)">`:""}
    ${html||`<p class="hint" style="margin:0">${q?(th?"ไม่พบ":"Nothing found."):isToday?(th?"ยังไม่มี กดปักหมุดเมื่อถึงที่หมาย":"Nothing yet today — tap Drop a pin when you get somewhere."):(th?"ไม่มีหมุดในวันนั้น เลือกวันอื่นในปฏิทิน":"No pins that day — pick another day on the calendar.")}</p>`}
-   ${list.length>visShow?`<button class="btn ghost" type="button" id="visMore">${th?"ดูเพิ่ม":"Show more"}</button>`:""}</div>`}
+   ${list.length>visShow?`<button class="btn ghost" type="button" id="visMore">${th?"ดูเพิ่ม":"Show more"}</button>`:""}</details>`}
+let dropOpen=false;const pinOpen=new Set();
+document.addEventListener("toggle",e=>{const d=e.target;if(d.id==="dropWrap"){if(dropOpen!==d.open){dropOpen=d.open;const sp=d.querySelector("summary span");if(sp)sp.textContent=(dropOpen?(isTh()?"ซ่อน":"Hide"):(isTh()?"ดู":"Show"))+" ▾"}}else if(d.dataset&&d.dataset.vtab){d.open?pinOpen.add(d.dataset.vtab):pinOpen.delete(d.dataset.vtab)}},true);
 function whoAmI(){return !fam()?(isTh()?"บัดดี้":"Buddy"):(me()?.name||(isTh()?"บอส":"Boss"))}
 document.addEventListener("input",e=>{if(e.target.id!=="visQ")return;visQ=e.target.value;const pos=e.target.selectionStart;renderDrop();const i=$("visQ");if(i){i.focus();i.setSelectionRange(pos,pos)}});
 document.addEventListener("click",async e=>{const t=e.target;
@@ -909,7 +912,7 @@ setInterval(()=>{document.querySelectorAll("#dayClock [data-clock]").forEach(e=>
 let qlPhoto="";
 const me=()=>{const m=window.lrMember;return m&&m.role!=="owner"&&m.role!=="buddy"?{name:m.name||String(m.email||"").split("@")[0],email:m.email||""}:null};
 const forName=k=>trips[k]?.bookedBy?.name||"";
-function renderQuick(){const el=$("quickLog");if(!db||!canWrite){el.hidden=true;return}el.hidden=false;const th=isTh(),keep={};
+function renderQuick(){const el=$("quickLog");if(true||!db||!canWrite){el.hidden=true;return}el.hidden=false;const th=isTh(),keep={};
   el.querySelectorAll("input[id^=ql]").forEach(i=>{if(i.type!=="file")keep[i.id]=i.value});
   el.innerHTML=`<div class="ql"><h3 style="margin:0">⚡ ${th?"บันทึกด่วน":"Quick log"} <small style="font-weight:400;color:var(--mute)">${th?"วันที่ เวลา รูป แล้วกดบันทึก":"date, times, photo — save"}</small></h3>
    <div class="g"><label>📅 ${th?"วันที่":"Date"}<input type="date" id="qlDate" value="${ymd(new Date())}" max="${ymd(new Date())}"></label>
