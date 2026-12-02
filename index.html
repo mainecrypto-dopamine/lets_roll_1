@@ -814,7 +814,17 @@ setInterval(()=>{document.querySelectorAll("[data-since]").forEach(el=>{const v=
 function trailSvg(ps){if(ps.length<2)return"";const la=ps.map(p=>p.lat),ln=ps.map(p=>p.lng),x0=Math.min(...ln),x1=Math.max(...ln),y0=Math.min(...la),y1=Math.max(...la),W=320,H=120,pd=16,sp=Math.max(x1-x0,y1-y0,0.002);
   const X=v=>pd+(v.lng-x0+(sp-(x1-x0))/2)/sp*(W-2*pd),Y=v=>H-pd-(v.lat-y0+(sp-(y1-y0))/2)/sp*(H-2*pd);
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:var(--card);border-radius:14px;border:1px solid var(--line)" role="img" aria-label="Route"><polyline points="${ps.map(p=>X(p).toFixed(1)+","+Y(p).toFixed(1)).join(" ")}" fill="none" stroke="#ff7a45" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>${ps.map((p,i)=>`<circle cx="${X(p).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="10" fill="${i===ps.length-1?"#d93a4a":"#4a74ff"}"/><text x="${X(p).toFixed(1)}" y="${(Y(p)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${i+1}</text>`).join("")}</svg>`}
-let sumMode="day";
+let sumMode="recent";
+function renderRecent(el){const th=isTh(),rate=+pay.rate||0,today=ymd(new Date());
+  const pinDays={};Object.values(visits).forEach(v=>{pinDays[v.date]=(pinDays[v.date]||0)+1});
+  const days=[...new Set([...Object.keys(hours),...Object.keys(pinDays)])].filter(k=>k<=today&&(dayMins(k)||dayExp(k)||pinDays[k])).sort().reverse().slice(0,14);
+  const recs=days.flatMap(k=>((hours[k]||{}).expenses||[]).filter(x=>x.receipt).map(x=>({...x,k})));
+  const tot=days.reduce((a,k)=>a+dayMins(k)/60*rate+dayExp(k),0);
+  el.innerHTML=`${modeTabs()}<div class="top"><div><h2 style="margin:0;font-size:19px">🕘 ${th?"ล่าสุด":"Recent days"}</h2><div style="color:var(--mute);font-size:13px">${days.length} ${th?"วันที่มีบันทึก":"days with activity"}</div></div><div class="big">${baht(tot)}<small>${th?"รวม":"total"}</small></div></div>
+   ${days.length?`<div class="bill">${days.map(k=>{const m=dayMins(k),e=dayExp(k),n=pinDays[k]||0,legs=(hours[k]||{}).legs||[],rt=legs.map(g=>g.route).filter(Boolean).join(" · "),rc=((hours[k]||{}).expenses||[]).filter(x=>x.receipt).length;
+     return `<div data-wday="${k}" style="cursor:pointer"><span><b>${esc(fmtDay(k,th,{weekday:"short",day:"numeric",month:"short"}))}</b>${rt?`<br><small style="color:var(--mute)">${esc(rt)}</small>`:""}<br><small style="color:var(--mute)">${m?"⏱ "+fmtDur(m)+" ":""}${e?"⛽ "+baht(e)+" ":""}${n?"📍"+n+" ":""}${rc?"🧾"+rc:""}</small></span><b>${baht(m/60*rate+e)}</b></div>`}).join("")}</div>`:`<p class="hint" style="margin:0">${th?"ยังไม่มีบันทึก":"Nothing logged yet."}</p>`}
+   ${recs.length?`<p class="sec" style="margin:4px 0 0">🧾 ${th?"ใบเสร็จ":"Receipts"}</p><div class="nthumbs">${recs.map(x=>`<a href="${esc(x.receipt)}" target="_blank" rel="noopener" style="display:grid;gap:2px;font-size:12px;text-align:center;color:var(--ink);text-decoration:none"><img src="${esc(x.receipt)}" alt="Receipt ${esc(x.label)}" style="width:84px;height:110px">${esc(x.label)}<br>${baht(+x.amount)}</a>`).join("")}</div>`:""}
+   <p class="hint" style="margin:0">${th?"แตะวันเพื่อดูเส้นทางและค่าใช้จ่าย":"Tap a day for its route and costs."}</p>`}
 function renderWeekSum(el){const th=isTh(),rate=+pay.rate||0,d0=parse(sel),mon=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()-((d0.getDay()+6)%7)),days=[...Array(7)].map((_,i)=>ymd(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i))),today=ymd(new Date());
   const pinsOn=k=>Object.values(visits).filter(v=>v.date===k).length;
   const rows=days.map(k=>{const m=dayMins(k),e=dayExp(k);return{k,m,e,dr:m/60*rate,n:pinsOn(k),t:trips[k]}});
@@ -830,12 +840,14 @@ function renderWeekSum(el){const th=isTh(),rate=+pay.rate||0,d0=parse(sel),mon=n
     <div class="tt"><span>${th?"รวมทั้งสัปดาห์":"Total for the week"}</span><span>${baht(T)}</span></div>
     ${kit?`<div><span>💵 ${th?"เติมกองกลางสัปดาห์นี้":"Paid into kitty this week"}</span><b>${baht(kit)}</b></div>`:""}</div>
    <p class="hint" style="margin:0">${th?"แตะวันเพื่อดูรายละเอียด":"Tap a day to see its route and costs."}</p>`}
-const modeTabs=()=>{const th=isTh();return `<div class="tabs2" style="display:flex;gap:6px"><button type="button" data-sm="day" class="btn ${sumMode==="day"?"main":"ghost"}" style="flex:1;min-height:44px">📅 ${th?"รายวัน":"Day"}</button><button type="button" data-sm="week" class="btn ${sumMode==="week"?"main":"ghost"}" style="flex:1;min-height:44px">🗓 ${th?"รายสัปดาห์":"Week"}</button></div>`};
+const modeTabs=()=>{const th=isTh();return `<div class="tabs2" style="display:flex;gap:6px"><button type="button" data-sm="recent" class="btn ${sumMode==="recent"?"main":"ghost"}" style="flex:1;min-height:44px">🕘 ${th?"ล่าสุด":"Recent"}</button><button type="button" data-sm="day" class="btn ${sumMode==="day"?"main":"ghost"}" style="flex:1;min-height:44px">📅 ${th?"รายวัน":"Day"}</button><button type="button" data-sm="week" class="btn ${sumMode==="week"?"main":"ghost"}" style="flex:1;min-height:44px">🗓 ${th?"รายสัปดาห์":"Week"}</button></div>`};
+document.addEventListener("click",e=>{const dd=e.target.closest(".day[data-d]");if(dd&&sumMode==="recent")sumMode="day"},true);
 document.addEventListener("click",e=>{const sm=e.target.closest("[data-sm]");if(sm){sumMode=sm.dataset.sm;renderDaySum();return}
   const wk=e.target.closest("[data-wk]");if(wk){const d=parse(sel);d.setDate(d.getDate()+7*(+wk.dataset.wk));sel=ymd(d);editing=false;plan=null;render();return}
   const wd=e.target.closest("[data-wday]");if(wd){sel=wd.dataset.wday;sumMode="day";editing=false;plan=null;render();setTimeout(()=>$("daySum").scrollIntoView({block:"start",behavior:"smooth"}),40)}});
 function renderDaySum(){const el=$("daySum");if(!el)return;if(!db||!(isAdult||!fam())){el.hidden=true;return}const th=isTh(),k=sel,rate=+pay.rate||0;
   if(sumMode==="week"){el.hidden=false;renderWeekSum(el);return}
+  if(sumMode==="recent"){el.hidden=false;renderRecent(el);return}
   const pins=Object.values(visits).filter(v=>v.date===k).sort((a,b)=>(a.at||"").localeCompare(b.at||"")),legs=(hours[k]||{}).legs||[],ex=((hours[k]||{}).expenses||[]).filter(x=>+x.amount),t=trips[k];
   if(!pins.length&&!legs.length&&!ex.length&&!t){el.hidden=false;el.innerHTML=modeTabs()+`<p class="hint" style="margin:0">${th?"วันนี้ยังไม่มีบันทึก":"Nothing logged on this day yet."}</p>`;return}el.hidden=false;
   const mins=dayMins(k),drive=mins/60*rate,exT=ex.reduce((a,x)=>a+(+x.amount||0),0),tot=drive+exT,km=legs.reduce((a,g)=>a+(+g.km||0),0);
