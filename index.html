@@ -305,6 +305,13 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 .pchip.on{background:#7b4dff;color:#fff}.pchip .x{font-weight:800;color:var(--red);margin-left:2px}
 .padd{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;gap:6px}.padd input{min-width:0;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .ph{display:grid;gap:6px}.ph .row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 10px;border-radius:12px;background:var(--sky2)}.ph small{color:var(--mute)}
+.dclock{display:grid;gap:10px;background:linear-gradient(160deg,#16213f,#24305e);color:#fff}
+.dclock .lbl{font-size:14px;color:#b9c6ff;font-weight:600}.dclock .clk{font:800 46px/1 Mali,ui-monospace,monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.dclock .cost{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dclock .cost b{font:800 26px Mali,sans-serif;color:#ffd23f}
+.dclock .here{background:rgba(255,255,255,.1);border-radius:14px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.dclock .here b{font:800 20px Mali,sans-serif;color:#7dffc2;font-variant-numeric:tabular-nums}
+.dclock .btns{display:grid;grid-template-columns:2fr 1fr;gap:8px}.dclock button{min-height:58px;border:0;border-radius:18px;font:800 18px Anuphan,sans-serif;cursor:pointer}
+.dclock .start{background:#22c55e;color:#06210f;min-height:66px;font-size:21px}.dclock .pin{background:linear-gradient(135deg,#ff5a5f,#ff8a3d);color:#fff}.dclock .end{background:rgba(255,255,255,.14);color:#fff}
+.dclock button:disabled{opacity:.6}
 .ql{display:grid;gap:10px}.ql .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .ql label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .ql input{width:100%;min-width:0;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
@@ -414,6 +421,7 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
     <div class="row" style="margin-top:12px" id="cancelRow" hidden><button class="btn ghost" type="button" id="cancel">Cancel</button></div>
     <p class="status" id="fStatus" role="status"></p>
   </section>
+  <section class="card dclock" id="dayClock" hidden></section>
   <section class="card rmp" id="rmPanel" hidden></section>
   <section class="card dsum" id="daySum" hidden></section>
   <section class="card" id="ticket" aria-live="polite"></section>
@@ -582,7 +590,9 @@ function renderHoursSum(){const el=$("hoursSum");if(!db){el.hidden=true;return}c
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-hr],[data-hrrm]");if(!b||!db)return;
   if(b.dataset.hr==="out"||b.dataset.hr==="back"){const t=ymd(new Date()),ol=openLeg();try{
       if(b.dataset.hr==="out"){if(ol)return;const cur=hours[t]||{};await db.doc("hours/"+t).set({date:t,legs:[...(cur.legs||[]),{out:nowHM(),back:""}],expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลาออกแล้ว 🚗":"Left at "+nowHM()+" 🚗")}
-      else{if(!ol)return;const cur=hours[ol.k]||{},L=JSON.parse(JSON.stringify(cur.legs||[]));L[ol.i].back=nowHM();await db.doc("hours/"+ol.k).set({date:ol.k,legs:L,expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลากลับแล้ว 🏠":"Back at "+nowHM()+" 🏠")}}catch(err){toast(L().ro)}return}const legs=JSON.parse(JSON.stringify((hours[sel]||{}).legs||[]));
+      else{if(!ol)return;if(b.classList.contains("end")&&!b.dataset.sure){b.dataset.sure="1";b.textContent=isTh()?"กดอีกครั้ง":"Tap again";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;renderClock()}},3000);return}
+        const vis=Object.entries(visits).filter(([,v])=>v.date===ymd(new Date())&&!v.leftAt);for(const [vid,v] of vis)await db.doc("visits/"+vid).set({...v,leftAt:new Date().toISOString()});
+        const cur=hours[ol.k]||{},L=JSON.parse(JSON.stringify(cur.legs||[]));L[ol.i].back=nowHM();await db.doc("hours/"+ol.k).set({date:ol.k,legs:L,expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลากลับแล้ว 🏠":"Back at "+nowHM()+" 🏠")}}catch(err){toast(L().ro)}return}const legs=JSON.parse(JSON.stringify((hours[sel]||{}).legs||[]));
   if(b.dataset.hrrm!=null){await rmTap("leg",{d:sel,i:+b.dataset.hrrm});return}else if(b.dataset.hr==="out")legs.push({out:nowHM(),back:""});else if(b.dataset.hr==="back"&&legs.length)legs[legs.length-1].back=nowHM();else if(b.dataset.hr==="add")legs.push({out:"",back:""});else if(b.dataset.hr==="exp"){const ex=JSON.parse(JSON.stringify((hours[sel]||{}).expenses||[]));ex.push({label:"",amount:""});await saveHours(null,ex);setTimeout(()=>{const ins=$("hoursDay").querySelectorAll('[data-exin$=":label"]');ins[ins.length-1]?.focus()},300);return}
   await saveHours(legs);if(b.dataset.hr==="add"){setTimeout(()=>{const ins=$("hoursDay").querySelectorAll('[data-hrin$=":out"]');ins[ins.length-1]?.focus()},300);return}if(b.dataset.hr)toast(b.dataset.hr==="out"?(isTh()?"บันทึกเวลาออกแล้ว 🚗":"Left at "+nowHM()+" 🚗"):(isTh()?"บันทึกเวลากลับแล้ว 🏠":"Back at "+nowHM()+" 🏠"))});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-hday]");if(!b)return;const d=parse(sel);d.setDate(d.getDate()+ +b.dataset.hday);const k=ymd(d);if(k>ymd(new Date()))return;sel=k;editing=false;plan=null;render();setTimeout(()=>$("hoursDay").scrollIntoView({block:"start"}),30)});
@@ -748,14 +758,14 @@ function whoAmI(){return !fam()?(isTh()?"บัดดี้":"Buddy"):(me()?.nam
 document.addEventListener("input",e=>{if(e.target.id!=="visQ")return;visQ=e.target.value;const pos=e.target.selectionStart;renderDrop();const i=$("visQ");if(i){i.focus();i.setSelectionRange(pos,pos)}});
 document.addEventListener("click",async e=>{const t=e.target;
   if(t.id==="visMore"){visShow+=20;renderDrop();return}
-  if(t.closest("#dropBtn")&&db&&!dropBusy){if(!navigator.geolocation){toast(isTh()?"เครื่องนี้หาตำแหน่งไม่ได้":"This phone can't share location");return}
-    dropBusy=true;renderDrop();
+  if(t.closest("#dropBtn,[data-drop]")&&db&&!dropBusy){if(!navigator.geolocation){toast(isTh()?"เครื่องนี้หาตำแหน่งไม่ได้":"This phone can't share location");return}
+    dropBusy=true;renderDrop();renderClock();
     navigator.geolocation.getCurrentPosition(async p=>{const id="v"+Date.now().toString(36),now=new Date();
       try{const prev=Object.entries(visits).filter(([,x])=>x.date===ymd(now)&&!x.leftAt).sort((a,b)=>(b[1].at||"").localeCompare(a[1].at||""))[0];
         if(prev)await db.doc("visits/"+prev[0]).set({...prev[1],leftAt:now.toISOString()});
         await db.doc("visits/"+id).set({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy||0),at:now.toISOString(),date:ymd(now),by:whoAmI(),name:""});toast(isTh()?"ปักหมุดแล้ว 📍 ตั้งชื่อได้เลย":"Pin dropped 📍 give it a name");
-        setTimeout(()=>{dropBusy=false;renderDrop();document.querySelector(`[data-vname="${id}"]`)?.focus()},300)}catch(err){dropBusy=false;renderDrop();toast(L().ro)}},
-      err=>{dropBusy=false;renderDrop();toast(err.code===1?(isTh()?"กรุณาอนุญาตตำแหน่งในการตั้งค่า":"Allow location for this app in Settings"):(isTh()?"หาตำแหน่งไม่เจอ ลองอีกครั้ง":"Couldn't get a location — try again"))},
+        setTimeout(()=>{dropBusy=false;renderDrop();renderClock();document.querySelector(`[data-vname="${id}"]`)?.focus()},300)}catch(err){dropBusy=false;renderDrop();renderClock();toast(L().ro)}},
+      err=>{dropBusy=false;renderDrop();renderClock();toast(err.code===1?(isTh()?"กรุณาอนุญาตตำแหน่งในการตั้งค่า":"Allow location for this app in Settings"):(isTh()?"หาตำแหน่งไม่เจอ ลองอีกครั้ง":"Couldn't get a location — try again"))},
       {enableHighAccuracy:true,timeout:20000,maximumAge:0});return}
   const lf=t.closest("[data-vleft]");if(lf&&db){const v=visits[lf.dataset.vleft];if(!v)return;try{await db.doc("visits/"+lf.dataset.vleft).set({...v,leftAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลาออกแล้ว 🚗":"Departure logged 🚗")}catch(err){toast(L().ro)}return}
   const sv=t.closest("[data-vsave]");if(sv&&db){const v=visits[sv.dataset.vsave];if(!v)return;
@@ -863,6 +873,23 @@ document.addEventListener("click",async e=>{const t=e.target;
     const pr=parseFloat(String(document.querySelector(`[data-pp2="${id}"]`)?.value||"").replace(/[^0-9.]/g,""))||0;const known=prodNames().find(x=>x.toLowerCase()===n.toLowerCase())||n;
     try{await db.doc("visits/"+id).set({...v,products:[...(v.products||[]),{name:known,...(pr?{price:pr}:{}),by:whoAmI()}]});toast((isTh()?"บันทึกสินค้า ":"Noted ")+known)}catch(err){toast(L().ro)}return}
   const pr=t.closest("[data-prm]");if(pr&&db){const [id,i]=pr.dataset.prm.split("|"),v=visits[id];if(!v)return;const l=[...(v.products||[])];l.splice(+i,1);try{await db.doc("visits/"+id).set({...v,products:l})}catch(err){toast(L().ro)}}});
+const hms=ms=>{const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`};
+const legStart=ol=>{const [h,m]=String(ol.out).split(":").map(Number),d=new Date(ol.k+"T00:00:00");d.setHours(h||0,m||0,0,0);return d.getTime()};
+function renderClock(){const el=$("dayClock");if(!el)return;const today=ymd(new Date());if(!db||!canWrite||sel!==today){el.hidden=true;return}el.hidden=false;const th=isTh(),ol=openLeg(),rate=+pay.rate||0;
+  const doneM=dayMins(today)-(ol&&ol.k===today?0:0),exp=dayExp(today);
+  const closedM=((hours[today]||{}).legs||[]).filter(g=>g.out&&g.back).reduce((a,g)=>a+legMins(g),0);
+  const cur=Object.entries(visits).filter(([,v])=>v.date===today).sort((a,b)=>(b[1].at||"").localeCompare(a[1].at||""))[0],here=cur&&!cur[1].leftAt?cur[1]:null;
+  const stops=Object.values(visits).filter(v=>v.date===today).length;
+  if(!ol){el.innerHTML=`<div class="lbl">${th?"นาฬิกาวันนี้":"Today's clock"}${closedM?` · ${th?"ขับไปแล้ว":"driven"} ${fmtDur(closedM)}`:""}</div>
+     <button class="start" type="button" data-hr="out">▶ ${closedM?(th?"เริ่มอีกรอบ":"Start again"):(th?"เริ่มวัน — ออกเดินทาง":"Start the day")}</button>
+     ${closedM||exp?`<div class="cost"><span>${th?"วันนี้รวม":"Today so far"}</span><b>${baht(closedM/60*rate+exp)}</b></div>`:""}`;return}
+  el.innerHTML=`<div class="lbl">⏱ ${th?"ออกตั้งแต่":"Out since"} ${esc(ol.out)}${ol.k!==today?(th?" เมื่อวาน":" yesterday"):""} · ${baht(rate)}/hr</div>
+   <div class="clk" data-clock="${legStart(ol)}" data-base="${closedM*60000}">${hms(Date.now()-legStart(ol)+closedM*60000)}</div>
+   <div class="cost"><span>${th?"ค่ารถวันนี้ (รวมค่าใช้จ่าย)":"Today so far (incl. expenses)"}</span><b data-costclk="${legStart(ol)}" data-cbase="${closedM}" data-rate="${rate}" data-exp="${exp}">${baht(((Date.now()-legStart(ol))/60000+closedM)/60*rate+exp)}</b></div>
+   ${here?`<div class="here"><span>📍 ${esc(here.name||(th?"จุดที่ "+stops:"Stop "+stops))}</span><b data-clock="${new Date(here.at).getTime()}" data-base="0">${hms(Date.now()-new Date(here.at))}</b></div>`:`<div class="here"><span>🚗 ${th?"กำลังขับ":"On the road"}${stops?` · ${stops} ${th?"จุดแวะ":"stops"}`:""}</span></div>`}
+   <div class="btns"><button class="pin" type="button" data-drop="1" ${dropBusy?"disabled":""}>📍 ${dropBusy?(th?"กำลังหาตำแหน่ง…":"Finding you…"):(th?"ถึงแล้ว ปักหมุด":"Drop pin")}</button><button class="end" type="button" data-hr="back">🏁 ${th?"จบวัน":"End day"}</button></div>`}
+setInterval(()=>{document.querySelectorAll("#dayClock [data-clock]").forEach(e=>e.textContent=hms(Date.now()-(+e.dataset.clock)+(+e.dataset.base||0)));
+  document.querySelectorAll("[data-costclk]").forEach(e=>{const m=(Date.now()-(+e.dataset.costclk))/60000+(+e.dataset.cbase||0);e.textContent=baht(m/60*(+e.dataset.rate||0)+(+e.dataset.exp||0))})},1000);
 let qlPhoto="";
 const me=()=>{const m=window.lrMember;return m&&m.role!=="owner"&&m.role!=="buddy"?{name:m.name||String(m.email||"").split("@")[0],email:m.email||""}:null};
 const forName=k=>trips[k]?.bookedBy?.name||"";
@@ -1016,7 +1043,7 @@ $("veil").addEventListener("click",async e=>{if(e.target===$("veil"))return clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetOpen)closeSheet()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-al]");if(!b||!db)return;
   try{if(b.dataset.al==="coming")await db.doc("alerts/current").update({status:"coming"});else await db.doc("alerts/current").update({active:false})}catch(err){}});
-function render(){renderBal();renderRm();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
+function render(){renderBal();renderRm();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
 
 /* ---------- translation ---------- */
 async function translate(names,note){const fb={stops:names.map(()=>""),note:""};if(!sample||(!names.some(Boolean)&&!note))return fb;
@@ -1177,10 +1204,10 @@ render();
     ()=>{clearTimeout(timer);$("conn").textContent=L().late});
   db.doc("settings/buddy").onSnapshot(d=>{buddyPin=d.exists&&d.data().pin?String(d.data().pin):null},()=>{});
   if(window.lrLine)db.collection("linefollowers").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.userId)o[x.id]=v});lineFollowers=o;if(sheetOpen&&sheetKind==="send"&&editContact)renderSheet()},()=>{});
-  db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visits=o;renderRm();renderHead();renderDaySum();if(!$("prodBox").contains(document.activeElement))renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
+  db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visits=o;renderRm();renderHead();renderDaySum();renderClock();if(!$("prodBox").contains(document.activeElement))renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
   db.collection("notes").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});notes=o;if(!document.activeElement||document.activeElement.id!=="nText")renderNotes()},()=>{});
-  db.doc("settings/pay").onSnapshot(d=>{pay=d.exists?Object.assign({rate:200,kitty:[]},d.data()):{rate:200,kitty:[]};renderPay();renderBal();renderRm();renderDaySum()},()=>{});
-  db.collection("hours").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&(v.legs||v.expenses))o[x.id]=v});hours=o;renderHoursDay();renderHoursSum();renderPay();renderBal();renderRm();renderDaySum()},()=>{});
+  db.doc("settings/pay").onSnapshot(d=>{pay=d.exists?Object.assign({rate:200,kitty:[]},d.data()):{rate:200,kitty:[]};renderPay();renderBal();renderRm();renderDaySum();renderClock()},()=>{});
+  db.collection("hours").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&(v.legs||v.expenses))o[x.id]=v});hours=o;renderHoursDay();renderHoursSum();renderPay();renderBal();renderRm();renderDaySum();renderClock()},()=>{});
   db.collection("contacts").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.name)o[x.id]=v});contacts=o;if(sheetOpen&&sheetKind==="send")renderSheet()},()=>{});
   db.collection("items").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.name)o[x.id]=v});customItems=o;if(sheetOpen&&sheetKind==="bring")rerenderBring()},()=>{});
   db.doc("settings/items").onSnapshot(d=>{hiddenItems=d.exists&&Array.isArray(d.data().hidden)?d.data().hidden:[];if(sheetOpen&&sheetKind==="bring")rerenderBring()},()=>{});
