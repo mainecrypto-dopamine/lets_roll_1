@@ -258,3 +258,29 @@
     sb.auth.onAuthStateChange((ev, s) => { if (ev === "SIGNED_IN" && !member) admit(s); if (ev === "SIGNED_OUT") location.reload(); });
   });
 })();
+
+// ---- Phone notifications (Web Push) ----
+(function () {
+  const ok = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  const b64 = s => { const p = "=".repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); };
+  async function subscribe(ask) {
+    const sb = window.lrSb; if (!sb || !ok) return false;
+    if (ask) { const p = await Notification.requestPermission(); if (p !== "granted") return false; }
+    else if (Notification.permission !== "granted") return false;
+    const { data, error } = await sb.functions.invoke("notify", { body: { action: "key" } });
+    if (error || !data?.publicKey) throw new Error("Notifications aren't set up on the server yet.");
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(data.publicKey) });
+    await sb.functions.invoke("notify", { body: { action: "subscribe", sub: sub.toJSON() } });
+    return true;
+  }
+  window.lrPush = {
+    supported: ok,
+    on: () => ok && Notification.permission === "granted",
+    enable: () => subscribe(true),
+    send: (kind, id) => window.lrSb ? window.lrSb.functions.invoke("notify", { body: { action: "send", kind, id } }).catch(() => {}) : null,
+  };
+  // keep this phone registered (role or driver may have changed)
+  setTimeout(() => { subscribe(false).catch(() => {}); }, 4000);
+})();

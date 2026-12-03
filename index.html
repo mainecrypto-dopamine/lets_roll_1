@@ -321,6 +321,13 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 .fl .acts a,.fl .acts button{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
 .dform{display:grid;gap:8px;padding:12px;border-radius:16px;border:2px dashed var(--line)}.dform input,.dform select{font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-width:0;width:100%}
 .dform .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dform label{font-size:13px;color:var(--mute);display:grid;gap:3px}.uses{display:flex;gap:6px;flex-wrap:wrap}.uses label{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 10px}
+.talk{display:grid;gap:10px}.talk h3{margin:0;display:flex;align-items:center;gap:8px}.talk .badge{background:var(--red);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.talk textarea{width:100%;min-height:70px;font:17px/1.4 Anuphan,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
+.talk .row2{display:grid;grid-template-columns:auto 1fr;gap:8px}.talk .mic{width:64px;height:56px;border-radius:18px;border:0;background:var(--sky);color:#fff;font-size:26px;cursor:pointer}
+.talk .mic.on{background:var(--red);animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.06)}}
+.talk .send{min-height:56px;border-radius:18px;border:0;background:#22c55e;color:#06210f;font:800 18px Anuphan,sans-serif;cursor:pointer}.talk .send:disabled{opacity:.6}
+.bub{max-width:88%;padding:8px 12px;border-radius:16px;background:var(--sky2);display:grid;gap:2px}.bub.me{justify-self:end;background:light-dark(#dcf8c6,#1f3a26)}.bub.new{outline:3px solid #ffd23f}
+.bub .tr{font-size:15px;color:var(--mute)}.bub small{color:var(--mute);font-size:11.5px}.thread{display:grid;gap:6px;max-height:340px;overflow:auto;padding:2px}
 .ql{display:grid;gap:10px}.ql .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .ql label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .ql input{width:100%;min-width:0;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
@@ -431,6 +438,7 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
     <div class="row" style="margin-top:12px" id="cancelRow" hidden><button class="btn ghost" type="button" id="cancel">Cancel</button></div>
     <p class="status" id="fStatus" role="status"></p>
   </section>
+  <section class="card talk" id="talkBox" hidden></section>
   <section class="card dclock" id="dayClock" hidden></section>
   <section class="card rmp" id="rmPanel" hidden></section>
   <section class="card dsum" id="daySum" hidden></section>
@@ -800,7 +808,7 @@ async function rmWrite(kind,loc,req,remove){
     await db.doc(hp(loc.d)).set({date:loc.d,legs:cur.legs||[],expenses:cur.expenses||[],...{[f]:arr},updatedAt:new Date().toISOString()});return}
   if(kind==="kitty"){const k=JSON.parse(JSON.stringify(pay.kitty||[]));if(!k[loc.i])return;if(remove)k.splice(loc.i,1);else if(req)k[loc.i].rmReq=req;else delete k[loc.i].rmReq;await db.doc(payPath()).set({...pay,kitty:k});return}
   if(kind==="visit"){const v=visits[loc.id];if(!v)return;if(remove){await db.doc("visits/"+loc.id).delete();return}const n={...v};if(req)n.rmReq=req;else delete n.rmReq;await db.doc("visits/"+loc.id).set(n);return}
-  if(kind==="trip"){if(remove){const rq=trips[loc.d]?.cancelReq;await db.doc(tp(loc.d)).update({status:"cancelled",cancelReq:null,cancelledBy:(rq?.name||"")+" + "+whoAmI(),cancelledAt:new Date().toISOString()});return}
+  if(kind==="trip"){if(remove){const rq=trips[loc.d]?.cancelReq;window.lrPush?.send("trip",drvKey(drv,loc.d));await db.doc(tp(loc.d)).update({status:"cancelled",cancelReq:null,cancelledBy:(rq?.name||"")+" + "+whoAmI(),cancelledAt:new Date().toISOString()});return}
     await db.doc(tp(loc.d)).update({cancelReq:req||null})}}
 async function rmTap(kind,loc){if(!db)return;const it=rmGet(kind,loc);if(!it)return;const th=isTh(),rq=it.rmReq;
   try{if(!rq){await rmWrite(kind,loc,{by:side(),name:whoAmI(),at:new Date().toISOString()});toast(th?`ขอ${kind==="trip"?"ยกเลิก":"ลบ"}แล้ว — รอ${sideName(side()==="boss"?"buddy":"boss")}ยืนยัน`:`Requested — waiting for ${sideName(side()==="boss"?"buddy":"boss")} to agree`)}
@@ -975,6 +983,39 @@ document.addEventListener("click",async e=>{const t=e.target;
 document.addEventListener("change",async e=>{if(!e.target.matches("[data-move]")||!db)return;const to=e.target.value;if(to===drv)return;const t=trips[sel];if(!t)return;
   if(tripsAll[drvKey(to,sel)]&&tripsAll[drvKey(to,sel)].status!=="cancelled"){toast(isTh()?"คนขับนั้นมีงานวันนั้นแล้ว":"That driver already has a trip that day");e.target.value=drv;return}
   try{await db.doc("trips/"+drvKey(to,sel)).set({...t,driver:to,status:"pending"});await db.doc(tp(sel)).delete();toast((isTh()?"ย้ายไป ":"Moved to ")+drvInfo(to).name);setDrv(to)}catch(err){toast(L().ro)}});
+let msgs={},talkBusy=false,recog=null,talkOpen=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+async function trTo(text,to){if(!sample||!text.trim())return"";try{const r=await sample.json(`You help a family in Thailand talk with their Thai driver. Translate this message into ${to==="th"?"short, polite, natural Thai (the speaker is the driver's boss and older brother figure; end with ครับ)":"simple, natural English"}. Keep names, times, numbers and places exact.
+Message: ${JSON.stringify(text)}
+Return only JSON: {"text": string}`,{modelTier:"quick"});return String(r?.text||"")}catch(e){return""}}
+function renderTalk(){const el=$("talkBox");if(!el)return;if(!db||!canWrite){el.hidden=true;return}el.hidden=false;const th=isTh(),bud=!fam(),drvN=drvInfo(drv).name;
+  const list=Object.entries(msgs).filter(([,m])=>(m.driver||"buddy")===drv).sort((a,b)=>(a[1].at||"").localeCompare(b[1].at||"")).slice(-12);
+  const unread=list.filter(([,m])=>m.from!==(bud?"buddy":"boss")&&!m.readAt).length;
+  const draft=$("talkIn")?.value||"";
+  el.innerHTML=`<h3>💬 ${bud?(th?"ข้อความจากบอส":"Messages from boss"):(th?"พูดกับ ":"Talk to ")+esc(drvN)}${unread?`<span class="badge">${unread}</span>`:""}</h3>
+   ${list.length?`<div class="thread" id="thread">${list.map(([id,m])=>{const mine=m.from===(bud?"buddy":"boss"),main=bud?(m.from==="boss"?(m.textTh||m.text):m.text):(m.from==="buddy"?(m.textEn||m.text):m.text),sub=bud?(m.from==="boss"&&m.textTh?m.text:""):(m.from==="buddy"&&m.textEn?m.text:(m.textTh||""));
+     return `<div class="bub${mine?" me":""}${!mine&&!m.readAt?" new":""}"><span>${esc(main)}</span>${sub?`<span class="tr">${esc(sub)}</span>`:""}<small>${esc(m.fromName||(m.from==="boss"?(th?"บอส":"Boss"):(th?"บัดดี้":"Buddy")))} · ${esc(new Date(m.at).toLocaleString(th?"th-TH":"en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"}))}${mine&&m.readAt?" · ✓✓":""}</small></div>`}).join("")}</div>`:""}
+   <textarea id="talkIn" placeholder="${bud?(th?"พิมพ์หรือกด 🎤 พูดตอบ…":"Type or tap 🎤 to reply…"):(th?"กด 🎤 แล้วพูด หรือพิมพ์ข้อความ…":"Tap 🎤 and speak, or type what you need…")}">${esc(draft)}</textarea>
+   <div class="row2"><button class="mic${recog?" on":""}" type="button" id="talkMic" aria-label="Speak">${recog?"■":"🎤"}</button><button class="send" type="button" id="talkSend" ${talkBusy?"disabled":""}>${talkBusy?(th?"กำลังแปล…":"Translating…"):(bud?(th?"ส่งถึงบอส":"Send to boss"):(th?"ส่งถึง ":"Send to ")+esc(drvN))} ➤</button></div>
+   ${window.lrPush?.supported&&!window.lrPush.on()?`<button class="btn ghost" type="button" id="pushOn" style="min-height:46px">🔔 ${th?"เปิดการแจ้งเตือนบนมือถือนี้":"Turn on notifications on this phone"}</button>`:""}
+   ${!SR?`<small style="color:var(--mute)">${th?"เครื่องนี้ใช้ปุ่ม 🎤 บนแป้นพิมพ์เพื่อพูดแทนได้":"On this phone, use the 🎤 on your keyboard to speak."}</small>`:""}`;
+  const t=$("thread");if(t)t.scrollTop=t.scrollHeight;
+  try{const n=unread+(!fam()?Object.values(trips).filter(x=>x.status==="pending"&&x.date>=ymd(new Date())).length:0);if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(_){}
+  if(unread&&document.visibilityState==="visible")setTimeout(markRead,1500)}
+async function markRead(){const bud=!fam(),now=new Date().toISOString();for(const [id,m] of Object.entries(msgs)){if((m.driver||"buddy")===drv&&m.from!==(bud?"buddy":"boss")&&!m.readAt){try{await db.doc("msgs/"+id).set({...m,readAt:now})}catch(e){}}}}
+document.addEventListener("click",async e=>{const t=e.target;
+  if(t.closest("#talkMic")){if(recog){recog.stop();return}if(!SR){$("talkIn")?.focus();toast(isTh()?"กด 🎤 บนแป้นพิมพ์":"Tap the 🎤 on your keyboard");return}
+    const base=$("talkIn").value?$("talkIn").value.trim()+" ":"";recog=new SR();recog.lang=isTh()?"th-TH":"en-US";recog.interimResults=true;recog.continuous=true;
+    recog.onresult=ev=>{let txt="";for(const r2 of ev.results)txt+=r2[0].transcript;const i=$("talkIn");if(i)i.value=base+txt};
+    recog.onend=()=>{recog=null;const v=$("talkIn")?.value;renderTalk();if($("talkIn"))$("talkIn").value=v||""};recog.onerror=()=>{};
+    try{recog.start();renderTalk();$("talkIn").value=base}catch(err){recog=null;toast(isTh()?"ไมค์ใช้ไม่ได้":"Microphone not available")}return}
+  if(t.id==="pushOn"){try{const ok=await window.lrPush.enable();toast(ok?(isTh()?"เปิดแจ้งเตือนแล้ว 🔔":"Notifications on 🔔"):(isTh()?"ยังไม่ได้อนุญาต":"Not allowed — check phone settings"));renderTalk()}catch(err){toast(err.message||"Error")}return}
+  if(t.closest("#talkSend")&&db&&!talkBusy){if(recog)recog.stop();const text=($("talkIn").value||"").trim();if(!text)return;talkBusy=true;renderTalk();$("talkIn").value=text;
+    const bud=!fam(),tx=await trTo(text,bud?"en":"th"),id="m"+Date.now().toString(36),doc={driver:drv,from:bud?"buddy":"boss",fromName:whoAmI(),text,at:new Date().toISOString(),...(bud?{textEn:tx}:{textTh:tx})};
+    try{await db.doc("msgs/"+id).set(doc);window.lrPush?.send("msg",id);talkBusy=false;$("talkIn").value="";renderTalk();
+      toast(isTh()?"ส่งแล้ว ✓":"Sent ✓");
+      if(!bud){const ln="https://line.me/R/msg/text/?"+encodeURIComponent(tx||text);const tb=$("talkBox");const a=document.createElement("a");a.href=ln;a.target="_blank";a.rel="noopener";a.className="btn ghost";a.style.cssText="min-height:44px;display:grid;place-items:center";a.textContent=(isTh()?"ส่งทาง LINE ด้วย":"Also send on LINE")+" 💬";tb.appendChild(a)}}
+    catch(err){talkBusy=false;renderTalk();toast(L().ro)}}});
 let qlPhoto="";
 const me=()=>{const m=window.lrMember;return m&&m.role!=="owner"&&m.role!=="buddy"?{name:m.name||String(m.email||"").split("@")[0],email:m.email||""}:null};
 const forName=k=>trips[k]?.bookedBy?.name||"";
@@ -1128,7 +1169,7 @@ $("veil").addEventListener("click",async e=>{if(e.target===$("veil"))return clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetOpen)closeSheet()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-al]");if(!b||!db)return;
   try{if(b.dataset.al==="coming")await db.doc("alerts/current").update({status:"coming"});else await db.doc("alerts/current").update({active:false})}catch(err){}});
-function render(){renderBal();renderRm();renderDrvBar();renderFleet();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
+function render(){renderBal();renderRm();renderDrvBar();renderFleet();if(document.activeElement?.id!=="talkIn")renderTalk();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
 
 /* ---------- translation ---------- */
 async function translate(names,note){const fb={stops:names.map(()=>""),note:""};if(!sample||(!names.some(Boolean)&&!note))return fb;
@@ -1173,7 +1214,7 @@ $("send").addEventListener("click",async()=>{if(!db||!plan)return;const l=L();
   const stops=plan.stops.map((s,i)=>{const p=s.pid&&places[s.pid];return p?{en:p.address,th:p.addressTh||"",label:p.name,labelTh:p.nameTh||"",pid:s.pid,link:isUrl(p.link||"")?p.link:""}:{en:s.en,th:s.th||tr.stops[i]||""}});
   const long=$("fLong").checked,doc={date:sel,time:plan.time,night:!!(plan.night&&isAdult),nightKind:plan.night?plan.nightKind:"",nightExtras:plan.night?plan.extras.filter(k=>k==="tequila"||k==="doink"):[],longTrip:long,ret:long?$("fRet").value:"",stops,note,
     noteTh:tr.note||(note===(old?.note||"")?(old?.noteTh||""):""),status:"pending",driver:drv,bookedBy:me()||old?.bookedBy||null,driverNote:old?.driverNote||"",driverNoteEn:old?.driverNoteEn||"",updatedAt:new Date().toISOString()};
-  try{await db.doc(tp(sel)).set(doc);store.set("ds-time",plan.time);$("fStatus").textContent="";
+  try{await db.doc(tp(sel)).set(doc);window.lrPush?.send("trip",drvKey(drv,sel));store.set("ds-time",plan.time);$("fStatus").textContent="";
     document.querySelector(".brand .wheel").style.animationDuration=".6s";setTimeout(()=>document.querySelector(".brand .wheel").style.animationDuration="",1600);const lane=$("lane");lane.classList.remove("drive");void lane.offsetWidth;lane.classList.add("drive");toast(l.sent);
     setTimeout(()=>{editing=false;plan=null;lane.classList.remove("drive");render()},1300)}
   catch(e){$("fStatus").textContent=e?.code==="invalid_argument"?l.ro:(e?.message||"Error")}
@@ -1266,7 +1307,7 @@ document.addEventListener("click",async e=>{
   try{if(act==="del"){await db.doc(tp(sel)).delete();return}
     if(act==="cancel"){const who=!fam()?(isTh()?"บัดดี้":"Buddy"):(me()?.name||(isTh()?"บอส":"Boss"));await db.doc(tp(sel)).update({status:"cancelled",cancelledBy:who,cancelledAt:new Date().toISOString()});toast(L().cancelled);return}
     if(act==="restore"){await db.doc(tp(sel)).update({status:"pending",cancelledBy:"",cancelledAt:""});return}
-    if(act==="accept"||act==="decline"){a.disabled=true;if(act==="accept")stampAnim=true;await db.doc(tp(sel)).update({status:act==="accept"?"accepted":"declined"});if(act==="decline"){replyOpen=true;renderTicket()}}}
+    if(act==="accept"||act==="decline"){a.disabled=true;if(act==="accept")stampAnim=true;await db.doc(tp(sel)).update({status:act==="accept"?"accepted":"declined"});window.lrPush?.send("trip",drvKey(drv,sel));if(act==="decline"){replyOpen=true;renderTicket()}}}
   catch(err){if(err?.code==="invalid_argument"){canWrite=false;$("conn").textContent=L().ro;render()}}});
 document.addEventListener("submit",async e=>{if(e.target.id!=="replyF")return;e.preventDefault();
   const txt=$("rText").value.trim();$("rStatus").textContent="…";const en=await toEnglish(txt);
@@ -1291,6 +1332,7 @@ render();
   db.doc("settings/buddy").onSnapshot(d=>{buddyPin=d.exists&&d.data().pin?String(d.data().pin):null},()=>{});
   if(window.lrLine)db.collection("linefollowers").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.userId)o[x.id]=v});lineFollowers=o;if(sheetOpen&&sheetKind==="send"&&editContact)renderSheet()},()=>{});
   db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visitsAll=o;rebuild();renderRm();renderHead();renderDaySum();renderClock();if(!$("prodBox").contains(document.activeElement))renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
+  db.collection("msgs").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});msgs=o;if(document.activeElement?.id!=="talkIn"||!recog)renderTalk()},()=>{});
   db.collection("notes").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});notes=o;if(!document.activeElement||document.activeElement.id!=="nText")renderNotes()},()=>{});
   const payRender=()=>{rebuild();renderPay();renderBal();renderRm();renderDaySum();renderClock()};
   db.collection("pay").onSnapshot(snap=>{const keep=payAll.buddy;payAll={};snap.docs.forEach(x=>{payAll[x.id]=x.data()});if(keep)payAll.buddy=keep;payRender()},()=>{});

@@ -77,3 +77,8 @@ Roles: `owner` (sees TIME TO RAGE and Bring me), `buddy`, `family`.
 2. Add the buddy's email in the app under ☰ → Team with role **buddy**.
 3. Send the buddy `https://YOUR-APP/#enter=their@email.com`. Opening it signs them in once; after that the app opens straight in.
 Only members with role `buddy` can use quick entry. Anyone who has that link can open the buddy view, so share it only with the buddy.
+
+## Phone notifications (ding + number on the app icon)
+1. Run `supabase/push.sql` in the SQL editor.
+2. Edge Functions → Deploy a new function → Via editor, name it `notify`, paste `supabase/functions/notify/index.ts`, keep "Enforce JWT verification" ON, deploy.
+3. On each phone: open the app from the home-screen icon and tap "🔔 Turn on notifications". (iPhone needs iOS 16.4+ and the app added to the home screen.)
