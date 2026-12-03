@@ -313,6 +313,14 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 .dclock .btns{display:grid;grid-template-columns:2fr 1fr;gap:8px}.dclock button{min-height:58px;border:0;border-radius:18px;font:800 18px Anuphan,sans-serif;cursor:pointer}
 .dclock .start{background:#22c55e;color:#06210f;min-height:66px;font-size:21px}.dclock .pin{background:linear-gradient(135deg,#ff5a5f,#ff8a3d);color:#fff}.dclock .end{background:rgba(255,255,255,.14);color:#fff}
 .dclock button:disabled{opacity:.6}
+.drvbar{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none}.drvbar::-webkit-scrollbar{display:none}
+.drvbar button{flex:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Anuphan,sans-serif;cursor:pointer;white-space:nowrap}
+.drvbar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.drvbar small{font-weight:600;opacity:.75}.drvbar .add{border-style:dashed;color:var(--sky)}
+.fleet{display:grid;gap:8px}.fl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--sky2)}
+.fl .ic{font-size:28px}.fl small{display:block;color:var(--mute);font-size:13px}.fl .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fl .acts a,.fl .acts button{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.dform{display:grid;gap:8px;padding:12px;border-radius:16px;border:2px dashed var(--line)}.dform input,.dform select{font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-width:0;width:100%}
+.dform .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dform label{font-size:13px;color:var(--mute);display:grid;gap:3px}.uses{display:flex;gap:6px;flex-wrap:wrap}.uses label{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 10px}
 .ql{display:grid;gap:10px}.ql .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .ql label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .ql input{width:100%;min-width:0;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
@@ -379,6 +387,7 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
   <nav class="week" id="week" aria-label="Days"></nav>
   <div class="road" aria-hidden="true"><i></i><span class="rl"><svg viewBox="0 0 64 64"><use href="#offroad"/></svg></span></div>
 </header>
+<nav class="drvbar" id="drvBar" hidden aria-label="Drivers"></nav>
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="offroad"><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(0.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(22.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(45.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(67.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(90.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(112.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(135.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(157.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(180.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(202.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(225.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(247.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(270.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(292.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(315.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(337.5 32 32)"/><circle cx="32" cy="32" r="26" fill="#262626"/><circle cx="32" cy="32" r="24" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="3 3"/><defs><radialGradient id="gold" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".35" stop-color="#ffd84a"/><stop offset=".75" stop-color="#d9a400"/><stop offset="1" stop-color="#8a6400"/></radialGradient><radialGradient id="gold2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#b88a00"/></radialGradient></defs><circle cx="32" cy="32" r="17" fill="url(#gold)" stroke="#7a5800" stroke-width="1"/><circle cx="32" cy="32" r="12.5" fill="url(#gold2)" stroke="#a87c00" stroke-width="1"/><circle cx="46.5" cy="32.0" r="1.4" fill="#e8e8e8"/><circle cx="42.3" cy="42.3" r="1.4" fill="#e8e8e8"/><circle cx="32.0" cy="46.5" r="1.4" fill="#e8e8e8"/><circle cx="21.7" cy="42.3" r="1.4" fill="#e8e8e8"/><circle cx="17.5" cy="32.0" r="1.4" fill="#e8e8e8"/><circle cx="21.7" cy="21.7" r="1.4" fill="#e8e8e8"/><circle cx="32.0" cy="17.5" r="1.4" fill="#e8e8e8"/><circle cx="42.3" cy="21.7" r="1.4" fill="#e8e8e8"/><g stroke="#8a6400" stroke-width="2"><path d="M32 20v24M20 32h24"/></g><circle cx="32" cy="32" r="6.5" fill="url(#gold)" stroke="#7a5800" stroke-width=".8"/><circle cx="32" cy="32" r="2.2" fill="#fff3a8" stroke="#8a6400" stroke-width=".6"/></g>
 <g id="ic-bag"><rect x="12" y="10" width="40" height="46" rx="6" fill="#dff7ea" stroke="#16a36a" stroke-width="3"/><rect x="12" y="10" width="40" height="8" rx="3" fill="#16a36a"/><path d="M32 46c-1-6-1-12 0-20 1 8 1 14 0 20zM32 44c-5-3-9-8-10-14 5 3 8 8 10 14zM32 44c5-3 9-8 10-14-5 3-8 8-10 14zM32 45c-6 0-10-2-13-6 5 0 9 2 13 6zM32 45c6 0 10-2 13-6-5 0-9 2-13 6z" fill="#16a36a"/></g>
@@ -434,6 +443,7 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
   <section class="hsum" id="hoursSum" hidden></section>
   <section class="pay" id="paySum" hidden></section>
   <section class="notes" id="notesBox" hidden></section>
+  <section class="card" id="fleetBox" hidden></section>
   <section id="placesWrap" hidden><h3 id="plTitle">Saved places</h3><div class="pgrid" id="places"></div>
     <details id="addWrap" style="margin-top:10px"><summary id="addSum">+ Save a new place</summary>
       <form class="add" id="plForm"><label><span id="lPlName">Name</span><input type="text" id="pName"></label><label><span id="lPlAddr">Address or Google Maps link</span><input type="text" id="pAddr"></label><label><span id="lPlTel">Phone (optional)</span><input type="text" id="pTel" inputmode="tel"></label><label><span id="lPlPic">Photo of the entrance (optional)</span><input type="file" id="pPic" accept="image/*"></label><div><b style="font-size:15px">Sticker (optional)</b><div class="ipick" id="pIcons" style="margin-top:6px"></div></div><div class="row"><button class="btn main" type="submit" id="pSave">Save place</button><button class="btn ghost" type="button" id="pCancel">Cancel</button></div><p class="status" id="pStatus"></p></form>
@@ -548,7 +558,7 @@ function renderTicket(){const t=trips[sel],l=L(),th=isTh(),bud=!fam(),el=$("tick
   let acts="";
   if(bud&&canWrite&&db){acts=`<div class="row">${t.status!=="accepted"?`<button class="btn yes" type="button" data-a="accept">✓ ${l.accept}</button>`:""}${t.status!=="declined"?`<button class="btn warn" type="button" data-a="decline">${l.decline}</button>`:""}<button class="btn ghost" type="button" data-a="reply">${l.reply}</button>${t.status!=="cancelled"?`<button class="btn cancel" type="button" data-a="cancel">${l.cancel}</button>`:""}</div>`+
     (replyOpen?`<form id="replyF" style="display:grid;gap:10px"><textarea id="rText" aria-label="${l.reply}">${esc(t.driverNote||"")}</textarea><div class="row"><button class="btn main" type="submit">${l.sendReply}</button></div><p class="status" id="rStatus"></p></form>`:"")}
-  else if(!bud&&canWrite&&db)acts=`<div class="row"><button class="btn main" type="button" data-a="edit">${l.edit}</button><button class="btn ghost" type="button" data-send="trip">${l.line}</button><button class="btn ghost" type="button" data-a="copy">${l.copy}</button>${t.status==="cancelled"?`<button class="btn main" type="button" data-a="restore">${l.restore}</button><button class="btn warn" type="button" data-a="del">${l.del}</button>`:`<button class="btn cancel" type="button" data-a="cancel">${l.cancel}</button>`}</div>`;
+  else if(!bud&&canWrite&&db)acts=`<div class="row"><button class="btn main" type="button" data-a="edit">${l.edit}</button><button class="btn ghost" type="button" data-send="trip">${l.line}</button><button class="btn ghost" type="button" data-a="copy">${l.copy}</button>${t.status==="cancelled"?`<button class="btn main" type="button" data-a="restore">${l.restore}</button><button class="btn warn" type="button" data-a="del">${l.del}</button>`:`<button class="btn cancel" type="button" data-a="cancel">${l.cancel}</button>`}</div>${isAdult&&drvList().length>1?`<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;color:var(--mute)">↪ ${th?"ย้ายไปคนขับ":"Move to driver"}<select data-move="1" style="flex:1;font-size:16px;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)">${drvList().map(([id,d])=>`<option value="${esc(id)}"${id===drv?" selected":""}>${(VEH[d.vehicle]||VEH.car).i} ${esc(d.name)}</option>`).join("")}</select></label>`:""}`;
   else acts=`<div class="row"><button class="btn ghost" type="button" data-a="copy">${l.copy}</button></div>`;
   const cx=t.status==="cancelled"?`<div class="cxl">❌ ${l.cancelled}${t.cancelledBy?` · ${esc(t.cancelledBy)}`:""}${t.cancelledAt?` · ${esc(new Date(t.cancelledAt).toLocaleTimeString(th?"th-TH":"en-GB",{hour:"2-digit",minute:"2-digit"}))}`:""}</div>`:"";
   const cr=t.cancelReq&&t.status!=="cancelled"?`<div class="pendtag" style="font-size:15px">⏳ ${t.cancelReq.by===side()?(th?"คุณขอยกเลิกแล้ว — รออีกฝ่ายยืนยัน":"You asked to cancel — waiting for the other side"):`${esc(t.cancelReq.name||sideName(t.cancelReq.by))} ${th?"ขอยกเลิก — กดยกเลิกเพื่อยืนยัน":"wants to cancel — tap Cancel trip to agree"}`}</div>`:"";
@@ -579,7 +589,7 @@ function hoursCard(){if(!db)return"";const th=isTh(),legs=(hours[sel]||{}).legs|
    ${((hours[sel]||{}).expenses||[]).map((x,i)=>`<div class="exp"${x.rmReq?' style="outline:2px dashed #ffb020"':""}>${pendTag(x.rmReq)}<input value="${esc(x.label||"")}" data-exin="${i}:label" placeholder="${th?"ค่าอะไร (น้ำมัน, ทางด่วน…)":"What for (fuel, tolls…)"}" aria-label="Expense"><input inputmode="decimal" value="${esc(x.amount??"")}" data-exin="${i}:amount" placeholder="฿" aria-label="Amount">${x.receipt?`<a href="${esc(x.receipt)}" target="_blank" rel="noopener"><img src="${esc(x.receipt)}" alt="Receipt" style="width:40px;height:40px;object-fit:cover;border-radius:8px"></a>`:canWrite?`<label style="cursor:pointer;font-size:22px" title="Receipt photo">📷<input type="file" accept="image/*" capture="environment" data-exph="${i}" hidden></label>`:""}${canWrite?`<button class="x" type="button" data-exrm="${i}" aria-label="Remove">${th?"ลบ":"Remove"}</button>`:""}</div>`).join("")}
    ${canWrite?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label class="add" style="display:grid;place-items:center;cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink)">📷 ${th?"ถ่ายใบเสร็จ":"Snap receipt"}<input type="file" accept="image/*" capture="environment" id="exSnap" hidden></label><button class="add" type="button" data-hr="exp">+ ${th?"เพิ่มค่าใช้จ่าย":"Add expense"} ⛽</button></div>`:""}
    ${legs.length?"":`<p class="hint" style="margin:0">${th?"กด ออกเดินทาง ตอนออก และ กลับถึงแล้ว ตอนกลับ":"Tap Left when you head out and Back when you're home. You can fix the times after."}</p>`}</div>`}
-async function saveHours(legs,expenses){const k=sel,cur=hours[k]||{};try{await db.doc("hours/"+k).set({date:k,legs:legs??cur.legs??[],expenses:expenses??cur.expenses??[],updatedAt:new Date().toISOString()})}catch(e){toast(L().ro)}}
+async function saveHours(legs,expenses){const k=sel,cur=hours[k]||{};try{await db.doc(hp(k)).set({date:k,legs:legs??cur.legs??[],expenses:expenses??cur.expenses??[],updatedAt:new Date().toISOString()})}catch(e){toast(L().ro)}}
 function renderHoursSum(){const el=$("hoursSum");if(!db){el.hidden=true;return}const th=isTh(),ks=Object.keys(hours).filter(k=>dayMins(k)>0).sort().reverse();
   el.hidden=false;
   const d=new Date(),mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7)),wk=ymd(mon),mo=ymd(new Date(d.getFullYear(),d.getMonth(),1));
@@ -590,13 +600,13 @@ function renderHoursSum(){const el=$("hoursSum");if(!db){el.hidden=true;return}c
    <table><tbody>${ks.slice(0,14).map(k=>{const g=(hours[k].legs||[]);return `<tr data-d="${k}" style="cursor:pointer"><td><b>${esc(fmtDay(k,th,{weekday:"short",day:"numeric",month:"short"}))}</b><br><span style="color:var(--mute);font-size:13px">${g.map(x=>esc(x.out||"?")+"–"+esc(x.back||"…")).join(", ")}</span></td><td>${fmtDur(dayMins(k))}</td></tr>`}).join("")}</tbody></table>`:""}`}
 document.addEventListener("click",async e=>{const u=e.target.closest("[data-undostart]");if(!u||!db)return;const ol=openLeg();if(!ol)return;
   if(!u.dataset.sure){u.dataset.sure="1";u.textContent=isTh()?"กดอีกครั้งเพื่อยกเลิก":"Tap again to cancel";return}
-  const cur=hours[ol.k]||{},L2=JSON.parse(JSON.stringify(cur.legs||[]));L2.splice(ol.i,1);try{await db.doc("hours/"+ol.k).set({date:ol.k,legs:L2,expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"ยกเลิกแล้ว":"Start cancelled")}catch(err){toast(L().ro)}});
+  const cur=hours[ol.k]||{},L2=JSON.parse(JSON.stringify(cur.legs||[]));L2.splice(ol.i,1);try{await db.doc(hp(ol.k)).set({date:ol.k,legs:L2,expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"ยกเลิกแล้ว":"Start cancelled")}catch(err){toast(L().ro)}});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-hr],[data-hrrm]");if(!b||!db)return;
   if(b.dataset.hr==="out"||b.dataset.hr==="back"){const t=ymd(new Date()),ol=openLeg();try{
-      if(b.dataset.hr==="out"){if(ol)return;const cur=hours[t]||{};await db.doc("hours/"+t).set({date:t,legs:[...(cur.legs||[]),{out:nowHM(),back:""}],expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลาออกแล้ว 🚗":"Left at "+nowHM()+" 🚗")}
+      if(b.dataset.hr==="out"){if(ol)return;const cur=hours[t]||{};await db.doc(hp(t)).set({date:t,legs:[...(cur.legs||[]),{out:nowHM(),back:""}],expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลาออกแล้ว 🚗":"Left at "+nowHM()+" 🚗")}
       else{if(!ol)return;if(b.classList.contains("end")&&!b.dataset.sure){b.dataset.sure="1";b.textContent=isTh()?"กดอีกครั้ง":"Tap again";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;renderClock()}},3000);return}
         const vis=Object.entries(visits).filter(([,v])=>v.date===ymd(new Date())&&!v.leftAt);for(const [vid,v] of vis)await db.doc("visits/"+vid).set({...v,leftAt:new Date().toISOString()});
-        const cur=hours[ol.k]||{},L=JSON.parse(JSON.stringify(cur.legs||[]));L[ol.i].back=nowHM();await db.doc("hours/"+ol.k).set({date:ol.k,legs:L,expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลากลับแล้ว 🏠":"Back at "+nowHM()+" 🏠")}}catch(err){toast(L().ro)}return}const legs=JSON.parse(JSON.stringify((hours[sel]||{}).legs||[]));
+        const cur=hours[ol.k]||{},L=JSON.parse(JSON.stringify(cur.legs||[]));L[ol.i].back=nowHM();await db.doc(hp(ol.k)).set({date:ol.k,legs:L,expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลากลับแล้ว 🏠":"Back at "+nowHM()+" 🏠")}}catch(err){toast(L().ro)}return}const legs=JSON.parse(JSON.stringify((hours[sel]||{}).legs||[]));
   if(b.dataset.hrrm!=null){await rmTap("leg",{d:sel,i:+b.dataset.hrrm});return}else if(b.dataset.hr==="out")legs.push({out:nowHM(),back:""});else if(b.dataset.hr==="back"&&legs.length)legs[legs.length-1].back=nowHM();else if(b.dataset.hr==="add")legs.push({out:"",back:""});else if(b.dataset.hr==="exp"){const ex=JSON.parse(JSON.stringify((hours[sel]||{}).expenses||[]));ex.push({label:"",amount:""});await saveHours(null,ex);setTimeout(()=>{const ins=$("hoursDay").querySelectorAll('[data-exin$=":label"]');ins[ins.length-1]?.focus()},300);return}
   await saveHours(legs);if(b.dataset.hr==="add"){setTimeout(()=>{const ins=$("hoursDay").querySelectorAll('[data-hrin$=":out"]');ins[ins.length-1]?.focus()},300);return}if(b.dataset.hr)toast(b.dataset.hr==="out"?(isTh()?"บันทึกเวลาออกแล้ว 🚗":"Left at "+nowHM()+" 🚗"):(isTh()?"บันทึกเวลากลับแล้ว 🏠":"Back at "+nowHM()+" 🏠"))});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-hday]");if(!b)return;const d=parse(sel);d.setDate(d.getDate()+ +b.dataset.hday);const k=ymd(d);if(k>ymd(new Date()))return;sel=k;editing=false;plan=null;render();setTimeout(()=>$("hoursDay").scrollIntoView({block:"start"}),30)});
@@ -633,8 +643,8 @@ Return only JSON: {"tag": one of "hours","expenses","kitty","plan","mixed","othe
 async function applyNote(id){const n=notes[id];if(!n||!n.found)return;const f=n.found;
   try{const by={};(f.hours||[]).forEach(h=>{if(/^\d{4}-\d\d-\d\d$/.test(h.date||""))(by[h.date]??={legs:[],ex:[]}).legs.push({out:h.out||"",back:h.back||""})});
     (f.expenses||[]).forEach(x=>{if(/^\d{4}-\d\d-\d\d$/.test(x.date||"")&&+x.amount)(by[x.date]??={legs:[],ex:[]}).ex.push({label:x.label||"Expense",amount:+x.amount,note:id})});
-    for(const [d,v] of Object.entries(by)){const cur=hours[d]||{};await db.doc("hours/"+d).set({date:d,legs:[...(cur.legs||[]),...v.legs],expenses:[...(cur.expenses||[]),...v.ex],updatedAt:new Date().toISOString()})}
-    if((f.kitty||[]).length)await db.doc("settings/pay").set({...pay,kitty:[...(pay.kitty||[]),...f.kitty.filter(x=>+x.amount).map(x=>({date:x.date||ymd(new Date()),amount:+x.amount,note:x.note||""}))]});
+    for(const [d,v] of Object.entries(by)){const cur=hours[d]||{};await db.doc(hp(d)).set({date:d,legs:[...(cur.legs||[]),...v.legs],expenses:[...(cur.expenses||[]),...v.ex],updatedAt:new Date().toISOString()})}
+    if((f.kitty||[]).length)await db.doc(payPath()).set({...pay,kitty:[...(pay.kitty||[]),...f.kitty.filter(x=>+x.amount).map(x=>({date:x.date||ymd(new Date()),amount:+x.amount,note:x.note||""}))]});
     await db.doc("notes/"+id).set({...n,applied:true});toast(isTh()?"เพิ่มแล้ว ✓":"Added to your log ✓")}catch(e){toast(L().ro)}}
 document.addEventListener("change",async e=>{if(e.target.id!=="nPics")return;const t=$("nText")?.value||"";for(const f of [...e.target.files].slice(0,8)){try{notePhotos.push(await shrink(f,800))}catch(_){}}renderNotes();$("nText").value=t});
 document.addEventListener("click",async e=>{const t=e.target;
@@ -683,7 +693,7 @@ function renderPay(){const el=$("paySum");if(!db||!(isAdult||!fam())){el.hidden=
      <button class="btn main" type="button" id="kAdd">+ ${th?"เติมเงิน":"Add to kitty"}</button></div>
 `:""}
    ${(pay.kitty||[]).length?`<details><summary style="cursor:pointer;color:var(--sky);font-weight:600">💵 ${th?"รายการเติมเงินทั้งหมด":"All kitty payments"} (${(pay.kitty||[]).length})</summary>${(pay.kitty||[]).map((x,i)=>`<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)">${pendTag(x.rmReq)}<span>${esc(fmtDay(x.date,th,{weekday:"short",day:"numeric",month:"short"}))} · <b>${baht(+x.amount)}</b>${x.note?` <small style="color:var(--mute)">${esc(x.note)}</small>`:""}</span>${canWrite?`<button class="btn warn" type="button" data-krm="${i}" style="min-height:44px">${th?"ลบ":"Remove"}</button>`:""}</div>`).join("")}</details>`:""}`}
-document.addEventListener("change",async e=>{if(e.target.id!=="qrPic"||!e.target.files?.[0]||!db)return;try{const u=await shrink(e.target.files[0],1100);await db.doc("settings/pay").set({...pay,qr:u});toast(isTh()?"บันทึก QR แล้ว":"QR saved")}catch(err){toast(L().ro)}});
+document.addEventListener("change",async e=>{if(e.target.id!=="qrPic"||!e.target.files?.[0]||!db)return;try{const u=await shrink(e.target.files[0],1100);await db.doc(payPath()).set({...pay,qr:u});toast(isTh()?"บันทึก QR แล้ว":"QR saved")}catch(err){toast(L().ro)}});
 let qrIdx=0;
 function kittyBal(){const rate=+pay.rate||0,k=(pay.kitty||[]).reduce((t,x)=>t+(+x.amount||0),0),c=Object.keys(hours).reduce((t,k2)=>t+dayMins(k2)/60*rate+dayExp(k2),0);return k-c}
 function renderBal(){const b=$("qrTop");if(!b)return;b.hidden=!(db&&(isAdult||!fam()));if(b.hidden)return;const v=kittyBal();
@@ -706,7 +716,7 @@ function showQR(adding){const th=isTh(),qs=qrList();$("qrOver")?.remove();if(qrI
      <label class="btn main" style="cursor:pointer;display:grid;place-items:center;min-height:56px;font-size:18px">📷 ${th?"เลือกรูป QR":"Choose QR photo"}<input type="file" accept="image/*" id="qrNewPic" hidden></label>
      ${qs.length?`<button class="btn ghost" type="button" id="qrCancelAdd" style="min-height:48px">${th?"ยกเลิก":"Cancel"}</button>`:""}</div>`}</div>`;
   document.body.appendChild(o)}
-async function saveQrs(list){const rest={...pay};delete rest.qr;delete rest.qrName;await db.doc("settings/pay").set({...rest,qrs:list})}
+async function saveQrs(list){const rest={...pay};delete rest.qr;delete rest.qrName;await db.doc(payPath()).set({...rest,qrs:list})}
 document.addEventListener("change",async e=>{if(e.target.id!=="qrNewPic"||!e.target.files?.[0]||!db)return;const th=isTh();
   try{const img=await shrink(e.target.files[0],1100),name=($("qrNewName")?.value||"").trim()||(th?"QR ใหม่":"New QR"),l=qrList();l.push({name,img});await saveQrs(l);qrIdx=l.length-1;toast(th?"บันทึก QR แล้ว ✓":"QR saved ✓");setTimeout(()=>showQR(),250)}catch(err){toast(L().ro)}});
 document.addEventListener("click",async e=>{const id=e.target.id,th=isTh();
@@ -719,11 +729,11 @@ document.addEventListener("click",async e=>{const id=e.target.id,th=isTh();
 document.addEventListener("click",async e=>{const id=e.target.id;
   if(id==="qrShow"){qrIdx=0;showQR(!qrList().length);return}
   if(id==="qrClose"){$("qrOver")?.remove();return}
-  if(id==="qrLog"&&db){const amt=parseFloat(String($("qrAmt").value).replace(/[^0-9.]/g,""));if(!amt)return;try{await db.doc("settings/pay").set({...pay,kitty:[...(pay.kitty||[]),{date:ymd(new Date()),amount:amt,note:"QR top-up"}]});$("qrOver")?.remove();toast((isTh()?"เติมเงินแล้ว ":"Added to kitty: ")+baht(amt))}catch(err){toast(L().ro)}}});
+  if(id==="qrLog"&&db){const amt=parseFloat(String($("qrAmt").value).replace(/[^0-9.]/g,""));if(!amt)return;try{await db.doc(payPath()).set({...pay,kitty:[...(pay.kitty||[]),{date:ymd(new Date()),amount:amt,note:"QR top-up"}]});$("qrOver")?.remove();toast((isTh()?"เติมเงินแล้ว ":"Added to kitty: ")+baht(amt))}catch(err){toast(L().ro)}}});
 document.addEventListener("click",async e=>{const pp=e.target.closest("[data-pp]");if(pp){payPeriod=pp.dataset.pp;renderPay();return}
-  if(e.target.id==="kAdd"&&db){const amt=parseFloat(String($("kAmt").value).replace(/[^0-9.]/g,""));if(!amt)return;const k=[...(pay.kitty||[]),{date:$("kDate").value||ymd(new Date()),amount:amt}];try{await db.doc("settings/pay").set({...pay,kitty:k});toast((isTh()?"เติมเงินแล้ว ":"Added to kitty: ")+baht(amt))}catch(err){toast(L().ro)}return}
+  if(e.target.id==="kAdd"&&db){const amt=parseFloat(String($("kAmt").value).replace(/[^0-9.]/g,""));if(!amt)return;const k=[...(pay.kitty||[]),{date:$("kDate").value||ymd(new Date()),amount:amt}];try{await db.doc(payPath()).set({...pay,kitty:k});toast((isTh()?"เติมเงินแล้ว ":"Added to kitty: ")+baht(amt))}catch(err){toast(L().ro)}return}
   const kr=e.target.closest("[data-krm]");if(kr&&db){await rmTap("kitty",{i:+kr.dataset.krm})}});
-document.addEventListener("change",async e=>{if(e.target.id!=="payRate"||!db)return;const v=parseFloat(String(e.target.value).replace(/[^0-9.]/g,""));if(!(v>=0))return;try{await db.doc("settings/pay").set({...pay,rate:v})}catch(err){toast(L().ro)}});
+document.addEventListener("change",async e=>{if(e.target.id!=="payRate"||!db)return;const v=parseFloat(String(e.target.value).replace(/[^0-9.]/g,""));if(!(v>=0))return;try{await db.doc(payPath()).set({...pay,rate:v})}catch(err){toast(L().ro)}});
 let visits={},dropBusy=false,visQ="",visShow=15;
 const mapUrl=v=>`https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lng}`;
 function renderDrop(){const el=$("dropBox");if(!db||!canWrite){el.hidden=true;return}el.hidden=false;const th=isTh(),q=visQ.toLowerCase();
@@ -769,7 +779,7 @@ document.addEventListener("click",async e=>{const t=e.target;
     navigator.geolocation.getCurrentPosition(async p=>{const id="v"+Date.now().toString(36),now=new Date();
       try{const prev=Object.entries(visits).filter(([,x])=>x.date===ymd(now)&&!x.leftAt).sort((a,b)=>(b[1].at||"").localeCompare(a[1].at||""))[0];
         if(prev)await db.doc("visits/"+prev[0]).set({...prev[1],leftAt:now.toISOString()});
-        await db.doc("visits/"+id).set({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy||0),at:now.toISOString(),date:ymd(now),by:whoAmI(),name:""});toast(isTh()?"ปักหมุดแล้ว 📍 ตั้งชื่อได้เลย":"Pin dropped 📍 give it a name");
+        await db.doc("visits/"+id).set({driver:drv,lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy||0),at:now.toISOString(),date:ymd(now),by:whoAmI(),name:""});toast(isTh()?"ปักหมุดแล้ว 📍 ตั้งชื่อได้เลย":"Pin dropped 📍 give it a name");
         setTimeout(()=>{dropBusy=false;renderDrop();renderClock();document.querySelector(`[data-vname="${id}"]`)?.focus()},300)}catch(err){dropBusy=false;renderDrop();renderClock();toast(L().ro)}},
       err=>{dropBusy=false;renderDrop();renderClock();toast(err.code===1?(isTh()?"กรุณาอนุญาตตำแหน่งในการตั้งค่า":"Allow location for this app in Settings"):(isTh()?"หาตำแหน่งไม่เจอ ลองอีกครั้ง":"Couldn't get a location — try again"))},
       {enableHighAccuracy:true,timeout:20000,maximumAge:0});return}
@@ -787,11 +797,11 @@ function rmGet(kind,loc){if(kind==="leg")return(hours[loc.d]?.legs||[])[loc.i];i
 async function rmWrite(kind,loc,req,remove){
   if(kind==="leg"||kind==="exp"){const cur=hours[loc.d]||{},f=kind==="leg"?"legs":"expenses",arr=JSON.parse(JSON.stringify(cur[f]||[]));if(!arr[loc.i])return;
     if(remove)arr.splice(loc.i,1);else if(req)arr[loc.i].rmReq=req;else delete arr[loc.i].rmReq;
-    await db.doc("hours/"+loc.d).set({date:loc.d,legs:cur.legs||[],expenses:cur.expenses||[],...{[f]:arr},updatedAt:new Date().toISOString()});return}
-  if(kind==="kitty"){const k=JSON.parse(JSON.stringify(pay.kitty||[]));if(!k[loc.i])return;if(remove)k.splice(loc.i,1);else if(req)k[loc.i].rmReq=req;else delete k[loc.i].rmReq;await db.doc("settings/pay").set({...pay,kitty:k});return}
+    await db.doc(hp(loc.d)).set({date:loc.d,legs:cur.legs||[],expenses:cur.expenses||[],...{[f]:arr},updatedAt:new Date().toISOString()});return}
+  if(kind==="kitty"){const k=JSON.parse(JSON.stringify(pay.kitty||[]));if(!k[loc.i])return;if(remove)k.splice(loc.i,1);else if(req)k[loc.i].rmReq=req;else delete k[loc.i].rmReq;await db.doc(payPath()).set({...pay,kitty:k});return}
   if(kind==="visit"){const v=visits[loc.id];if(!v)return;if(remove){await db.doc("visits/"+loc.id).delete();return}const n={...v};if(req)n.rmReq=req;else delete n.rmReq;await db.doc("visits/"+loc.id).set(n);return}
-  if(kind==="trip"){if(remove){const rq=trips[loc.d]?.cancelReq;await db.doc("trips/"+loc.d).update({status:"cancelled",cancelReq:null,cancelledBy:(rq?.name||"")+" + "+whoAmI(),cancelledAt:new Date().toISOString()});return}
-    await db.doc("trips/"+loc.d).update({cancelReq:req||null})}}
+  if(kind==="trip"){if(remove){const rq=trips[loc.d]?.cancelReq;await db.doc(tp(loc.d)).update({status:"cancelled",cancelReq:null,cancelledBy:(rq?.name||"")+" + "+whoAmI(),cancelledAt:new Date().toISOString()});return}
+    await db.doc(tp(loc.d)).update({cancelReq:req||null})}}
 async function rmTap(kind,loc){if(!db)return;const it=rmGet(kind,loc);if(!it)return;const th=isTh(),rq=it.rmReq;
   try{if(!rq){await rmWrite(kind,loc,{by:side(),name:whoAmI(),at:new Date().toISOString()});toast(th?`ขอ${kind==="trip"?"ยกเลิก":"ลบ"}แล้ว — รอ${sideName(side()==="boss"?"buddy":"boss")}ยืนยัน`:`Requested — waiting for ${sideName(side()==="boss"?"buddy":"boss")} to agree`)}
     else if(rq.by===side())toast(th?"รออีกฝ่ายยืนยันอยู่":"Still waiting for the other side");
@@ -909,6 +919,62 @@ function renderClock(){const el=$("dayClock");if(!el)return;const today=ymd(new 
    <div class="lbl" style="text-align:center">${th?"กด 🏁 จบวัน 2 ครั้งเพื่อหยุดนาฬิกา":"Tap 🏁 End day twice to stop the clock"}${Date.now()-legStart(ol)<15*60000?` · <button type="button" data-undostart="1" style="all:unset;cursor:pointer;text-decoration:underline;color:#ffd23f">${th?"กดผิด? ยกเลิกการเริ่ม":"Started by mistake? Cancel it"}</button>`:""}</div>`}
 setInterval(()=>{document.querySelectorAll("#dayClock [data-clock]").forEach(e=>e.textContent=hms(Date.now()-(+e.dataset.clock)+(+e.dataset.base||0)));
   document.querySelectorAll("[data-costclk]").forEach(e=>{const m=(Date.now()-(+e.dataset.costclk))/60000+(+e.dataset.cbase||0);e.textContent=baht(m/60*(+e.dataset.rate||0)+(+e.dataset.exp||0))})},1000);
+let drv=store.get("ds-drv")||"buddy",drivers={},tripsAll={},hoursAll={},visitsAll={},payAll={},drvLocked=false;
+const DEF_PAY={rate:200,kitty:[]};
+const VEH={car:{i:"🚗",en:"Car",th:"รถเก๋ง"},van:{i:"🚐",en:"Van",th:"รถตู้"},truck:{i:"🚚",en:"Truck",th:"รถบรรทุก"},fridge:{i:"🧊",en:"Refrigerated truck",th:"รถห้องเย็น"},bike:{i:"🛵",en:"Motorbike",th:"มอเตอร์ไซค์"}};
+const USES={personal:{en:"Personal",th:"ส่วนตัว"},house:{en:"House",th:"บ้าน"},kids:{en:"Kids",th:"ลูกๆ"},delivery:{en:"Delivery",th:"ส่งของ"}};
+const drvKey=(id,k)=>id==="buddy"?k:id+"~"+k;
+const keyDrv=id=>id.includes("~")?id.split("~")[0]:"buddy",keyDate=id=>id.includes("~")?id.split("~")[1]:id;
+const tp=k=>"trips/"+drvKey(drv,k),hp=k=>"hours/"+drvKey(drv,k),payPath=()=>drv==="buddy"?"settings/pay":"pay/"+drv;
+const drvList=()=>{const o={buddy:{name:"My Buddy",vehicle:"car",rate:200,order:0},...drivers};if(drivers.buddy)o.buddy={...o.buddy,...drivers.buddy};return Object.entries(o).sort((a,b)=>(a[1].order??9)-(b[1].order??9)||String(a[1].name).localeCompare(b[1].name))};
+const drvInfo=id=>Object.fromEntries(drvList())[id]||{name:id,vehicle:"car"};
+const myEmail=()=>String(window.lrMember?.email||"").toLowerCase();
+const onlyMine=()=>!!window.lrMember&&!isAdult&&fam();
+function rebuild(){const t={},h={},v={};
+  Object.entries(tripsAll).forEach(([id,x])=>{if(keyDrv(id)!==drv)return;if(onlyMine()&&String(x.bookedBy?.email||"").toLowerCase()!==myEmail())return;t[keyDate(id)]=x});
+  Object.entries(hoursAll).forEach(([id,x])=>{if(keyDrv(id)===drv)h[keyDate(id)]=x});
+  Object.entries(visitsAll).forEach(([id,x])=>{if((x.driver||"buddy")===drv)v[id]=x});
+  trips=t;hours=h;visits=v;pay=Object.assign({},DEF_PAY,{rate:+drvInfo(drv).rate||200},payAll[drv]||{})}
+function setDrv(id){if(drvLocked)return;drv=id;store.set("ds-drv",id);rebuild();editing=false;plan=null;render();renderDrvBar()}
+function lockDrv(){const m=window.lrMember;if(!m||m.role!=="buddy"){drvLocked=false;return}const e=String(m.email||"").toLowerCase();
+  const hit=Object.entries(drivers).find(([,d])=>String(d.email||"").toLowerCase()===e);drv=hit?hit[0]:"buddy";drvLocked=true}
+function renderDrvBar(){const el=$("drvBar");if(!el)return;const th=isTh();if(!db||drvLocked||!fam()){el.hidden=true;return}
+  const act=drvList().filter(([id,d])=>!d.backup||id===drv),today=ymd(new Date());if(act.length<2&&!isAdult){el.hidden=true;return}el.hidden=false;
+  const up=id=>Object.entries(tripsAll).filter(([k,t])=>keyDrv(k)===id&&keyDate(k)>=today&&t.status!=="cancelled"&&(!onlyMine()||String(t.bookedBy?.email||"").toLowerCase()===myEmail())).length;
+  el.innerHTML=act.map(([id,d])=>{const v=VEH[d.vehicle]||VEH.car,n=up(id);return `<button type="button" data-drv="${esc(id)}" aria-pressed="${id===drv}">${v.i} ${esc(d.name)}${d.seats?` <small>${esc(d.seats)}👤</small>`:""}${n?` <small>· ${n}</small>`:""}</button>`}).join("")+(isAdult?`<button type="button" class="add" data-fleet="1">+ ${th?"คนขับ":"Driver"}</button>`:"");requestAnimationFrame(()=>el.querySelector("[aria-pressed=true]")?.scrollIntoView({inline:"nearest",block:"nearest"}))}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-drv]");if(b){setDrv(b.dataset.drv);return}
+  if(e.target.closest("[data-fleet]")){fleetForm={};renderFleet();setTimeout(()=>{$("fleetBox").scrollIntoView({behavior:"smooth",block:"start"});$("dfName")?.focus()},50)}});
+let fleetForm=null;
+function renderFleet(){const el=$("fleetBox");if(!el)return;if(!db||!isAdult){el.hidden=true;return}el.hidden=false;const th=isTh(),list=drvList();
+  const row=([id,d])=>{const v=VEH[d.vehicle]||VEH.car,tel=String(d.phone||"").replace(/[^0-9+]/g,""),uses=(d.uses||[]).map(u=>th?USES[u]?.th:USES[u]?.en).filter(Boolean).join(", ");
+    return `<div class="fl"><span class="ic">${v.i}</span><span><b>${esc(d.name)}</b>${d.backup?` <small style="display:inline">· ${th?"สำรอง":"backup"}</small>`:""}<small>${esc(th?v.th:v.en)}${d.seats?` · ${esc(d.seats)} ${th?"ที่นั่ง":"seats"}`:""} · ${baht(+d.rate||200)}/hr${uses?" · "+esc(uses):""}</small>${d.phone?`<small>📞 ${esc(d.phone)}</small>`:""}</span>
+     <span class="acts">${tel?`<a href="tel:${esc(tel)}">📞</a>`:""}${d.backup?`<button type="button" data-dact="${esc(id)}">${th?"ใช้คนนี้":"Use"}</button>`:""}${id!=="buddy"||true?`<button type="button" data-dedit="${esc(id)}">✏️</button>`:""}</span></div>`};
+  const f=fleetForm,fd=f||{};
+  el.innerHTML=`<div class="fleet"><h3 style="margin:0">🚘 ${th?"คนขับและรถ":"Drivers & vehicles"}</h3>
+   ${list.filter(([,d])=>!d.backup).map(row).join("")}
+   ${list.some(([,d])=>d.backup)?`<h3 style="margin:6px 0 0">📇 ${th?"คนขับสำรอง (โทรเรียกได้)":"Backup drivers — Rolodex"}</h3>${list.filter(([,d])=>d.backup).map(row).join("")}`:""}
+   ${f?`<div class="dform"><b>${fd.id?(th?"แก้ไขคนขับ":"Edit driver"):(th?"เพิ่มคนขับ":"Add a driver")}</b>
+     <input id="dfName" placeholder="${th?"ชื่อ (เช่น พี่เอก รถตู้)":"Name (e.g. Van — P'Ek)"}" value="${esc(fd.name||"")}">
+     <div class="g"><label>${th?"รถ":"Vehicle"}<select id="dfVeh">${Object.entries(VEH).map(([k,v])=>`<option value="${k}"${(fd.vehicle||"car")===k?" selected":""}>${v.i} ${th?v.th:v.en}</option>`).join("")}</select></label>
+      <label>${th?"ที่นั่ง":"Seats"}<input id="dfSeats" inputmode="numeric" value="${esc(fd.seats||"")}" placeholder="4"></label>
+      <label>${th?"เบอร์โทร":"Phone"}<input id="dfPhone" inputmode="tel" value="${esc(fd.phone||"")}" placeholder="08x xxx xxxx"></label>
+      <label>${th?"ค่าจ้าง/ชม. (฿)":"Rate per hour (฿)"}<input id="dfRate" inputmode="decimal" value="${esc(fd.rate||200)}"></label></div>
+     <label>${th?"อีเมล (ถ้าให้เขาใช้แอป)":"Email (if he will use the app)"}<input id="dfEmail" type="email" value="${esc(fd.email||"")}" placeholder="name@gmail.com"></label>
+     <div class="uses">${Object.entries(USES).map(([k,u])=>`<label><input type="checkbox" data-duse="${k}"${(fd.uses||[]).includes(k)?" checked":""}> ${th?u.th:u.en}</label>`).join("")}<label><input type="checkbox" id="dfBackup"${fd.backup?" checked":""}> 📇 ${th?"สำรอง":"Backup only"}</label></div>
+     <div style="display:flex;gap:8px"><button class="btn main" type="button" id="dfSave" style="flex:1;min-height:48px">✓ ${th?"บันทึก":"Save"}</button><button class="btn ghost" type="button" id="dfCancel" style="min-height:48px">${th?"ยกเลิก":"Cancel"}</button></div>
+     ${fd.email?`<small style="color:var(--mute)">${th?"อย่าลืมเพิ่มอีเมลนี้ใน ☰ → ทีม เป็น buddy":"Also add this email under ☰ → Team as buddy so he can sign in."}</small>`:""}</div>`
+    :`<button class="btn ghost" type="button" data-fleet="1" style="min-height:46px">+ ${th?"เพิ่มคนขับ / คนสำรอง":"Add a driver or backup"}</button>`}</div>`}
+document.addEventListener("click",async e=>{const t=e.target;
+  const ed=t.closest("[data-dedit]");if(ed){fleetForm={id:ed.dataset.dedit,...drvInfo(ed.dataset.dedit)};renderFleet();return}
+  const ac=t.closest("[data-dact]");if(ac&&db){try{await db.doc("drivers/"+ac.dataset.dact).set({...drivers[ac.dataset.dact],backup:false});setDrv(ac.dataset.dact)}catch(err){toast(L().ro)}return}
+  if(t.id==="dfCancel"){fleetForm=null;renderFleet();return}
+  if(t.id==="dfSave"&&db){const name=$("dfName").value.trim();if(!name){$("dfName").focus();return}
+    const id=fleetForm?.id||("d"+Date.now().toString(36)),d={name,vehicle:$("dfVeh").value,seats:$("dfSeats").value.trim(),phone:$("dfPhone").value.trim(),rate:parseFloat($("dfRate").value)||200,email:$("dfEmail").value.trim().toLowerCase(),
+      uses:[...document.querySelectorAll("[data-duse]")].filter(x=>x.checked).map(x=>x.dataset.duse),backup:$("dfBackup").checked,order:drivers[id]?.order??(id==="buddy"?0:Object.keys(drivers).length+1)};
+    try{await db.doc("drivers/"+id).set(d);fleetForm=null;renderFleet();renderDrvBar();toast(isTh()?"บันทึกคนขับแล้ว":"Driver saved")}catch(err){toast(L().ro)}}});
+document.addEventListener("change",async e=>{if(!e.target.matches("[data-move]")||!db)return;const to=e.target.value;if(to===drv)return;const t=trips[sel];if(!t)return;
+  if(tripsAll[drvKey(to,sel)]&&tripsAll[drvKey(to,sel)].status!=="cancelled"){toast(isTh()?"คนขับนั้นมีงานวันนั้นแล้ว":"That driver already has a trip that day");e.target.value=drv;return}
+  try{await db.doc("trips/"+drvKey(to,sel)).set({...t,driver:to,status:"pending"});await db.doc(tp(sel)).delete();toast((isTh()?"ย้ายไป ":"Moved to ")+drvInfo(to).name);setDrv(to)}catch(err){toast(L().ro)}});
 let qlPhoto="";
 const me=()=>{const m=window.lrMember;return m&&m.role!=="owner"&&m.role!=="buddy"?{name:m.name||String(m.email||"").split("@")[0],email:m.email||""}:null};
 const forName=k=>trips[k]?.bookedBy?.name||"";
@@ -927,7 +993,7 @@ document.addEventListener("click",async e=>{if(e.target.id!=="qlSave"||!db)retur
   if(!o&&!b&&!amt&&!qlPhoto)return toast(th?"ใส่เวลา หรือ ค่าใช้จ่าย":"Add times or an expense");
   const cur=hours[d]||{},legs=[...(cur.legs||[])],ex=[...(cur.expenses||[])];
   if(o||b)legs.push({out:o,back:b});if(amt||qlPhoto)ex.push({label:lab||(th?"ค่าใช้จ่าย":"Expense"),amount:amt||"",...(qlPhoto?{receipt:qlPhoto}:{}),...(me()?{by:me().name}:{})});
-  try{await db.doc("hours/"+d).set({date:d,legs,expenses:ex,updatedAt:new Date().toISOString()});qlPhoto="";const k=fmtDay(d,th,{weekday:"short",day:"numeric",month:"short"});
+  try{await db.doc(hp(d)).set({date:d,legs,expenses:ex,updatedAt:new Date().toISOString()});qlPhoto="";const k=fmtDay(d,th,{weekday:"short",day:"numeric",month:"short"});
     ["qlOut","qlBack","qlAmt","qlLabel"].forEach(i=>{if($(i))$(i).value=""});renderQuick();toast((th?"บันทึกแล้ว ✓ ":"Logged ✓ ")+k)}catch(err){toast(L().ro)}});
 function renderHoursDay(){const el=$("hoursDay");const h=hoursCard();el.hidden=!h;el.innerHTML=h}
 function renderUpcoming(){renderHoursSum();renderHoursDay();if(!$("quickLog").contains(document.activeElement))renderQuick();if(!$("dropBox").contains(document.activeElement))renderDrop();renderPay();if(document.activeElement?.id!=="nText")renderNotes();const l=L(),th=isTh(),bud=!fam(),today=ymd(new Date());$("upTitle").textContent=l.up;
@@ -1062,7 +1128,7 @@ $("veil").addEventListener("click",async e=>{if(e.target===$("veil"))return clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetOpen)closeSheet()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-al]");if(!b||!db)return;
   try{if(b.dataset.al==="coming")await db.doc("alerts/current").update({status:"coming"});else await db.doc("alerts/current").update({active:false})}catch(err){}});
-function render(){renderBal();renderRm();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
+function render(){renderBal();renderRm();renderDrvBar();renderFleet();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
 
 /* ---------- translation ---------- */
 async function translate(names,note){const fb={stops:names.map(()=>""),note:""};if(!sample||(!names.some(Boolean)&&!note))return fb;
@@ -1099,14 +1165,15 @@ $("rageOff").addEventListener("click",()=>{if(plan){plan.night=false;renderPlanB
 $("fLong").addEventListener("change",()=>{$("retWrap").hidden=!$("fLong").checked});
 $("cancel").addEventListener("click",()=>{editing=false;plan=null;render()});
 $("send").addEventListener("click",async()=>{if(!db||!plan)return;const l=L();
+  {const ex=tripsAll[drvKey(drv,sel)],mine=me();if(ex&&ex.status!=="cancelled"&&ex.bookedBy?.email&&(!mine||String(ex.bookedBy.email).toLowerCase()!==String(mine.email).toLowerCase())&&!isAdult){$("fStatus").textContent=(isTh()?"วันนี้ ":"")+drvInfo(drv).name+(isTh()?" ถูกจองแล้ว — เลือกคนขับอื่น":" is already booked that day — pick another driver");return}}
   if(!plan.stops.length){$("fStatus").textContent=l.needStop;return}
   $("send").disabled=true;$("fStatus").textContent=l.translating;
   const note=$("fNote").value.trim(),names=plan.stops.map(s=>s.pid?"":(s.th?"":(isUrl(s.en)?"":s.en)));
   const tr=await translate(names,note===(trips[sel]?.note||"")&&trips[sel]?.noteTh?"":note),old=trips[sel];
   const stops=plan.stops.map((s,i)=>{const p=s.pid&&places[s.pid];return p?{en:p.address,th:p.addressTh||"",label:p.name,labelTh:p.nameTh||"",pid:s.pid,link:isUrl(p.link||"")?p.link:""}:{en:s.en,th:s.th||tr.stops[i]||""}});
   const long=$("fLong").checked,doc={date:sel,time:plan.time,night:!!(plan.night&&isAdult),nightKind:plan.night?plan.nightKind:"",nightExtras:plan.night?plan.extras.filter(k=>k==="tequila"||k==="doink"):[],longTrip:long,ret:long?$("fRet").value:"",stops,note,
-    noteTh:tr.note||(note===(old?.note||"")?(old?.noteTh||""):""),status:"pending",bookedBy:me()||old?.bookedBy||null,driverNote:old?.driverNote||"",driverNoteEn:old?.driverNoteEn||"",updatedAt:new Date().toISOString()};
-  try{await db.doc("trips/"+sel).set(doc);store.set("ds-time",plan.time);$("fStatus").textContent="";
+    noteTh:tr.note||(note===(old?.note||"")?(old?.noteTh||""):""),status:"pending",driver:drv,bookedBy:me()||old?.bookedBy||null,driverNote:old?.driverNote||"",driverNoteEn:old?.driverNoteEn||"",updatedAt:new Date().toISOString()};
+  try{await db.doc(tp(sel)).set(doc);store.set("ds-time",plan.time);$("fStatus").textContent="";
     document.querySelector(".brand .wheel").style.animationDuration=".6s";setTimeout(()=>document.querySelector(".brand .wheel").style.animationDuration="",1600);const lane=$("lane");lane.classList.remove("drive");void lane.offsetWidth;lane.classList.add("drive");toast(l.sent);
     setTimeout(()=>{editing=false;plan=null;lane.classList.remove("drive");render()},1300)}
   catch(e){$("fStatus").textContent=e?.code==="invalid_argument"?l.ro:(e?.message||"Error")}
@@ -1196,14 +1263,14 @@ document.addEventListener("click",async e=>{
   if(!db||!t)return;
   if(act==="cancel"){await rmTap("trip",{d:sel});return}
   if(act==="cancel"&&!a.dataset.sure){a.dataset.sure="1";const o=a.textContent;a.textContent=L().cancelSure;setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.textContent=o}},3500);return}
-  try{if(act==="del"){await db.doc("trips/"+sel).delete();return}
-    if(act==="cancel"){const who=!fam()?(isTh()?"บัดดี้":"Buddy"):(me()?.name||(isTh()?"บอส":"Boss"));await db.doc("trips/"+sel).update({status:"cancelled",cancelledBy:who,cancelledAt:new Date().toISOString()});toast(L().cancelled);return}
-    if(act==="restore"){await db.doc("trips/"+sel).update({status:"pending",cancelledBy:"",cancelledAt:""});return}
-    if(act==="accept"||act==="decline"){a.disabled=true;if(act==="accept")stampAnim=true;await db.doc("trips/"+sel).update({status:act==="accept"?"accepted":"declined"});if(act==="decline"){replyOpen=true;renderTicket()}}}
+  try{if(act==="del"){await db.doc(tp(sel)).delete();return}
+    if(act==="cancel"){const who=!fam()?(isTh()?"บัดดี้":"Buddy"):(me()?.name||(isTh()?"บอส":"Boss"));await db.doc(tp(sel)).update({status:"cancelled",cancelledBy:who,cancelledAt:new Date().toISOString()});toast(L().cancelled);return}
+    if(act==="restore"){await db.doc(tp(sel)).update({status:"pending",cancelledBy:"",cancelledAt:""});return}
+    if(act==="accept"||act==="decline"){a.disabled=true;if(act==="accept")stampAnim=true;await db.doc(tp(sel)).update({status:act==="accept"?"accepted":"declined"});if(act==="decline"){replyOpen=true;renderTicket()}}}
   catch(err){if(err?.code==="invalid_argument"){canWrite=false;$("conn").textContent=L().ro;render()}}});
 document.addEventListener("submit",async e=>{if(e.target.id!=="replyF")return;e.preventDefault();
   const txt=$("rText").value.trim();$("rStatus").textContent="…";const en=await toEnglish(txt);
-  try{await db.doc("trips/"+sel).update({driverNote:txt,driverNoteEn:en});replyOpen=false;toast(T.th.saved);renderTicket()}catch(err){$("rStatus").textContent=T.th.ro}});
+  try{await db.doc(tp(sel)).update({driverNote:txt,driverNoteEn:en});replyOpen=false;toast(T.th.saved);renderTicket()}catch(err){$("rStatus").textContent=T.th.ro}});
 
 render();
 (async()=>{
@@ -1217,16 +1284,19 @@ render();
   if(!canWrite)$("conn").textContent=L().ro;
   render();
   const timer=setTimeout(()=>{$("conn").textContent=L().late},10000);
-  db.collection("trips").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.date)o[x.id]=v});trips=o;renderRm();
+  db.collection("trips").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.date)o[x.id]=v});tripsAll=o;rebuild();renderRm();renderDrvBar();
     if(!snap.metadata.fromCache){clearTimeout(timer);if($("conn").textContent===L().late)$("conn").textContent=""}
     if(plan&&!$("planner").hidden){renderHead();renderUpcoming()}else render()},
     ()=>{clearTimeout(timer);$("conn").textContent=L().late});
   db.doc("settings/buddy").onSnapshot(d=>{buddyPin=d.exists&&d.data().pin?String(d.data().pin):null},()=>{});
   if(window.lrLine)db.collection("linefollowers").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.userId)o[x.id]=v});lineFollowers=o;if(sheetOpen&&sheetKind==="send"&&editContact)renderSheet()},()=>{});
-  db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visits=o;renderRm();renderHead();renderDaySum();renderClock();if(!$("prodBox").contains(document.activeElement))renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
+  db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visitsAll=o;rebuild();renderRm();renderHead();renderDaySum();renderClock();if(!$("prodBox").contains(document.activeElement))renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
   db.collection("notes").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});notes=o;if(!document.activeElement||document.activeElement.id!=="nText")renderNotes()},()=>{});
-  db.doc("settings/pay").onSnapshot(d=>{pay=d.exists?Object.assign({rate:200,kitty:[]},d.data()):{rate:200,kitty:[]};renderPay();renderBal();renderRm();renderDaySum();renderClock()},()=>{});
-  db.collection("hours").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&(v.legs||v.expenses))o[x.id]=v});hours=o;renderHoursDay();renderHoursSum();renderPay();renderBal();renderRm();renderDaySum();renderClock()},()=>{});
+  const payRender=()=>{rebuild();renderPay();renderBal();renderRm();renderDaySum();renderClock()};
+  db.collection("pay").onSnapshot(snap=>{const keep=payAll.buddy;payAll={};snap.docs.forEach(x=>{payAll[x.id]=x.data()});if(keep)payAll.buddy=keep;payRender()},()=>{});
+  db.collection("drivers").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.name)o[x.id]=v});drivers=o;lockDrv();rebuild();render();renderDrvBar()},()=>{});
+  db.doc("settings/pay").onSnapshot(d=>{payAll.buddy=d.exists?d.data():null;payRender();renderBal();renderRm();renderDaySum();renderClock()},()=>{});
+  db.collection("hours").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&(v.legs||v.expenses))o[x.id]=v});hoursAll=o;rebuild();renderHoursDay();renderHoursSum();renderPay();renderBal();renderRm();renderDaySum();renderClock()},()=>{});
   db.collection("contacts").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.name)o[x.id]=v});contacts=o;if(sheetOpen&&sheetKind==="send")renderSheet()},()=>{});
   db.collection("items").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.name)o[x.id]=v});customItems=o;if(sheetOpen&&sheetKind==="bring")rerenderBring()},()=>{});
   db.doc("settings/items").onSnapshot(d=>{hiddenItems=d.exists&&Array.isArray(d.data().hidden)?d.data().hidden:[];if(sheetOpen&&sheetKind==="bring")rerenderBring()},()=>{});
