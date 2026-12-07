@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cambridge Audio Azur 650A – Repair Checklist</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#1a1f23;--mut:#66727a;--line:#e3e7ea;--soft:#f5f7f8;--acc:#0a7d4f;--accs:#e6f4ee;--warn:#b25e00;--warns:#fff4e5;--blue:#0b62c4}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Thai",Tahoma,sans-serif}
+a{color:var(--blue)}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 16px}
+.top{display:flex;align-items:center;gap:10px;max-width:860px;margin:auto}
+.top h1{font-size:17px;margin:0;flex:1;line-height:1.25}
+.top h1 small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;flex:none}
+.lang button{border:0;background:#fff;color:var(--ink);padding:8px 14px;font:600 14px inherit;cursor:pointer;min-height:40px}
+.lang button.on{background:var(--ink);color:#fff}
+.bar{max-width:860px;margin:8px auto 0;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.track{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);transition:width .2s}
+main{max-width:860px;margin:auto;padding:16px 16px 60px}
+h2{font-size:19px;margin:28px 0 10px}
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:6px;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block;background:var(--soft)}
+.gal img:first-child{grid-row:1/4;object-position:50% 85%}
+@media (max-width:600px){.gal{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;aspect-ratio:auto}.gal img{aspect-ratio:1}.gal img:first-child{grid-row:auto;grid-column:1/4;aspect-ratio:4/3}}
+.cap{font-size:13px;color:var(--mut);margin-top:6px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
+.lb img{max-width:96vw;max-height:94vh}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.specs div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px}
+.specs b{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.fault{border-left:4px solid var(--warn);background:var(--warns);border-radius:10px;padding:12px 14px;margin-top:12px}
+.fault b{color:var(--warn)}
+.warn{border:1px solid #f3c98b;background:var(--warns);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
+.codes{display:flex;gap:8px;flex-wrap:wrap}
+.codes button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:600 14px inherit;color:var(--ink);display:flex;align-items:center;gap:8px;min-height:44px}
+.codes button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.dots{display:inline-flex;gap:3px}.dots i{width:8px;height:8px;border-radius:50%;background:#e0332c;display:block}
+.codebox{margin-top:10px;display:none}
+.codebox.on{display:block}
+.codebox h3{margin:0 0 4px;font-size:16px}
+.codebox p{margin:4px 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.info label{font-size:12px;color:var(--mut);display:grid;gap:4px}
+input[type=text],input[type=date],textarea{width:100%;background:#fff;border:1px solid #cfd6da;border-radius:8px;color:var(--ink);padding:9px;font:inherit}
+textarea{min-height:60px;resize:vertical}
+section.ck{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+section.ck h3{margin:0;font-size:16px;padding:12px 14px;display:flex;justify-content:space-between;gap:8px;background:var(--soft);border-bottom:1px solid var(--line)}
+section.ck h3 .c{color:var(--mut);font-weight:500;font-size:13px;white-space:nowrap}
+section.ck.done h3{background:var(--accs)}section.ck.done h3 .c{color:var(--acc)}
+ul.items{list-style:none;margin:0;padding:4px 0}
+ul.items label{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;cursor:pointer}
+ul.items label:hover{background:var(--soft)}
+ul.items input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.tip{display:block;color:var(--mut);font-size:13px}
+li.ok .t{text-decoration:line-through;color:var(--mut)}
+.sn{padding:0 14px 12px}
+.links{display:grid;gap:8px}
+.links a{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.links a:hover{border-color:var(--blue)}
+.links a b{color:var(--blue);font-weight:600}
+.links a span{display:block;color:var(--mut);font-size:13px}
+.links a em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--acc);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.part{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.part h4{margin:0 0 2px;font-size:15px}
+.part p{margin:0 0 8px;color:var(--mut);font-size:14px}
+.part .btns{display:flex;gap:6px;flex-wrap:wrap}
+.part .btns a{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--blue)}
+.part label{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px;cursor:pointer}
+.part input{width:20px;height:20px;accent-color:var(--acc)}
+.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.foot button{border:0;border-radius:10px;padding:12px 16px;font:600 15px inherit;cursor:pointer;min-height:44px}
+.p{background:var(--acc);color:#fff}.s{background:var(--soft);color:var(--ink);border:1px solid var(--line)!important}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-weight:600;display:none;z-index:30}
+.beta{font-size:11px;font-weight:700;background:var(--warns);color:var(--warn);border-radius:99px;padding:2px 8px;vertical-align:3px;margin-left:6px}
+@media print{header{position:static}.foot,.lang,.codes{display:none}.codebox{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1><span>Cambridge Audio Azur 650A</span><span class="beta">BETA</span><small data-k="sub"></small></h1>
+    <div class="lang" role="group" aria-label="Language / ภาษา">
+      <button type="button" data-l="en">EN</button>
+      <button type="button" data-l="th">ไทย</button>
+    </div>
+  </div>
+  <div class="bar"><div class="track"><div class="fill" id="fill"></div></div><span id="prog"></span></div>
+</header>
+<main>
+  <div class="gal" id="gal">
+    <img src="photo1.jpg" alt="Azur 650A open on the bench">
+    <img src="photo2.jpg" alt="Inside, from above">
+    <img src="photo3.jpg" alt="Front panel: Protection LED">
+    <img src="photo4.jpg" alt="Front panel: model label">
+  </div>
+  <div class="cap" data-k="tapphoto"></div>
+
+  <h2 data-k="h_about"></h2>
+  <div class="card">
+    <p style="margin:0" data-k="about"></p>
+    <div class="specs">
+      <div><b data-k="s_type"></b><span data-k="s_type_v"></span></div>
+      <div><b data-k="s_power"></b>60 W × 2 (8 Ω) · 90 W × 2 (4 Ω)</div>
+      <div><b data-k="s_prot"></b>CAP5</div>
+      <div><b data-k="s_relay"></b>RL1 / RL2 – ME11-012-2Z4</div>
+    </div>
+    <div class="fault"><b data-k="h_fault"></b><br><span data-k="fault"></span></div>
+  </div>
+
+  <h2 data-k="h_job"></h2>
+  <div class="card info">
+    <label><span data-k="f_serial"></span><input type="text" data-f="serial"></label>
+    <label><span data-k="f_owner"></span><input type="text" data-f="owner"></label>
+    <label><span data-k="f_date"></span><input type="date" data-f="date"></label>
+    <label><span data-k="f_tech"></span><input type="text" data-f="tech"></label>
+  </div>
+
+  <h2 data-k="h_codes"></h2>
+  <p class="cap" style="margin-top:-4px" data-k="codes_intro"></p>
+  <div class="codes" id="codes"></div>
+  <div class="card codebox" id="codebox"></div>
+
+  <h2 data-k="h_check"></h2>
+  <div class="warn" data-k="safety"></div>
+  <div id="list" style="margin-top:12px"></div>
+
+  <h2 data-k="h_parts"></h2>
+  <div id="parts"></div>
+
+  <h2 data-k="h_manuals"></h2>
+  <div class="links" id="manuals"></div>
+
+  <h2 data-k="h_notes"></h2>
+  <div class="card info">
+    <label style="grid-column:1/-1"><span data-k="f_parts"></span><textarea data-f="parts"></textarea></label>
+    <label style="grid-column:1/-1"><span data-k="f_final"></span><textarea data-f="final"></textarea></label>
+  </div>
+  <div class="foot">
+    <button type="button" class="p" id="copy" data-k="b_copy"></button>
+    <button type="button" class="s" id="print" data-k="b_print"></button>
+    <button type="button" class="s" id="reset" data-k="b_reset"></button>
+  </div>
+  <p class="cap" data-k="saved"></p>
+</main>
+<div class="lb" id="lb"><img alt=""></div>
+<div class="toast" id="toast"></div>
+<script>
+const T={
+ sub:["Repair checklist · integrated amplifier","รายการตรวจซ่อม · แอมป์อินทิเกรต"],
+ tapphoto:["Tap a photo to see it full size.","แตะรูปเพื่อดูขนาดเต็ม"],
+ h_about:["About this machine","เกี่ยวกับเครื่องนี้"],
+ about:["The Azur 650A is Cambridge Audio's stereo integrated amplifier (sister of the 550A). It has a toroidal transformer, a motorised volume control with remote, 6 line inputs plus a front MP3 input, Speaker A/B outputs, a headphone socket and the CAP5 protection system. The speaker relays sit on a small separate Speaker PCB behind the speaker terminals, so they can be changed without taking out the main board.",
+        "Azur 650A เป็นแอมป์อินทิเกรตสเตอริโอของ Cambridge Audio (รุ่นพี่น้องกับ 550A) มีหม้อแปลงเทอรอยด์ วอลุ่มมอเตอร์ใช้กับรีโมทได้ อินพุต 6 ช่อง และช่อง MP3 ด้านหน้า ขั้วลำโพง A/B ช่องหูฟัง และระบบป้องกัน CAP5 รีเลย์ลำโพงอยู่บนบอร์ดลำโพงเล็กแยกต่างหากหลังขั้วลำโพง เปลี่ยนได้โดยไม่ต้องถอดบอร์ดหลัก"],
+ s_type:["Type","ประเภท"],s_type_v:["Integrated amplifier","แอมป์อินทิเกรต"],
+ s_power:["Power","กำลังขับ"],s_prot:["Protection","ระบบป้องกัน"],s_relay:["Speaker relays","รีเลย์ลำโพง"],
+ h_fault:["Fault on this unit","อาการเสียของเครื่องนี้"],
+ fault:["The speaker output relay isn't switching, so there's no sound or one channel drops out. This is a known 650A fault: the contacts on relays RL1/RL2 on the Speaker PCB wear out or corrode.",
+        "รีเลย์ลำโพงไม่ทำงาน เสียงไม่ออกหรือเสียงหายไปข้างหนึ่ง เป็นอาการที่รู้กันของรุ่น 650A หน้าสัมผัสรีเลย์ RL1/RL2 บนบอร์ดลำโพงสึกหรือเป็นสนิม"],
+ h_job:["Job details","ข้อมูลงาน"],
+ f_serial:["Serial number","หมายเลขเครื่อง (Serial)"],f_owner:["Owner / job no.","เจ้าของ / เลขงาน"],f_date:["Date","วันที่"],f_tech:["Technician","ช่างผู้ซ่อม"],
+ h_codes:["Protection LED codes – tap one","รหัสไฟ Protection – แตะเพื่อดู"],
+ codes_intro:["Count the red Protection LED flashes in one burst, then tap that number.","นับจำนวนครั้งที่ไฟ Protection สีแดงกระพริบในหนึ่งชุด แล้วแตะตัวเลขนั้น"],
+ flashes:["flash","ครั้ง"],
+ h_check:["Repair checklist","รายการตรวจซ่อม"],
+ safety:["⚠️ Safety: unplug the mains before opening. The big power-supply capacitors stay charged – wait 10 minutes and check with a meter before touching the board. After the repair, power up first through a dim-bulb tester or variac.",
+         "⚠️ ความปลอดภัย: ถอดปลั๊กก่อนเปิดฝา คาปาซิเตอร์ใหญ่ยังมีไฟค้าง รอ 10 นาทีและวัดด้วยมิเตอร์ก่อนจับบอร์ด หลังซ่อมให้เปิดเครื่องครั้งแรกผ่านหลอดไฟอนุกรม (dim-bulb) หรือ Variac"],
+ h_parts:["Parts to order","อะไหล่ที่ต้องสั่ง"],
+ ordered:["Ordered","สั่งแล้ว"],
+ h_manuals:["Manuals and guides","คู่มือและคำแนะนำ"],
+ h_notes:["Notes and result","บันทึกและผลการซ่อม"],
+ f_parts:["Parts replaced","อะไหล่ที่เปลี่ยน"],f_final:["Final notes / result","บันทึกสุดท้าย / ผลการซ่อม"],
+ b_copy:["Copy summary for LINE","คัดลอกสรุปเพื่อส่ง LINE"],b_print:["Print / save PDF","พิมพ์ / บันทึกเป็น PDF"],b_reset:["Clear checklist","ล้างรายการทั้งหมด"],
+ saved:["Your ticks and notes are saved on this phone or computer. Use “Copy summary for LINE” to send progress back.","เครื่องหมายและบันทึกจะถูกเก็บไว้ในมือถือหรือคอมเครื่องนี้ กด “คัดลอกสรุปเพื่อส่ง LINE” เพื่อส่งความคืบหน้ากลับมา"],
+ done:["done","เสร็จ"],notes:["Notes for this section","บันทึกของหัวข้อนี้"],
+ copied:["Copied – paste it in LINE","คัดลอกแล้ว – วางใน LINE ได้เลย"],
+ confirm:["Clear every tick and note?","ต้องการล้างเครื่องหมายและบันทึกทั้งหมดหรือไม่?"],
+ open:["Open","เปิด"],search:["search","ค้นหา"]
+};
+const CODES=[
+ {n:1,t:["DC on the output","มีไฟ DC ที่เอาต์พุต"],w:["The amp switched off while playing; the LED flashes once per burst.","เครื่องดับระหว่างเล่น ไฟกระพริบครั้งเดียวต่อชุด"],
+  c:["Measure DC at both speaker outputs. Check the output transistors and driver stage of the faulty channel, and the input/speaker relays. On this unit, check the Speaker PCB first.","วัดไฟ DC ที่ขั้วลำโพงทั้งสองข้าง ตรวจทรานซิสเตอร์ภาคขาออกและภาคไดรเวอร์ของข้างที่เสีย และรีเลย์ สำหรับเครื่องนี้ให้ตรวจบอร์ดลำโพงก่อน"]},
+ {n:2,t:["Over-temperature","ร้อนเกิน"],w:["The amp switched off while playing; the LED flashes twice per burst.","เครื่องดับระหว่างเล่น ไฟกระพริบ 2 ครั้งต่อชุด"],
+  c:["Let it cool. Check ventilation, heatsink mounting, thermal paste and the temperature sensor. Check the bias current isn't too high.","ปล่อยให้เย็น ตรวจการระบายอากาศ การยึดฮีตซิงก์ ซิลิโคนระบายความร้อน และเซนเซอร์อุณหภูมิ ตรวจว่ากระแสไบอัสไม่สูงเกิน"]},
+ {n:3,t:["Over-voltage / over-current","แรงดัน / กระแสเกิน"],w:["The LED flashes three times per burst.","ไฟกระพริบ 3 ครั้งต่อชุด"],
+  c:["Check the speaker load (not below 4 Ω) and the speaker wires for shorts. Check output transistors and emitter resistors. Old glue or foam on the board can turn conductive and trigger this – clean it off.","ตรวจโหลดลำโพง (ไม่ต่ำกว่า 4 โอห์ม) และสายลำโพงช็อตหรือไม่ ตรวจทรานซิสเตอร์ภาคขาออกและตัวต้านทานอิมิตเตอร์ กาวหรือโฟมเก่าบนบอร์ดอาจนำไฟและทำให้เกิดอาการนี้ – ล้างออก"]},
+ {n:4,t:["Short circuit","ลัดวงจร"],w:["At switch-on from standby the LED flashes four times per burst.","ตอนเปิดจากสแตนด์บาย ไฟกระพริบ 4 ครั้งต่อชุด"],
+  c:["Disconnect the speakers and switch on again. If it clears, the fault is in the speakers or cables. If not, check the output stage for shorted transistors.","ถอดสายลำโพงแล้วเปิดใหม่ ถ้าหาย แปลว่าลำโพงหรือสายเสีย ถ้าไม่หาย ตรวจภาคขาออกหาทรานซิสเตอร์ช็อต"]},
+ {n:5,t:["Clipping","สัญญาณคลิป"],w:["The LED flashes when the amp is driven into clipping (volume too high).","ไฟกระพริบเมื่อแอมป์ขับจนสัญญาณคลิป (เปิดดังเกินไป)"],
+  c:["Not a fault – turn the volume down. Clipping detection can be switched off by holding Standby/On while switching on at the rear power switch.","ไม่ใช่อาการเสีย – ลดเสียงลง ปิดการตรวจจับคลิปได้โดยกดปุ่ม Standby/On ค้างไว้ขณะเปิดสวิตช์หลังเครื่อง"]}
+];
+const S=[
+ {h:["1. Diagnose","1. วินิจฉัย"],i:[
+  [["Confirm the fault and count the Protection LED flashes","ทดสอบให้เห็นอาการ และนับไฟ Protection กระพริบ"],["Note which channel and which input. Use the codes above.","จดว่าข้างไหน อินพุตไหน ดูรหัสไฟด้านบน"]],
+  [["Tap test: music on low, tap each relay gently with a plastic stick","เปิดเพลงเบาๆ ใช้ไม้พลาสติกเคาะรีเลย์ทีละตัว"],["If the sound cuts in and out, that relay is bad.","ถ้าเสียงติดๆ ดับๆ แปลว่าตัวนั้นเสีย"]],
+  [["Measure the relay coil voltage","วัดไฟที่คอยล์รีเลย์"],["About 12 V with no sound = relay bad. 0 V = protection circuit is holding it off; check that circuit instead.","มีประมาณ 12V แต่ไม่มีเสียง = รีเลย์เสีย ถ้า 0V = วงจรป้องกันไม่สั่งรีเลย์ ให้เช็ควงจรป้องกันแทน"]],
+  [["Swap the left and right speaker wires","สลับสายลำโพงซ้าย-ขวา"],["If the fault stays on the same amp output, the problem is in the amp.","ถ้าอาการยังอยู่ช่องเดิมของแอมป์ แปลว่าแอมป์เสีย"]],
+  [["Switch through every input","สลับทุกอินพุต"],["If the channel comes back after switching inputs, also suspect input relay ME2-5S on the Input PCB.","ถ้าเสียงกลับมาหลังสลับอินพุต ให้สงสัยรีเลย์อินพุต ME2-5S บนบอร์ดอินพุตด้วย"]]
+ ]},
+ {h:["2. Order parts","2. สั่งอะไหล่"],i:[
+  [["Order 2 speaker relays (12 V, 8 A, DPDT)","สั่งรีเลย์ลำโพง 2 ตัว (12V 8A DPDT)"],["See “Parts to order” below. Check the pin layout against the old relay first.","ดู “อะไหล่ที่ต้องสั่ง” ด้านล่าง เช็คตำแหน่งขาให้ตรงกับตัวเก่าก่อน"]],
+  [["Have flux, solder wick, leaded solder and contact cleaner ready","เตรียมฟลักซ์ ลวดซับตะกั่ว ตะกั่วผสม และน้ำยาล้างหน้าสัมผัส"],["",""]]
+ ]},
+ {h:["3. Repair","3. ซ่อม"],i:[
+  [["Unplug, wait 10 minutes, check the big capacitors are discharged","ถอดปลั๊ก รอ 10 นาที วัดว่าคาปาซิเตอร์ใหญ่ไม่มีไฟค้าง"],["",""]],
+  [["Photograph and label every wire to the Speaker PCB","ถ่ายรูปและติดชื่อสายทุกเส้นที่ต่อเข้าบอร์ดลำโพง"],["",""]],
+  [["Unplug the connectors, remove the speaker-terminal screws, lift out the Speaker PCB","ถอดปลั๊กสาย ถอดน็อตขั้วลำโพง แล้วยกบอร์ดลำโพงออก"],["It may be under the black Cambridge insulating sheet.","อาจอยู่ใต้แผ่นฉนวนสีดำของ Cambridge"]],
+  [["Flux and fresh solder on every pin, then wick out the old solder","ทาฟลักซ์ เติมตะกั่วใหม่ทุกขา แล้วดูดตะกั่วเก่าออก"],["Don't pull a relay while solder is still holding it.","ห้ามดึงรีเลย์ถ้าตะกั่วยังติดอยู่"]],
+  [["Fit both new relays, solder, clean flux, check the copper tracks","ใส่รีเลย์ใหม่ทั้งสองตัว บัดกรี ล้างฟลักซ์ เช็คลายทองแดง"],["Replace both even if only one is bad.","เปลี่ยนทั้งคู่แม้เสียตัวเดียว"]],
+  [["While open: look for old glue/foam, bulging capacitors, dry joints","ระหว่างเปิดฝา: ตรวจกาว/โฟมเก่า คาปาซิเตอร์บวม รอยบัดกรีเย็น"],["",""]],
+  [["Reassemble using your photos and check every connector","ประกอบกลับตามรูป เช็คทุกปลั๊ก"],["",""]]
+ ]},
+ {h:["4. Test","4. ทดสอบ"],i:[
+  [["First power-up through a dim-bulb tester, no speakers","เปิดครั้งแรกผ่านหลอดไฟอนุกรม ยังไม่ต่อลำโพง"],["",""]],
+  [["DC at the speaker terminals close to 0 mV","ไฟ DC ที่ขั้วลำโพงใกล้ 0 mV"],["",""]],
+  [["Relay clicks in after power-up","รีเลย์ดัง แกร๊ก หลังเปิดเครื่อง"],["",""]],
+  [["1-hour burn-in into dummy loads, no protection trip","เปิดเล่นกับโหลดดัมมี่ 1 ชั่วโมง ไม่เข้าโหมดป้องกัน"],["",""]],
+  [["Listening test: both channels, every input, Speaker A/B, headphones, remote","ทดสอบฟัง: ทั้งสองข้าง ทุกอินพุต ลำโพง A/B หูฟัง รีโมท"],["",""]],
+  [["Close the case, clean it, photograph it finished","ปิดฝา ทำความสะอาด ถ่ายรูปเมื่อเสร็จ"],["",""]]
+ ]}
+];
+const q=s=>encodeURIComponent(s);
+const PARTS=[
+ {id:'relay',t:["Speaker relay × 2 (RL1, RL2)","รีเลย์ลำโพง × 2 (RL1, RL2)"],
+  d:["Original: Massuse ME11-012-2Z4 (12 V coil, 8 A, DPDT). Replacement: Hongfa HF115F/012-2ZS4AF or Omron G2RL-2 DC12 (also Finder 40.52). Check the pin layout first.","ตัวเดิม: Massuse ME11-012-2Z4 (คอยล์ 12V 8A DPDT) ตัวแทน: Hongfa HF115F/012-2ZS4AF หรือ Omron G2RL-2 DC12 (หรือ Finder 40.52) เช็คตำแหน่งขาก่อน"],
+  l:[["LCSC – HF115F (ships to Thailand)","https://www.lcsc.com/product-detail/C882372.html"],["DigiKey – Omron G2RL-2 DC12","https://www.digikey.ca/en/products/detail/omron-electronics-inc-emc-div/G2RL-2-DC12/368870"],["Shopee TH","https://shopee.co.th/search?keyword="+q("G2RL-2 12V")],["Lazada TH","https://www.lazada.co.th/catalog/?q="+q("HF115F 012-2ZS4AF")],["Equivalents list (Rapid)","https://rapidonline.com/hongfa-hf115f0122zs4af-12vdc-8a-dpdt-low-profile-pc-power-relay-60-1464"]]},
+ {id:'board',t:["OR: complete Speaker PCB","หรือ: บอร์ดลำโพงทั้งแผ่น"],
+  d:["Cambridge part PY1592 (factory 9465-015001E541). Ask Cambridge Audio spare parts.","อะไหล่ Cambridge เบอร์ PY1592 (โรงงาน 9465-015001E541) สอบถามฝ่ายอะไหล่ Cambridge Audio"],
+  l:[["Cambridge Audio spare parts","https://www.cambridgeaudio.com/usa/en/faqs/azur-650a-user-manual"]]},
+ {id:'input',t:["Input relay ME2-5S (only if needed)","รีเลย์อินพุต ME2-5S (เฉพาะเมื่อจำเป็น)"],
+  d:["5 V, 2 A, DPDT. Only if the fault follows input switching.","5V 2A DPDT ใช้เฉพาะเมื่ออาการเกี่ยวกับการสลับอินพุต"],
+  l:[["Shopee TH","https://shopee.co.th/search?keyword="+q("relay 5V DPDT 2A")],["Lazada TH","https://www.lazada.co.th/catalog/?q="+q("relay 5V DPDT")]]},
+ {id:'cons',t:["Consumables","วัสดุสิ้นเปลือง"],
+  d:["Flux, solder wick, leaded solder, contact cleaner (DeoxIT D5).","ฟลักซ์ ลวดซับตะกั่ว ตะกั่วผสม น้ำยาล้างหน้าสัมผัส (DeoxIT D5)"],
+  l:[["Shopee TH – DeoxIT","https://shopee.co.th/search?keyword="+q("DeoxIT D5")],["Lazada TH – solder wick","https://www.lazada.co.th/catalog/?q="+q("solder wick")]]}
+];
+const MAN=[
+ ["650A User Manual (official, Cambridge Audio)","Covers 550A and 650A. Troubleshooting and CAP5 protection pages.","คู่มือผู้ใช้ 550A/650A หน้าแก้ปัญหาและระบบป้องกัน CAP5","https://supportarchive.cambridgeaudio.com/hc/en-us/article_attachments/200146221","PDF"],
+ ["650A Service Manual (ManualsLib, 61 pages)","Speaker PCB schematic and layout.","วงจรและผังบอร์ดลำโพง","https://www.manualslib.com/products/Cambridge-Audio-Azur-650a-2972815.html",""],
+ ["651A Service Manual (same boards, parts list)","Lists the speaker relays and Speaker PCB part numbers.","รายการอะไหล่ รีเลย์ และเบอร์บอร์ดลำโพง","http://akdatabase.org/AKview/albums/userpics/10007/Cambridge%20Audio%20Azur%20651a%20Service%20Manual-1376050127.pdf","PDF"],
+ ["HiFi Engine: 650A manuals + owner reviews","Owner confirms the relay fault after 6 years.","เจ้าของเครื่องยืนยันอาการรีเลย์เสียหลัง 6 ปี","https://www.hifiengine.com/manual_library/cambridge-audio/azur-650a.shtml",""],
+ ["What Hi-Fi forum: 650A relay fault","Checking coil voltage; replacing relays.","การวัดไฟคอยล์และการเปลี่ยนรีเลย์","https://forums.whathifi.com/threads/possible-cambridge-audio-650a-fault.91393/page-2",""],
+ ["Head-Fi: 650A channel cutting out","Same symptom: a click, then a dead channel.","อาการเดียวกัน: ดังแกร๊กแล้วเสียงหายข้างหนึ่ง","https://www.head-fi.org/threads/amp-problem-one-channel-cutting-out-cambridge-audio.763773/",""],
+ ["Tapeheads: relay tap test (640A)","How to do the tap test on the sister model.","วิธีเคาะทดสอบรีเลย์ในรุ่นพี่น้อง","https://www.tapeheads.net/threads/amplifier-advice-cambridge-audio-azur-640a-v2.80620/",""],
+ ["diyAudio: Azur protection faults","Protection circuit faults on Azur amps.","อาการวงจรป้องกันในแอมป์ Azur","https://www.diyaudio.com/community/threads/cambridge-audio-640a-v2-0-service-manual.309273/",""],
+ ["YouTube: Azur relay repair videos","Search results for related repairs.","ค้นหาวิดีโอการซ่อมที่เกี่ยวข้อง","https://www.youtube.com/results?search_query=Cambridge+Audio+Azur+650A+relay+repair",""]
+];
+const KEY='azur650a-check-v2';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let L=st.lang==='th'?1:0,code=0;
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function codes(){
+  const box=$('codes');box.innerHTML='';
+  CODES.forEach(c=>{const b=el('button');b.type='button';b.classList.toggle('on',code===c.n);
+    const d=el('span','dots');for(let i=0;i<c.n;i++)d.append(el('i'));b.append(d,document.createTextNode(c.n+' · '+c.t[L]));
+    b.onclick=()=>{code=code===c.n?0:c.n;codes()};box.append(b)});
+  const cb=$('codebox');cb.innerHTML='';const c=CODES.find(x=>x.n===code);cb.classList.toggle('on',!!c);
+  if(c){cb.append(el('h3',null,c.n+' '+T.flashes[L]+' – '+c.t[L]),el('p',null,c.w[L]));const p=el('p');p.append(el('b',null,(L?'ตรวจ: ':'Check: ')),document.createTextNode(c.c[L]));cb.append(p)}
+}
+function build(){
+  const list=$('list');list.innerHTML='';
+  S.forEach((sec,si)=>{
+    const s=el('section','ck'),h=el('h3');h.append(el('span',null,sec.h[L]),el('span','c'));
+    const ul=el('ul','items');
+    sec.i.forEach((it,ii)=>{const id=si+'-'+ii,li=el('li'),lb=el('label'),cb=el('input');cb.type='checkbox';cb.checked=!!st[id];li.classList.toggle('ok',cb.checked);
+      cb.onchange=()=>{st[id]=cb.checked;li.classList.toggle('ok',cb.checked);save();count()};
+      const d=el('span');d.append(el('span','t',it[0][L]));if(it[1][L])d.append(el('span','tip',it[1][L]));lb.append(cb,d);li.append(lb);ul.append(li)});
+    const sn=el('div','sn'),ta=el('textarea');ta.placeholder=T.notes[L];ta.value=st['n'+si]||'';ta.oninput=()=>{st['n'+si]=ta.value;save()};sn.append(ta);
+    s.append(h,ul,sn);list.append(s)});
+  const pb=$('parts');pb.innerHTML='';
+  PARTS.forEach(p=>{const d=el('div','part');d.append(el('h4',null,p.t[L]),el('p',null,p.d[L]));const b=el('div','btns');
+    p.l.forEach(([n,u])=>{const a=el('a',null,n+' ↗');a.href=u;a.target='_blank';a.rel='noopener';b.append(a)});
+    const lb=el('label'),cb=el('input');cb.type='checkbox';cb.checked=!!st['o_'+p.id];cb.onchange=()=>{st['o_'+p.id]=cb.checked;save()};lb.append(cb,document.createTextNode(T.ordered[L]));
+    d.append(b,lb);pb.append(d)});
+  const mb=$('manuals');mb.innerHTML='';
+  MAN.forEach(m=>{const a=el('a');a.href=m[3];a.target='_blank';a.rel='noopener';const b=el('b',null,m[0]+' ↗');a.append(b);if(m[4])a.append(el('em',null,m[4]));a.append(el('span',null,L?m[2]:m[1]));mb.append(a)});
+  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T[e.dataset.k][L]);
+  document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',(b.dataset.l==='th')===(L===1)));
+  document.documentElement.lang=L?'th':'en';codes();count();
+}
+function count(){let all=0,dn=0;[...$('list').children].forEach((s,si)=>{const n=S[si].i.length;let d=0;for(let i=0;i<n;i++)if(st[si+'-'+i])d++;all+=n;dn+=d;s.querySelector('.c').textContent=d+' / '+n;s.classList.toggle('done',d===n)});
+  $('fill').style.width=(dn/all*100)+'%';$('prog').textContent=dn+' / '+all+' '+T.done[L]}
+document.querySelectorAll('[data-f]').forEach(i=>{i.value=st['f_'+i.dataset.f]||'';i.oninput=()=>{st['f_'+i.dataset.f]=i.value;save()}});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l==='th'?1:0;st.lang=b.dataset.l;save();build()});
+$('gal').onclick=e=>{if(e.target.tagName==='IMG'){$('lb').querySelector('img').src=e.target.src;$('lb').style.display='flex'}};
+$('lb').onclick=()=>$('lb').style.display='none';
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+$('copy').onclick=()=>{const f=k=>st['f_'+k]||'-';
+  let out='Cambridge Audio Azur 650A – '+T.sub[L]+'\n'+T.f_serial[L]+': '+f('serial')+'\n'+T.f_date[L]+': '+f('date')+'\n'+T.f_tech[L]+': '+f('tech')+'\n\n';
+  S.forEach((sec,si)=>{out+=sec.h[L]+'\n';sec.i.forEach((it,ii)=>out+=(st[si+'-'+ii]?'✅ ':'⬜ ')+it[0][L]+'\n');if(st['n'+si])out+='  📝 '+st['n'+si]+'\n';out+='\n'});
+  out+=T.h_parts[L]+'\n';PARTS.forEach(p=>out+=(st['o_'+p.id]?'✅ ':'⬜ ')+p.t[L]+'\n');
+  out+='\n'+T.f_parts[L]+': '+f('parts')+'\n'+T.f_final[L]+': '+f('final');
+  const ok=()=>toast(T.copied[L]);if(navigator.clipboard)navigator.clipboard.writeText(out).then(ok,()=>fb(out,ok));else fb(out,ok)};
+function fb(t,cb){const a=el('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');cb()}catch(e){}a.remove()}
+$('print').onclick=()=>print();
+$('reset').onclick=()=>{if(confirm(T.confirm[L])){st={lang:st.lang};save();document.querySelectorAll('[data-f]').forEach(i=>i.value='');build()}};
+build();
+</script>
+</body>
+</html>
