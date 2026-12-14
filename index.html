@@ -798,7 +798,7 @@ document.addEventListener("click",async e=>{const t=e.target;
 document.addEventListener("change",async e=>{const t=e.target,db_=db;if(!db_)return;
   if(t.dataset.vname){const v=visits[t.dataset.vname];if(!v)return;try{await db_.doc("visits/"+t.dataset.vname).set({...v,name:t.value.trim()})}catch(err){toast(L().ro)}return}
   if(t.dataset.vpic&&t.files?.[0]){const v=visits[t.dataset.vpic];if(!v)return;try{const ph=await shrink(t.files[0],800);await db_.doc("visits/"+t.dataset.vpic).set({...v,photo:ph})}catch(err){toast(L().ro)}}});
-const side=()=>fam()?"boss":"buddy";
+const side=()=>{const m=window.lrMember;if(m&&m.role)return m.role==="owner"?"boss":"buddy";return fam()?"boss":"buddy"};
 const sideName=sd=>sd==="boss"?(isTh()?"บอส":"Boss"):(isTh()?"บัดดี้":"Buddy");
 function rmGet(kind,loc){if(kind==="leg")return(hours[loc.d]?.legs||[])[loc.i];if(kind==="exp")return(hours[loc.d]?.expenses||[])[loc.i];
   if(kind==="kitty")return(pay.kitty||[])[loc.i];if(kind==="visit")return visits[loc.id];if(kind==="trip"){const t=trips[loc.d];return t&&{rmReq:t.cancelReq}}}
@@ -828,8 +828,14 @@ function renderRm(){const el=$("rmPanel");if(!el)return;if(!db){el.hidden=true;r
   const row=(p,i,own)=>`<div class="rmi"><b>${esc(p.txt)}</b><small style="color:var(--mute)">${own?(th?"คุณขอไว้ · รออีกฝ่ายยืนยัน":"You asked · waiting for the other side"):`${esc(p.rq.name||sideName(p.rq.by))} ${th?"ขอให้ลบ/ยกเลิก":"wants to remove this"}`}</small>
     <div class="r">${own?`<button type="button" data-rmk="${i}">↺ ${th?"ยกเลิกคำขอ":"Undo request"}</button>`:`<button class="ok" type="button" data-rmok="${i}">✓ ${th?"ตกลง ลบเลย":"Agree, remove"}</button><button type="button" data-rmk="${i}">${th?"เก็บไว้":"Keep it"}</button>`}</div></div>`;
   rmCache=ps;
-  el.innerHTML=`<h3>⏳ ${th?"รอยืนยันการลบ":"Waiting to be removed"}</h3>${theirs.map(p=>row(p,ps.indexOf(p),false)).join("")}${mine.map(p=>row(p,ps.indexOf(p),true)).join("")}`}
-let rmCache=[];
+  el.innerHTML=`<h3>⏳ ${th?"รอยืนยันการลบ":"Waiting to be removed"}</h3>${theirs.map(p=>row(p,ps.indexOf(p),false)).join("")}${mine.map(p=>row(p,ps.indexOf(p),true)).join("")}`;
+  const sig=theirs.map(p=>p.txt+"|"+(p.rq.at||"")).join(";");let pop=document.getElementById("rmPop");
+  if(!theirs.length){if(pop)pop.remove();return}
+  if(sig===rmSeen&&!pop)return;
+  if(!pop){pop=document.createElement("div");pop.id="rmPop";pop.setAttribute("role","dialog");pop.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px";document.body.appendChild(pop)}
+  pop.innerHTML=`<div class="card rmp" style="max-width:440px;width:100%;margin:0">${`<h3>⏳ ${th?"มีคำขอให้ยืนยัน":"Please confirm"}</h3>`}${theirs.map(p=>row(p,ps.indexOf(p),false)).join("")}<button type="button" class="btn ghost" data-rmpopx style="margin-top:8px;width:100%">${th?"ไว้ทีหลัง":"Later"}</button></div>`;rmSeen=sig}
+let rmCache=[],rmSeen="";
+document.addEventListener("click",e=>{if(e.target.closest("[data-rmpopx],#rmPop [data-rmok],#rmPop [data-rmk]")){setTimeout(()=>document.getElementById("rmPop")?.remove(),0)}});
 document.addEventListener("click",async e=>{const ok=e.target.closest("[data-rmok]"),kp=e.target.closest("[data-rmk]");
   if(ok){const p=rmCache[+ok.dataset.rmok];if(p){try{await rmWrite(p.kind,p.loc,null,true);toast(isTh()?"ลบแล้ว ✓":"Removed ✓")}catch(err){toast(L().ro)}}return}
   if(kp){const p=rmCache[+kp.dataset.rmk];if(p)await rmKeep(p.kind,p.loc)}});
