@@ -381,7 +381,34 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tile{font-size:12.5px;gap:4px;line-height:1.15}.tile>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bdg{width:76px;height:76px}.stops li{grid-template-columns:52px minmax(0,1fr)}.stops li>a.btn{grid-column:2;justify-self:start}.item{grid-template-columns:76px minmax(0,1fr)}.item .pill{grid-column:2;justify-self:start}.card{padding:18px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Hey, let's roll: always sunny yellow with dark text, in light and dark mode */
+.roll{background:linear-gradient(160deg,#fff3bf,#ffd84d);color:#1b2140;display:grid;gap:12px;border:3px solid #1b2140;overflow:hidden}
+.roll h2{margin:0;font:700 27px/1.15 Mali,sans-serif;color:#1b2140}.roll p{margin:0;font-size:16px;color:#3a3f5c}
+.roll label{color:#1b2140;font-weight:700;font-size:15px;display:grid;gap:4px}
+.roll input,.roll textarea{width:100%;font:18px/1.4 Anuphan,sans-serif;padding:12px 14px;border:2px solid #1b2140;border-radius:14px;background:#fff;color:#1b2140}
+.roll textarea{min-height:190px;resize:vertical;font-size:16px}
+.roll .rr{display:flex;gap:8px;flex-wrap:wrap}.roll .rr>*{flex:1 1 120px}
+.roll .rb{min-height:52px;border-radius:14px;border:2px solid #1b2140;background:#fff;color:#1b2140;font:700 16px Anuphan,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;padding:0 6px;text-align:center}
+.roll .rb.on{background:#d93a4a;color:#fff}.roll .rb.line{background:#06c755;color:#fff;border-color:#06c755}
+.roll .rgo{min-height:72px;border:0;border-radius:20px;background:#d93a4a;color:#fff;font:700 26px Mali,sans-serif;cursor:pointer;box-shadow:inset 0 -7px 0 rgba(0,0,0,.18)}
+.roll .rgo:active{transform:translateY(3px)}.roll .rgo:disabled,.roll .rb:disabled{opacity:.55}
+body.rolling .bring,body.rolling .disco{display:none!important}
+.roll .rst{font-weight:700;color:#1b2140;font-size:17px}
+.rollshow{position:fixed;inset:0;z-index:70;overflow:hidden;background:linear-gradient(#7fd0ff 0 58%,#8ed36b 58% 64%,#3b4058 64% 86%,#8ed36b 86%);color:#1b2140}
+.rollshow .sun{position:absolute;top:7%;right:9%;width:76px;height:76px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 12px rgba(255,210,63,.35)}
+.rollshow .dash{position:absolute;left:0;width:200%;top:74%;height:8px;background:repeating-linear-gradient(90deg,#ffd23f 0 46px,transparent 46px 92px);animation:rdash .35s linear infinite}
+.rollshow .sign{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:min(86vw,440px);background:#16a36a;color:#fff;border:5px solid #fff;border-radius:18px;padding:16px 18px;text-align:center;box-shadow:0 0 0 4px #16a36a;animation:rsign .5s cubic-bezier(.2,1.6,.4,1) both}
+.rollshow .sign b{display:block;font:700 clamp(32px,10vw,46px)/1.1 Mali,sans-serif}.rollshow .sign span{display:block;margin-top:6px;font:700 19px/1.3 Anuphan,sans-serif;overflow-wrap:anywhere}
+.rollshow .car{position:absolute;left:0;top:63%;width:170px;height:96px;animation:rcar 2.5s cubic-bezier(.5,0,.8,.5) both}
+.rollshow .car svg{width:170px;height:96px;overflow:visible;animation:rbump .16s ease-in-out infinite alternate}
+.rollshow .puff{position:absolute;top:77%;font-size:30px;opacity:0;animation:rpuff 1s ease-out both}
+@keyframes rdash{to{transform:translateX(-92px)}}@keyframes rsign{from{transform:translateX(-50%) translateY(-140%) rotate(-6deg)}}
+@keyframes rcar{0%{transform:translateX(-180px)}30%{transform:translateX(calc(50vw - 85px))}55%{transform:translateX(calc(50vw - 105px))}100%{transform:translateX(calc(100vw + 40px))}}
+@keyframes rbump{to{transform:translateY(-4px)}}@keyframes rpuff{0%{opacity:0;transform:scale(.4)}30%{opacity:.9}100%{opacity:0;transform:translate(-60px,-24px) scale(1.6)}}
+.bub .body{white-space:pre-wrap;overflow-wrap:anywhere}.bub .body a{color:var(--sky);font-weight:700}
+.bub .gomap{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--red);color:#fff;font:700 17px Anuphan,sans-serif;text-decoration:none;margin-top:4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+.rollshow .car{left:calc(50vw - 85px)}}
 </style>
 </head>
 <body>
@@ -420,6 +447,7 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
   <circle cx="48" cy="29" r="6" fill="#1b2140"/><circle cx="48" cy="29" r="2.5" fill="#ffd23f"/>
   <circle cx="60" cy="21" r="2" fill="#ffd23f"/></g></defs></svg>
 <main>
+  <section class="card roll" id="rollBox" hidden></section>
   <section id="alertBox" hidden></section>
   <section id="reqBox" class="stack-col" hidden></section>
   <section class="card" id="planner" hidden>
@@ -1000,7 +1028,7 @@ function renderTalk(){const el=$("talkBox");if(!el)return;if(!db||!canWrite){el.
   const draft=$("talkIn")?.value||"";
   el.innerHTML=`<h3>💬 ${bud?(th?"ข้อความจากบอส":"Messages from boss"):(th?"พูดกับ ":"Talk to ")+esc(drvN)}${unread?`<span class="badge">${unread}</span>`:""}</h3>
    ${list.length?`<div class="thread" id="thread">${list.map(([id,m])=>{const mine=m.from===(bud?"buddy":"boss"),main=bud?(m.from==="boss"?(m.textTh||m.text):m.text):(m.from==="buddy"?(m.textEn||m.text):m.text),sub=bud?(m.from==="boss"&&m.textTh?m.text:""):(m.from==="buddy"&&m.textEn?m.text:(m.textTh||""));
-     return `<div class="bub${mine?" me":""}${!mine&&!m.readAt?" new":""}"><span>${esc(main)}</span>${sub?`<span class="tr">${esc(sub)}</span>`:""}<small>${esc(m.fromName||(m.from==="boss"?(th?"บอส":"Boss"):(th?"บัดดี้":"Buddy")))} · ${esc(new Date(m.at).toLocaleString(th?"th-TH":"en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"}))}${mine&&m.readAt?" · ✓✓":""}</small></div>`}).join("")}</div>`:""}
+     return `<div class="bub${mine?" me":""}${!mine&&!m.readAt?" new":""}"><span class="body">${linkify(esc(main))}</span>${m.map&&gHost(m.map)?`<a class="gomap" href="${esc(m.map)}" target="_blank" rel="noopener">🗺 ${th?"เปิดแผนที่":"Open the map"}</a>`:""}${sub?`<span class="tr body">${linkify(esc(sub))}</span>`:""}<small>${esc(m.fromName||(m.from==="boss"?(th?"บอส":"Boss"):(th?"บัดดี้":"Buddy")))} · ${esc(new Date(m.at).toLocaleString(th?"th-TH":"en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"}))}${mine&&m.readAt?" · ✓✓":""}</small></div>`}).join("")}</div>`:""}
    <textarea id="talkIn" placeholder="${bud?(th?"พิมพ์หรือกด 🎤 พูดตอบ…":"Type or tap 🎤 to reply…"):(th?"กด 🎤 แล้วพูด หรือพิมพ์ข้อความ…":"Tap 🎤 and speak, or type what you need…")}">${esc(draft)}</textarea>
    <div class="row2"><button class="mic${recog?" on":""}" type="button" id="talkMic" aria-label="Speak">${recog?"■":"🎤"}</button><button class="send" type="button" id="talkSend" ${talkBusy?"disabled":""}>${talkBusy?(th?"กำลังแปล…":"Translating…"):(bud?(th?"ส่งถึงบอส":"Send to boss"):(th?"ส่งถึง ":"Send to ")+esc(drvN))} ➤</button></div>
    ${window.lrPush?.supported&&!window.lrPush.on()?`<button class="btn ghost" type="button" id="pushOn" style="min-height:46px">🔔 ${th?"เปิดการแจ้งเตือนบนมือถือนี้":"Turn on notifications on this phone"}</button>`:""}
@@ -1175,7 +1203,7 @@ $("veil").addEventListener("click",async e=>{if(e.target===$("veil"))return clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetOpen)closeSheet()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-al]");if(!b||!db)return;
   try{if(b.dataset.al==="coming")await db.doc("alerts/current").update({status:"coming"});else await db.doc("alerts/current").update({active:false})}catch(err){}});
-function render(){renderBal();renderRm();renderDrvBar();renderFleet();if(document.activeElement?.id!=="talkIn")renderTalk();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
+function render(){renderRoll();renderBal();renderRm();renderDrvBar();renderFleet();if(document.activeElement?.id!=="talkIn")renderTalk();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
 
 /* ---------- translation ---------- */
 async function translate(names,note){const fb={stops:names.map(()=>""),note:""};if(!sample||(!names.some(Boolean)&&!note))return fb;
@@ -1319,6 +1347,94 @@ document.addEventListener("submit",async e=>{if(e.target.id!=="replyF")return;e.
   const txt=$("rText").value.trim();$("rStatus").textContent="…";const en=await toEnglish(txt);
   try{await db.doc(tp(sel)).update({driverNote:txt,driverNoteEn:en});replyOpen=false;toast(T.th.saved);renderTicket()}catch(err){$("rStatus").textContent=T.th.ro}});
 
+/* ---------- Hey, let's roll: say, type or paste a place; it is saved, and the driver's message goes out on the boss's tap ---------- */
+let roll={step:"in",text:"",d:null,msg:"",res:null},rollBusy=false,rollRec=null;
+const TH_RE=/[\u0E00-\u0E7F]/,gHost=u=>{try{const x=new URL(u);return x.protocol==="https:"&&/(^|\.)(google\.[a-z.]+|goo\.gl|maps\.apple\.com|maps\.apple)$/.test(x.hostname)}catch(e){return false}};
+const linkify=h=>h.replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const rollMap=d=>d.link||(d.ll?"https://www.google.com/maps/search/?api=1&query="+d.ll:mapLink([d.name,d.address].filter(Boolean).join(", ")));
+const rollWhen=iso=>new Date(iso).toLocaleString(isTh()?"th-TH":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+function rollParse(raw){let t=String(raw||"").trim();const urls=t.match(/https?:\/\/\S+/g)||[],link=urls.find(gHost)||"";
+  urls.forEach(u=>{t=t.replace(u," ")});
+  t=t.replace(/^\s*(hey|hi|ok|okay)?[\s,.!]*let['’]?s\s+roll\b[\s,.!:]*((over\s+)?to\b)?[\s,:]*/i,"").trim();
+  const lines=t.split(/\n+/).map(x=>x.replace(/^[\s📍🗺️]+/u,"").trim()).filter(x=>x&&!/^(google maps|แผนที่)[^:]*:?$/i.test(x));
+  let name=lines[0]||"",address=lines.slice(1).join(" ");
+  if(!address&&name.includes(",")){const i=name.indexOf(",");address=name.slice(i+1).trim();name=name.slice(0,i).trim()}
+  return{name,address,link}}
+function rollFind(d){const q=d.name.trim().toLowerCase(),ps=plList();
+  if(d.link){const h=ps.find(([,p])=>p.link===d.link||p.address===d.link);if(h)return h}
+  if(!q)return null;
+  return ps.find(([,p])=>[p.name,p.nameTh].some(x=>String(x||"").trim().toLowerCase()===q))||(()=>{const m=d.address||d.link||d.ll?[]:placeMatches(q);return m.length===1?m[0]:null})()}
+function rollMsg(d){const nm=d.nameTh||d.name,ad=d.addressTh||(isUrl(d.address)?"":d.address);
+  return["🛞 Let's Roll! ไปกันเลยครับ 🚗💨","","📍 "+nm,...(ad&&ad!==nm?[ad]:[]),"","🗺️ แผนที่: "+rollMap(d),...(d.noteTh||d.note?["","📝 "+(d.noteTh||d.note)]:[])].join("\n")}
+async function rollReady(src){const d=typeof src==="string"?rollParse(src):{...src};
+  if(!d.name&&!d.link&&!d.ll){toast(isTh()?"บอกหน่อยว่าไปไหน":"Say or type where we're going first");return}
+  const hit=rollFind(d);
+  if(hit){const p=hit[1];d.pid=hit[0];d.isNew=false;d.name=p.name;d.nameTh=p.nameTh||"";d.address=isUrl(p.address)?"":p.address;d.addressTh=p.addressTh||"";d.ll="";d.link=isUrl(p.link||"")?p.link:isUrl(p.address)?p.address:""}
+  else{d.isNew=true;d.name=d.name||(isTh()?"ที่ใหม่":"New place")}
+  rollBusy=true;roll={step:"in",text:typeof src==="string"?src:d.name,d:null,msg:"",res:null};renderRoll(true);
+  if(!hit&&sample&&!d.nameTh){if(TH_RE.test(d.name))d.nameTh=d.name;if(TH_RE.test(d.address||""))d.addressTh=d.address;
+    if(!d.nameTh||(d.address&&!d.addressTh)){const tr=await translate([d.nameTh?"":d.name,d.addressTh?"":(d.address||"")],"");d.nameTh=d.nameTh||tr.stops[0]||"";d.addressTh=d.addressTh||tr.stops[1]||""}}
+  if(d.note&&!d.noteTh){if(TH_RE.test(d.note))d.noteTh=d.note;else if(sample)d.noteTh=(await translate([],d.note)).note||""}
+  d.id="m"+Date.now().toString(36);rollBusy=false;roll={step:"ok",text:"",d,msg:rollMsg(d),res:null};renderRoll(true);$("rollBox").scrollIntoView({block:"start"})}
+function renderRoll(force){const el=$("rollBox");if(!el)return;if(!(db&&canWrite&&fam()&&isAdult)){el.hidden=true;document.body.classList.remove("rolling");return}
+  if(!force&&!el.hidden&&(rollBusy||rollRec||el.contains(document.activeElement)))return;
+  const th=isTh(),n=esc(drvInfo(drv).name),keep=$("rollIn")?.value;el.hidden=false;document.body.classList.toggle("rolling",roll.step==="ok");
+  if(roll.step==="in"){el.innerHTML=`<h2>🛞 ${th?"เฮ้ Let's roll!":"Hey, let's roll!"}</h2><p>${th?"จะไปไหน? พูด พิมพ์ หรือวางที่อยู่":"Where to? Say it, type it, or paste an address or map link."}</p>
+    <textarea id="rollIn" style="min-height:84px;font-size:18px" aria-label="${th?"ไปไหน":"Where to"}" placeholder="${th?"เช่น Let's roll to House of Strains":"e.g. Let's roll to House of Strains"}">${esc(force?roll.text:(keep??roll.text))}</textarea>
+    <div class="rr"><button class="rb${rollRec?" on":""}" type="button" data-roll="mic">${rollRec?"■ "+(th?"หยุด":"Stop"):"🎤 "+(th?"พูด":"Say it")}</button><button class="rb" type="button" data-roll="paste">📋 ${th?"วาง":"Paste"}</button></div>
+    <button class="rgo" type="button" data-roll="ready" ${rollBusy?"disabled":""} style="background:#1b2140">${rollBusy?(th?"กำลังเตรียม…":"Getting it ready…"):(th?"เตรียมข้อความ":"Get it ready")}</button>`;return}
+  const d=roll.d;
+  if(roll.step==="ok"){el.innerHTML=`<h2>📍 ${esc(th?(d.nameTh||d.name):d.name)}</h2>
+    <p>${d.isNew?(th?"ที่ใหม่ จะบันทึกไว้ในสถานที่ของเรา":"New place. It gets saved in your places."):(th?"อยู่ในสถานที่ที่บันทึกแล้ว":"Already in your saved places.")}</p>
+    ${d.isNew?`<label>${th?"ชื่อสถานที่":"Name to save it under"}<input id="rollName" value="${esc(d.newName??d.name)}"></label>`:""}
+    <label>${th?"ข้อความถึง ":"What goes to "}${n}<textarea id="rollMsg">${esc(roll.msg)}</textarea></label>
+    <div class="rr"><a class="rb" href="${esc(rollMap(d))}" target="_blank" rel="noopener">🗺 ${th?"เช็กแผนที่":"Check the map"}</a><button class="rb" type="button" data-roll="back">✕ ${th?"เปลี่ยนที่":"Somewhere else"}</button></div>
+    <button class="rgo" type="button" data-roll="go" ${rollBusy?"disabled":""}>Let's roll! 🚗💨</button>
+    <p style="text-align:center">${th?"กดแล้วส่งถึง ":"One tap sends it to "}${n}${th?" ในแอป":" in the app."}</p>`;return}
+  const r=roll.res;el.innerHTML=`<h2>${r.ok?"✅ ":"⚠️ "}${esc(d.name)}</h2><p class="rst" role="status">${esc(r.text)}</p><p>🕒 ${esc(rollWhen(r.at))}</p>
+    ${r.ok?"":`<button class="rgo" type="button" data-roll="go">${th?"ลองอีกครั้ง":"Try again"}</button>`}
+    <div class="rr"><a class="rb line" href="${esc(isPhone?"line://msg/text/"+encodeURIComponent(roll.msg):lineHref(roll.msg))}"${isPhone?"":' target="_blank" rel="noopener"'}>💬 ${th?"ส่งทาง LINE ด้วย":"Send on LINE too"}</a><button class="rb" type="button" data-roll="copy">📋 ${th?"คัดลอก":"Copy"}</button></div>
+    <button class="rb" type="button" data-roll="new">🛞 ${th?"ไปที่อื่นอีก":"Roll somewhere else"}</button>`}
+function rollHonk(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A();[[0,.13],[.2,.26]].forEach(([at,len])=>[392,494].forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.05,c.currentTime+at);g.gain.setValueAtTime(0,c.currentTime+at+len);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+len+.02)}));setTimeout(()=>c.close(),900)}catch(e){}try{navigator.vibrate?.([80,60,160])}catch(e){}}
+function rollShow(name){return new Promise(done=>{const o=document.createElement("div");o.className="rollshow";o.setAttribute("aria-hidden","true");
+  o.innerHTML=`<div class="sun"></div><div class="dash"></div><div class="sign"><b>LET'S ROLL!</b><span>📍 ${esc(name)}</span></div>${[38,30,22,46].map((x,i)=>`<i class="puff" style="left:${x}%;animation-delay:${1.2+i*.16}s">💨</i>`).join("")}<div class="car"><svg viewBox="0 0 64 36"><use href="#car"/></svg></div>`;
+  document.body.appendChild(o);const end=()=>{if(o.isConnected){o.remove();done()}};o.addEventListener("click",end);setTimeout(end,2500)})}
+async function rollGo(){const d=roll.d;if(!d||rollBusy||!db)return;const th=isTh(),n=drvInfo(drv).name,at=new Date().toISOString();
+  if($("rollMsg"))roll.msg=$("rollMsg").value.trim()||roll.msg;
+  if($("rollName")){const v=$("rollName").value.trim();if(v&&v!==d.name){if(roll.msg.includes("📍 "+d.name+"\n"))roll.msg=roll.msg.replace("📍 "+d.name+"\n",()=>"📍 "+v+"\n");d.name=v}}
+  rollBusy=true;rollHonk();const show=rollShow(d.name);let saved=!d.isNew,ok=false,push=null,why="";
+  try{if(d.isNew){const pid=d.pid||"r"+d.id;await db.doc("places/"+pid).set({name:d.name,nameTh:d.nameTh||"",address:d.address||rollMap(d),addressTh:d.addressTh||"",link:rollMap(d),phone:"",photo:"",order:plList().length,addedAt:at,addedBy:whoAmI()});d.pid=pid;d.isNew=false;saved=true}
+    await db.doc("msgs/"+d.id).set({driver:drv,from:"boss",fromName:whoAmI(),text:"🛞 Let's roll! 📍 "+d.name+(d.note?" · "+d.note:""),textTh:roll.msg,map:rollMap(d),place:d.pid||"",at});ok=true}
+  catch(e){why=e?.message||""}
+  if(ok&&window.lrPush){try{const r=await window.lrPush.send("msg",d.id);push=r&&!r.error&&r.data?.ok?(+r.data.sent||0):null}catch(e){}}
+  await show;rollBusy=false;
+  const text=!ok?(saved?(th?"บันทึกสถานที่แล้ว แต่ข้อความยังไม่ถูกส่ง":"The place is saved, but the message didn't go to "+n+"."):(th?"ยังไม่ได้บันทึกหรือส่ง":"Nothing was saved or sent."))+(why?" ("+why+")":"")
+    :push>0?(th?"ส่งแล้ว มือถือของ "+n+" ได้รับการแจ้งเตือน 🔔":"Sent! "+n+"'s phone got the alert 🔔")
+    :push===0?(th?"อยู่ในแอปของ "+n+" แล้ว แต่มือถือยังไม่ได้เปิดการแจ้งเตือน ส่งทาง LINE ด้วยนะ":"It's in "+n+"'s app, but no phone of theirs has alerts turned on. Send it on LINE too.")
+    :(th?"อยู่ในแอปของ "+n+" แล้ว แต่ยืนยันการแจ้งเตือนไม่ได้ ส่งทาง LINE ด้วยนะ":"It's in "+n+"'s app, but I couldn't confirm a phone alert. Send it on LINE too.");
+  roll={...roll,step:"done",res:{ok,text,at}};renderRoll(true)}
+function rollFromLink(){let h="";try{h=location.hash;if(/^#roll=/.test(h)){store.set("lr-roll",JSON.stringify({h,t:Date.now()}));history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
+  if(!db||!isAdult||!fam())return;let v;try{v=JSON.parse(store.get("lr-roll")||"null")}catch(e){}if(!v||!v.h)return;store.set("lr-roll","");if(Date.now()-v.t>36e5)return;
+  const raw=v.h.slice(6);let d=null;
+  if(raw.startsWith("1.")){try{const b=atob(raw.slice(2).replace(/-/g,"+").replace(/_/g,"/")),o=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))),f=(k,m)=>String(o[k]||"").slice(0,m).trim();
+      d={name:f("n",80),nameTh:f("nt",80),address:f("a",300),addressTh:f("at",300),note:f("no",300),noteTh:f("not",300),ll:/^-?\d{1,2}(\.\d+)?,-?\d{1,3}(\.\d+)?$/.test(f("ll",40))?f("ll",40):"",link:gHost(f("m",400))?f("m",400):""}}catch(e){toast(isTh()?"ลิงก์ไม่สมบูรณ์":"That link was cut off. Paste the address instead.");return}}
+  else{try{d=decodeURIComponent(raw.replace(/\+/g," "))}catch(e){d=raw.replace(/\+/g," ")}}
+  rollReady(d)}
+window.addEventListener("hashchange",()=>{if(/^#roll=/.test(location.hash))rollFromLink()});
+rollFromLink();
+$("rollBox").addEventListener("input",e=>{if(e.target.id==="rollMsg")roll.msg=e.target.value;else if(e.target.id==="rollIn")roll.text=e.target.value;else if(e.target.id==="rollName"&&roll.d)roll.d.newName=e.target.value});
+$("rollBox").addEventListener("click",async e=>{const b=e.target.closest("[data-roll]");if(!b||rollBusy)return;const a=b.dataset.roll,th=isTh();
+  if(a==="ready"){if(rollRec)rollRec.stop();rollReady($("rollIn").value);return}
+  if(a==="go"){rollGo();return}
+  if(a==="back"||a==="new"){roll={step:"in",text:"",d:null,msg:"",res:null};renderRoll(true);$("rollIn").focus();return}
+  if(a==="copy"){try{await navigator.clipboard.writeText(roll.msg);toast(L().copied)}catch(err){toast(roll.msg.slice(0,140))}return}
+  if(a==="paste"){try{const t=(await navigator.clipboard.readText()).trim();if(t){$("rollIn").value=t;rollReady(t)}}catch(err){$("rollIn").focus();toast(th?"กดค้างในช่องแล้วเลือก วาง":"Hold your finger in the box and choose Paste")}return}
+  if(a==="mic"){if(rollRec){rollRec.stop();return}if(!SR){$("rollIn").focus();toast(th?"กด 🎤 บนแป้นพิมพ์":"Tap the 🎤 on your keyboard");return}
+    const rec=new SR();rec.lang=th?"th-TH":"en-US";rec.interimResults=true;let txt="",bad=false;
+    rec.onresult=ev=>{txt="";for(const r of ev.results)txt+=r[0].transcript;const i=$("rollIn");if(i)i.value=txt};rec.onerror=()=>{bad=true};
+    rec.onend=()=>{rollRec=null;roll.text=txt;renderRoll(true);if(txt.trim())rollReady(txt);else if(bad)toast(th?"ไมค์ใช้ไม่ได้":"Microphone not available")};
+    try{rollRec=rec;rec.start();renderRoll(true)}catch(err){rollRec=null;renderRoll(true);toast(th?"ไมค์ใช้ไม่ได้":"Microphone not available")}}});
+
 render();
 (async()=>{
   const user=await claude.use("user");
@@ -1329,7 +1445,7 @@ render();
   sample=await claude.use("sample");
   db=await claude.use("db");if(!db){$("conn").textContent=L().noDb;render();return}
   if(!canWrite)$("conn").textContent=L().ro;
-  render();
+  render();let rolledIn=false;
   const timer=setTimeout(()=>{$("conn").textContent=L().late},10000);
   db.collection("trips").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.date)o[x.id]=v});tripsAll=o;rebuild();renderRm();renderDrvBar();
     if(!snap.metadata.fromCache){clearTimeout(timer);if($("conn").textContent===L().late)$("conn").textContent=""}
@@ -1350,7 +1466,7 @@ render();
   db.doc("settings/items").onSnapshot(d=>{hiddenItems=d.exists&&Array.isArray(d.data().hidden)?d.data().hidden:[];if(sheetOpen&&sheetKind==="bring")rerenderBring()},()=>{});
   db.collection("requests").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});reqs=o;renderReqs()},()=>{});
   db.doc("alerts/current").onSnapshot(d=>{alertDoc=d.exists?d.data():null;renderAlert()},()=>{});
-  db.collection("places").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.address)o[x.id]=v});places=o;renderPlaces();renderSheet();renderAlert();if(plan&&!$("planner").hidden)renderPlanBits();else renderTicket()},()=>{});
+  db.collection("places").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.address)o[x.id]=v});places=o;if(!rolledIn){rolledIn=true;rollFromLink()}renderPlaces();renderSheet();renderAlert();if(plan&&!$("planner").hidden)renderPlanBits();else renderTicket()},()=>{});
 })();
 }
 </script>

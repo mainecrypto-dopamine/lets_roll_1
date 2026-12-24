@@ -82,3 +82,8 @@ Only members with role `buddy` can use quick entry. Anyone who has that link can
 1. Run `supabase/push.sql` in the SQL editor.
 2. Edge Functions → Deploy a new function → Via editor, name it `notify`, paste `supabase/functions/notify/index.ts`, keep "Enforce JWT verification" ON, deploy.
 3. On each phone: open the app from the home-screen icon and tap "🔔 Turn on notifications". (iPhone needs iOS 16.4+ and the app added to the home screen.)
+
+## Hey, let's roll (added 24 Dec 2026)
+The yellow card at the top of the owner's screen takes a place by voice, typing or paste. It matches a saved place or saves a new one with its Google Maps link, writes the driver's message in Thai, and sends it in the app when the owner taps **Let's roll!**. The driver's phone gets an alert if notifications are on (see above), and the card says so if no phone was reached.
+
+A link can fill the card in without sending anything: `https://YOUR-APP/#roll=House+of+Strains`, or `#roll=1.` followed by base64url JSON with `n` name, `nt` Thai name, `a` address, `at` Thai address, `ll` "lat,lng", `no` note, `not` Thai note.
