@@ -87,3 +87,5 @@ Only members with role `buddy` can use quick entry. Anyone who has that link can
 The yellow card at the top of the owner's screen takes a place by voice, typing or paste. It matches a saved place or saves a new one with its Google Maps link, writes the driver's message in Thai, and sends it in the app when the owner taps **Let's roll!**. The driver's phone gets an alert if notifications are on (see above), and the card says so if no phone was reached.
 
 A link can fill the card in without sending anything: `https://YOUR-APP/#roll=House+of+Strains`, or `#roll=1.` followed by base64url JSON with `n` name, `nt` Thai name, `a` address, `at` Thai address, `ll` "lat,lng", `no` note, `not` Thai note.
+
+**Trip record:** the tap also starts a clock (`rolls/<message id>` in the same `docs` table, no new SQL). The driver's app pops the address up full screen. Either phone taps **We're here** to stop the clock. The owner can add why, fix the times under **Where we went**, and sees how long the same place took last time. No location is read.

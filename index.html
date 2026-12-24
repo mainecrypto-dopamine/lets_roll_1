@@ -392,6 +392,20 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 .rsky .s{position:absolute;left:50%;bottom:-46px;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#ffef9e}
 .rsky svg.p{position:absolute;bottom:-4px;width:62px;height:92px;fill:#3a1f4d}
 .rsky .hwy{font-size:27px;margin:16px 0 0}
+.ride{border:3px solid #00683a;background:#fff;color:#1b2140;display:grid;gap:10px}.ride h2{margin:0;font:700 24px/1.2 Mali,sans-serif;color:#1b2140;overflow-wrap:anywhere}
+.ride .t{font:800 46px/1 Overpass,ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#00683a}.ride p{margin:0;font-size:16px;color:#3a3f5c}
+.ride .here{min-height:68px;border:0;border-radius:20px;background:#00683a;color:#fff;font:700 24px Mali,sans-serif;cursor:pointer;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
+.ride .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ride .r2>*,.rlog .ed button{min-height:48px;border-radius:14px;border:2px solid #1b2140;background:#fff;color:#1b2140;font:700 16px Anuphan,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 8px}
+.ride input,.rlog input{width:100%;font:17px Anuphan,sans-serif;padding:11px 12px;border:2px solid #1b2140;border-radius:14px;background:#fff;color:#1b2140}
+.last{background:#fff;border:2px solid #00683a;border-radius:14px;padding:10px 12px;display:grid;gap:2px;font-size:16px;color:#1b2140}.last b{font:800 22px/1.2 Overpass,Anuphan,sans-serif;color:#00683a}
+.whyrow{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:8px}.whyrow .rb{padding:0;font-size:22px}
+.rlog{background:#fff;color:#1b2140}.rlog summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:#1b2140;font:700 20px Mali,sans-serif}.rlog summary::-webkit-details-marker{display:none}
+.rlog .row1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-top:1px solid #d9deee;width:100%;text-align:left;background:none;border-width:1px 0 0;color:#1b2140;font:16px/1.35 Anuphan,sans-serif;cursor:pointer}.rlog .row1 b{font-size:17px;overflow-wrap:anywhere}.rlog .row1 .d{font:800 19px Overpass,Anuphan,sans-serif;color:#00683a;white-space:nowrap}.rlog .row1 small{grid-column:1/-1;color:#4d5474;font-size:15px}
+.rlog .ed{display:grid;gap:8px;padding:0 0 14px}.rlog .ed .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rlog .ed label{display:grid;gap:3px;font-size:14px;font-weight:700;color:#1b2140}
+.ridepop{position:fixed;inset:0;z-index:65;display:grid;align-content:center;justify-items:center;gap:18px;padding:26px 16px;overflow:auto;background:linear-gradient(#f2577a,#ff8a5c 40%,#ffe39a);color:#1b2140}
+.ridepop .hwy{display:grid;justify-items:center;gap:8px;text-align:center;padding:20px 16px 14px;width:min(100%,440px);border-width:5px;font-size:32px}.ridepop .hwy span.to{font-size:24px;line-height:1.3;overflow-wrap:anywhere}
+.ridepop .msg{width:min(100%,440px);background:#fff;border-radius:18px;padding:14px 16px;font:18px/1.45 Anuphan,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:34vh;overflow:auto}
+.ridepop a.go3,.ridepop button{width:min(100%,440px);min-height:64px;border-radius:20px;border:0;font:700 22px Mali,sans-serif;cursor:pointer;display:grid;place-items:center;text-decoration:none}.ridepop a.go3{background:#d93a4a;color:#fff}.ridepop button{background:#1b2140;color:#fff}
 .tuck{visibility:hidden;pointer-events:none}
 .roll h2{margin:0;font:700 27px/1.15 Mali,sans-serif;color:#1b2140}.roll p{margin:0;font-size:16px;color:#3a3f5c}
 .roll label{color:#1b2140;font-weight:700;font-size:15px;display:grid;gap:4px}
@@ -462,7 +476,9 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
   <circle cx="48" cy="29" r="6" fill="#1b2140"/><circle cx="48" cy="29" r="2.5" fill="#ffd23f"/>
   <circle cx="60" cy="21" r="2" fill="#ffd23f"/></g></defs></svg>
 <main>
+  <section class="card ride" id="rideBox" hidden></section>
   <section class="card roll" id="rollBox" hidden></section>
+  <section class="card rlog" id="rollLog" hidden></section>
   <section id="alertBox" hidden></section>
   <section id="reqBox" class="stack-col" hidden></section>
   <section class="card" id="planner" hidden>
@@ -1102,7 +1118,7 @@ let viewPid="";
 function placeSheet(){const l=L(),f=fam(),E=!isTh(),p=places[viewPid];if(!p)return `<button class="btn ghost close" type="button" data-sheet="close">${l.close}</button>`;
   return `<button class="btn ghost close" type="button" data-sheet="close">${l.close}</button>
    <div class="pdet">${badge(p)}<div><h2 id="sosTitle" style="margin:0;font-size:24px">${esc(E?p.name:(p.nameTh||p.name))}</h2><div class="sub" style="color:var(--mute)">${esc(E?(p.nameTh||""):p.name)}</div></div></div>
-   ${p.tip?`<div class="note">★ ${esc(E?p.tip:(p.tipTh||p.tip))}</div>`:""}
+   ${lastHtml(viewPid,p.name)}${p.tip?`<div class="note">★ ${esc(E?p.tip:(p.tipTh||p.tip))}</div>`:""}
    <div style="color:var(--mute);font-size:15px">${esc(E?p.address:(p.addressTh||p.address))}${p.addressTh?`<br>${esc(E?p.addressTh:p.address)}`:""}</div>
    ${okImg(p.photo)?`<img class="pimg" src="${esc(p.photo)}" alt="" style="max-height:240px">`:""}
    <div class="row"><a class="btn main" href="${esc(mapLink(p.link||p.address))}" target="_blank" rel="noopener">${l.openMap} ↗</a>${p.phone?`<a class="btn ghost" href="tel:${esc(p.phone.replace(/[^0-9+]/g,""))}">☎ ${esc(p.phone)}</a>`:""}
@@ -1218,7 +1234,7 @@ $("veil").addEventListener("click",async e=>{if(e.target===$("veil"))return clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetOpen)closeSheet()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-al]");if(!b||!db)return;
   try{if(b.dataset.al==="coming")await db.doc("alerts/current").update({status:"coming"});else await db.doc("alerts/current").update({active:false})}catch(err){}});
-function render(){renderRoll();renderBal();renderRm();renderDrvBar();renderFleet();if(document.activeElement?.id!=="talkIn")renderTalk();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";rollTuck();renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
+function render(){renderRide();renderRoll();renderBal();renderRm();renderDrvBar();renderFleet();if(document.activeElement?.id!=="talkIn")renderTalk();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";rollTuck();renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
 
 /* ---------- translation ---------- */
 async function translate(names,note){const fb={stops:names.map(()=>""),note:""};if(!sample||(!names.some(Boolean)&&!note))return fb;
@@ -1400,8 +1416,10 @@ function renderRoll(force){const el=$("rollBox");if(!el)return;if(!(db&&canWrite
   const d=roll.d;
   if(roll.step==="ok"){el.innerHTML=`<h2>📍 ${esc(th?(d.nameTh||d.name):d.name)}</h2>
     <p>${d.isNew?(th?"ที่ใหม่ จะบันทึกไว้ในสถานที่ของเรา":"New place. It gets saved in your places."):(th?"อยู่ในสถานที่ที่บันทึกแล้ว":"Already in your saved places.")}</p>
+    ${lastHtml(d.pid,d.name)}
     ${d.isNew?`<label>${th?"ชื่อสถานที่":"Name to save it under"}<input id="rollName" value="${esc(d.newName??d.name)}"></label>`:""}
     <label>${th?"ข้อความถึง ":"What goes to "}${n}<textarea id="rollMsg">${esc(roll.msg)}</textarea></label>
+    <label>${th?"ไปทำไม? (ไม่บังคับ ไม่อยู่ในข้อความ)":"Why? (optional, stays in our records)"}<span class="whyrow"><input id="rollWhy" value="${esc(roll.why||"")}" placeholder="${th?"เช่น ไปดูตู้เย็น":"e.g. Look at the freezers"}"><button class="rb" type="button" data-roll="whymic" aria-label="${th?"พูด":"Say it"}">🎤</button></span></label>
     <div class="rr"><a class="rb" href="${esc(rollMap(d))}" target="_blank" rel="noopener">🗺 ${th?"เช็กแผนที่":"Check the map"}</a><button class="rb" type="button" data-roll="back">✕ ${th?"เปลี่ยนที่":"Change"}</button></div>
     <button class="rgo" type="button" data-roll="go" ${rollBusy?"disabled":""}>Let's roll! 🚗💨</button>
     <p style="text-align:center">${th?"กดแล้วส่งถึง ":"One tap sends it to "}${n}${th?" ในแอป":" in the app."}</p>`;return}
@@ -1411,7 +1429,7 @@ function renderRoll(force){const el=$("rollBox");if(!el)return;if(!(db&&canWrite
     <button class="rb" type="button" data-roll="new">🛞 ${th?"ไปที่อื่นอีก":"Roll somewhere else"}</button>`}
 const rollSky=t=>`<div class="rsky" role="heading" aria-level="2"><i class="s"></i><svg class="p" style="left:0" viewBox="0 0 68 100" aria-hidden="true"><use href="#palm"/></svg><svg class="p" style="right:0" viewBox="0 0 68 100" aria-hidden="true"><use href="#palm"/></svg><span class="hwy">${t}<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 17 7M8 5.5h10.5V16" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="square"/></svg></span></div>`;
 /* the floating round buttons step aside while they would cover the card */
-function rollTuck(){const c=$("rollBox"),r=c&&!c.hidden?c.getBoundingClientRect():null;document.querySelectorAll(".bring,.disco").forEach(b=>{const q=b.getBoundingClientRect();b.classList.toggle("tuck",!!r&&q.width>0&&r.bottom+6>q.top&&r.top<q.bottom)})}
+function rollTuck(){const rs=["rollBox","rideBox","rollLog"].map($).filter(c=>c&&!c.hidden).map(c=>c.getBoundingClientRect());document.querySelectorAll(".bring,.disco").forEach(b=>{const q=b.getBoundingClientRect();b.classList.toggle("tuck",q.width>0&&rs.some(r=>r.bottom+6>q.top&&r.top<q.bottom))})}
 let rollRaf=0;["scroll","resize"].forEach(ev=>window.addEventListener(ev,()=>{if(!rollRaf)rollRaf=requestAnimationFrame(()=>{rollRaf=0;rollTuck()})},{passive:true}));
 function rollHonk(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A();[[0,.13],[.2,.26]].forEach(([at,len])=>[392,494].forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.05,c.currentTime+at);g.gain.setValueAtTime(0,c.currentTime+at+len);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+len+.02)}));setTimeout(()=>c.close(),900)}catch(e){}try{navigator.vibrate?.([80,60,160])}catch(e){}}
 function rollShow(name){return new Promise(done=>{const o=document.createElement("div");o.className="rollshow";o.setAttribute("aria-hidden","true");
@@ -1424,13 +1442,15 @@ async function rollGo(){const d=roll.d;if(!d||rollBusy||!db)return;const th=isTh
   try{if(d.isNew){const pid=d.pid||"r"+d.id;await db.doc("places/"+pid).set({name:d.name,nameTh:d.nameTh||"",address:d.address||rollMap(d),addressTh:d.addressTh||"",link:rollMap(d),phone:"",photo:"",order:plList().length,addedAt:at,addedBy:whoAmI()});d.pid=pid;d.isNew=false;saved=true}
     await db.doc("msgs/"+d.id).set({driver:drv,from:"boss",fromName:whoAmI(),text:"🛞 Let's roll! 📍 "+d.name+(d.note?" · "+d.note:""),textTh:roll.msg,map:rollMap(d),place:d.pid||"",at});ok=true}
   catch(e){why=e?.message||""}
+  let clock=true;if(ok)try{for(const [oid] of openRides())if(oid!==d.id)await db.doc("rolls/"+oid).update({endedAt:at,noTime:true});
+    await db.doc("rolls/"+d.id).set({driver:drv,place:d.pid||"",name:d.name,nameTh:d.nameTh||"",address:d.address||"",addressTh:d.addressTh||"",map:rollMap(d),why:(roll.why||"").trim(),date:ymd(new Date()),startedAt:at,startedBy:whoAmI()})}catch(e){clock=false}
   if(ok&&window.lrPush){try{const r=await window.lrPush.send("msg",d.id);push=r&&!r.error&&r.data?.ok?(+r.data.sent||0):null}catch(e){}}
   await show;rollBusy=false;
   const text=!ok?(saved?(th?"บันทึกสถานที่แล้ว แต่ข้อความยังไม่ถูกส่ง":"The place is saved, but the message didn't go to "+n+"."):(th?"ยังไม่ได้บันทึกหรือส่ง":"Nothing was saved or sent."))+(why?" ("+why+")":"")
     :push>0?(th?"ส่งแล้ว มือถือของ "+n+" ได้รับการแจ้งเตือน 🔔":"Sent! "+n+"'s phone got the alert 🔔")
     :push===0?(th?"อยู่ในแอปของ "+n+" แล้ว แต่มือถือยังไม่ได้เปิดการแจ้งเตือน ส่งทาง LINE ด้วยนะ":"It's in "+n+"'s app, but no phone of theirs has alerts turned on. Send it on LINE too.")
     :(th?"อยู่ในแอปของ "+n+" แล้ว แต่ยืนยันการแจ้งเตือนไม่ได้ ส่งทาง LINE ด้วยนะ":"It's in "+n+"'s app, but I couldn't confirm a phone alert. Send it on LINE too.");
-  roll={...roll,step:"done",res:{ok,text,at}};renderRoll(true)}
+  roll={...roll,step:"done",res:{ok,text:text+(clock?"":(th?" แต่บันทึกทริปไม่ได้":" The trip record didn't start, though.")),at}};renderRoll(true);renderRide();$(ok&&clock?"rideBox":"rollBox").scrollIntoView({block:"start"})}
 function rollFromLink(){let h="";try{h=location.hash;if(/^#roll=/.test(h)){store.set("lr-roll",JSON.stringify({h,t:Date.now()}));history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
   if(!db||!isAdult||!fam())return;let v;try{v=JSON.parse(store.get("lr-roll")||"null")}catch(e){}if(!v||!v.h)return;store.set("lr-roll","");if(Date.now()-v.t>36e5)return;
   const raw=v.h.slice(6);let d=null;
@@ -1438,15 +1458,69 @@ function rollFromLink(){let h="";try{h=location.hash;if(/^#roll=/.test(h)){store
       d={name:f("n",80),nameTh:f("nt",80),address:f("a",300),addressTh:f("at",300),note:f("no",300),noteTh:f("not",300),ll:/^-?\d{1,2}(\.\d+)?,-?\d{1,3}(\.\d+)?$/.test(f("ll",40))?f("ll",40):"",link:gHost(f("m",400))?f("m",400):""}}catch(e){toast(isTh()?"ลิงก์ไม่สมบูรณ์":"That link was cut off. Paste the address instead.");return}}
   else{try{d=decodeURIComponent(raw.replace(/\+/g," "))}catch(e){d=raw.replace(/\+/g," ")}}
   rollReady(d)}
+/* ---------- trip record: rolls/<message id> starts on the boss's tap and ends on "We're here" from either phone. No location is read. ---------- */
+let rollsAll={},logOpen=false,logShow=10,logEdit="",ridePop="";
+const rideMine=()=>Object.entries(rollsAll).filter(([,r])=>(r.driver||"buddy")===drv&&!r.cancelled).sort((a,b)=>(b[1].startedAt||"").localeCompare(a[1].startedAt||""));
+const openRides=()=>rideMine().filter(([,r])=>!r.arrivedAt&&!r.noTime&&Date.now()-Date.parse(r.startedAt||0)<12*36e5);
+const rideMin=r=>r.arrivedAt&&!r.noTime?Math.max(0,Math.round((Date.parse(r.arrivedAt)-Date.parse(r.startedAt))/6e4)):null;
+const durTxt=m=>{const th=isTh(),h=Math.floor(m/60),x=m%60;return (h?h+(th?" ชม. ":" h "):"")+(h&&!x?"":x+(th?" นาที":" min")).trim()};
+const hmOf=iso=>{const d=new Date(iso);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const ridesTo=(pid,name)=>rideMine().filter(([,r])=>rideMin(r)!=null&&(pid?r.place===pid:String(r.name||"").toLowerCase()===String(name||"").toLowerCase()));
+function lastHtml(pid,name){const l=ridesTo(pid,name);if(!l.length||!isAdult)return"";const th=isTh(),r=l[0][1],ms=l.slice(0,5).map(([,x])=>rideMin(x)),avg=Math.round(ms.reduce((a,b)=>a+b,0)/ms.length);
+  return `<div class="last"><b>⏱ ${th?"ครั้งที่แล้วใช้เวลา ":"Last time it took "}${esc(durTxt(rideMin(r)))}</b><span>${esc(rollWhen(r.startedAt))}${r.why?" · "+esc(r.why):""}</span>${ms.length>1?`<span>${th?"เฉลี่ย ":"Usually about "}${esc(durTxt(avg))} (${ms.length}${th?" ครั้งล่าสุด":" trips"})</span>`:""}</div>`}
+function renderRide(){const el=$("rideBox");if(!el)return;const th=isTh(),bud=!fam(),boss=fam()&&isAdult,o=db&&canWrite&&(bud||boss)?openRides()[0]:null;
+  if(!o){el.hidden=true;el.innerHTML="";el.dataset.sig="";renderPop(null);renderLog();rollTuck();return}
+  const [id,r]=o,nm=th?(r.nameTh||r.name):r.name,sig=JSON.stringify([id,{...r,why:""},th,bud,drvInfo(drv).name]);
+  if(el.dataset.sig!==sig&&!(el.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")){el.dataset.sig=sig;el.hidden=false;
+    el.innerHTML=`<h2>🚗 ${th?"กำลังไป ":"On the way to "}${esc(nm)}</h2><div class="t" data-ride="${Date.parse(r.startedAt)}">${hms(Date.now()-Date.parse(r.startedAt))}</div>
+     <p>${th?"ออก ":"Left "}${esc(rollWhen(r.startedAt))}${boss&&r.seenAt?` · 👀 ${esc(drvInfo(drv).name)} ${th?"เห็นแล้ว":"saw it"} ${esc(hmOf(r.seenAt))}`:""}</p>
+     <button class="here" type="button" data-ridehere="${esc(id)}">🏁 ${th?"ถึงแล้ว":"We're here"}</button>
+     ${boss?`<label style="font-weight:700;font-size:15px;color:#1b2140">${th?"ไปทำไม? (ไม่บังคับ)":"Why are we going? (optional)"}<input data-ridewhy="${esc(id)}" value="${esc(r.why||"")}" placeholder="${th?"เช่น ไปดูตู้เย็น":"e.g. Look at the freezers"}"></label>`:""}
+     <div class="r2"${boss?"":' style="grid-template-columns:1fr"'}>${isUrl(r.map||"")?`<a href="${esc(r.map)}" target="_blank" rel="noopener">🗺 ${th?"เปิดแผนที่":"Open the map"}</a>`:""}${boss?`<button type="button" data-rideno="${esc(id)}">✕ ${th?"ไม่ได้ไปแล้ว":"Not going"}</button>`:""}</div>`}
+  else{const w=el.querySelector("[data-ridewhy]");if(w&&w!==document.activeElement&&w.value!==(r.why||""))w.value=r.why||""}
+  renderPop(bud&&!r.seenAt?o:null);renderLog();rollTuck()}
+function renderPop(o){let el=$("ridePop");if(!o){el?.remove();return}const [id,r]=o,key=id+"|"+(msgs[id]?.textTh||"");if(el&&el.dataset.k===key)return;el?.remove();
+  el=document.createElement("div");el.id="ridePop";el.className="ridepop";el.dataset.k=key;el.setAttribute("role","dialog");el.setAttribute("aria-label","Let's Roll");
+  el.innerHTML=`<div class="hwy"><span class="tab">${esc(hmOf(r.startedAt))}</span>LET'S ROLL!<span class="to">${esc(r.nameTh||r.name)}</span></div>
+   <div class="msg">${linkify(esc((isUrl(r.map||"")?msgs[id]?.textTh?.replace(/\n*🗺️ แผนที่: \S+/u,""):msgs[id]?.textTh)||[r.nameTh||r.name,r.addressTh||r.address].filter(Boolean).join("\n")))}</div>
+   ${isUrl(r.map||"")?`<a class="go3" href="${esc(r.map)}" target="_blank" rel="noopener">🗺 เปิดแผนที่</a>`:""}<button type="button" data-rideseen="${esc(id)}">✓ รับทราบครับ</button>`;
+  document.body.appendChild(el)}
+function renderLog(){const el=$("rollLog");if(!el)return;const l=rideMine().filter(([id])=>!openRides().some(([o])=>o===id)),th=isTh();if(!db||!fam()||!isAdult||!l.length){el.hidden=true;return}
+  if(!el.hidden&&el.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;el.hidden=false;
+  el.innerHTML=`<details id="rollLogD"${logOpen?" open":""}><summary><span>🗂 ${th?"ที่ที่เราไปมา":"Where we went"}</span><span style="font:700 16px Anuphan,sans-serif;color:#00683a">${l.length} ${th?"ทริป":l.length===1?"trip":"trips"} ▾</span></summary>
+   ${l.slice(0,logShow).map(([id,r])=>{const m=rideMin(r);return `<button type="button" class="row1" data-logrow="${esc(id)}"><b>${esc(th?(r.nameTh||r.name):r.name)}</b><span class="d">${m!=null?esc(durTxt(m)):"—"}</span><small>${esc(rollWhen(r.startedAt))}${r.arrivedAt?" → "+esc(hmOf(r.arrivedAt)):(th?" · ไม่ได้บันทึกเวลา":" · no time recorded")}${r.why?"<br>"+esc(r.why):""}${(th?(r.addressTh||r.address):r.address)?"<br>📍 "+esc(th?(r.addressTh||r.address):r.address):""}</small></button>
+    ${logEdit===id?`<div class="ed"><label>${th?"ไปทำไม":"Why we went"}<input id="leWhy" value="${esc(r.why||"")}"></label><div class="g"><label>${th?"ออก":"Left"}<input type="time" id="leOut" value="${hmOf(r.startedAt)}"></label><label>${th?"ถึง":"Got there"}<input type="time" id="leIn" value="${r.arrivedAt?hmOf(r.arrivedAt):""}"></label></div>
+      <div class="g"><button type="button" data-logsave="${esc(id)}" style="background:#00683a;color:#fff;border-color:#00683a">✓ ${th?"บันทึก":"Save"}</button><button type="button" data-loghide="${esc(id)}">${th?"เอาออกจากรายการ":"Take off the list"}</button></div></div>`:""}`}).join("")}
+   ${l.length>logShow?`<button type="button" class="row1" data-logmore="1"><b>${th?"ดูเพิ่ม":"Show more"}</b></button>`:""}</details>`}
+document.addEventListener("toggle",e=>{if(e.target.id==="rollLogD"){logOpen=e.target.open;requestAnimationFrame(rollTuck)}},true);
+setInterval(()=>document.querySelectorAll("[data-ride]").forEach(e=>{e.textContent=hms(Date.now()-(+e.dataset.ride))}),1000);
+document.addEventListener("change",async e=>{const i=e.target.closest?.("[data-ridewhy]");if(!i||!db)return;try{await db.doc("rolls/"+i.dataset.ridewhy).update({why:i.value.trim()});toast(isTh()?"บันทึกแล้ว ✓":"Noted ✓")}catch(err){toast(L().ro)}});
+document.addEventListener("click",async e=>{const q=k=>e.target.closest?.("["+k+"]"),th=isTh();let b;if(!db)return;try{
+  if(b=q("data-ridehere")){const id=b.dataset.ridehere,r=rollsAll[id];if(!r||r.arrivedAt)return;b.disabled=true;const w=document.querySelector("[data-ridewhy]");if(document.activeElement===w)w.blur();
+    const at=new Date().toISOString();await db.doc("rolls/"+id).update({arrivedAt:at,arrivedBy:whoAmI(),...(w?{why:w.value.trim()}:{})});if(roll.step==="done"){roll={step:"in",text:"",d:null,msg:"",res:null};renderRoll(true)}
+    toast((th?"ถึงแล้ว ใช้เวลา ":"Here! It took ")+durTxt(rideMin({...r,arrivedAt:at})));return}
+  if(b=q("data-rideno")){if(!b.dataset.sure){b.dataset.sure="1";b.textContent=th?"กดอีกครั้ง":"Tap again";return}await db.doc("rolls/"+b.dataset.rideno).update({cancelled:true,cancelledAt:new Date().toISOString()});return}
+  if(b=q("data-rideseen")){b.disabled=true;await db.doc("rolls/"+b.dataset.rideseen).update({seenAt:new Date().toISOString()});return}
+  if(b=q("data-logrow")){logEdit=logEdit===b.dataset.logrow?"":b.dataset.logrow;renderLog();return}
+  if(q("data-logmore")){logShow+=20;renderLog();return}
+  if(b=q("data-loghide")){if(!b.dataset.sure){b.dataset.sure="1";b.textContent=th?"กดอีกครั้ง":"Tap again";return}logEdit="";await db.doc("rolls/"+b.dataset.loghide).update({cancelled:true,cancelledAt:new Date().toISOString()});return}
+  if(b=q("data-logsave")){const id=b.dataset.logsave,r=rollsAll[id],o=$("leOut").value,i=$("leIn").value;if(!r)return;const on=(hm,old)=>{const d=new Date(r.startedAt),[h,m]=hm.split(":").map(Number);if(old&&hmOf(old)===hm)return new Date(old);d.setHours(h,m,0,0);return d};
+    const s0=o?on(o,r.startedAt):new Date(r.startedAt),up={why:$("leWhy").value.trim(),startedAt:s0.toISOString(),date:ymd(s0),editedAt:new Date().toISOString()};
+    if(i){const a=on(i,r.arrivedAt);if(a<s0)a.setDate(a.getDate()+1);up.arrivedAt=a.toISOString();up.noTime=false}else if(r.arrivedAt){up.arrivedAt="";up.noTime=true}
+    logEdit="";document.activeElement?.blur();await db.doc("rolls/"+id).update(up);renderLog();toast(th?"บันทึกแล้ว ✓":"Saved ✓")}
+ }catch(err){if(b)b.disabled=false;toast(L().ro)}});
 window.addEventListener("hashchange",()=>{if(/^#roll=/.test(location.hash))rollFromLink()});
 rollFromLink();
-$("rollBox").addEventListener("input",e=>{if(e.target.id==="rollMsg")roll.msg=e.target.value;else if(e.target.id==="rollIn")roll.text=e.target.value;else if(e.target.id==="rollName"&&roll.d)roll.d.newName=e.target.value});
+$("rollBox").addEventListener("input",e=>{if(e.target.id==="rollMsg")roll.msg=e.target.value;else if(e.target.id==="rollWhy")roll.why=e.target.value;else if(e.target.id==="rollIn")roll.text=e.target.value;else if(e.target.id==="rollName"&&roll.d)roll.d.newName=e.target.value});
 $("rollBox").addEventListener("click",async e=>{const b=e.target.closest("[data-roll]");if(!b||rollBusy)return;const a=b.dataset.roll,th=isTh();
   if(a==="ready"){if(rollRec)rollRec.stop();rollReady($("rollIn").value);return}
-  if(a==="go"){rollGo();return}
+  if(a==="go"){if(rollRec)rollRec.stop();rollGo();return}
   if(a==="back"||a==="new"){roll={step:"in",text:"",d:null,msg:"",res:null};renderRoll(true);$("rollIn").focus();return}
   if(a==="copy"){try{await navigator.clipboard.writeText(roll.msg);toast(L().copied)}catch(err){toast(roll.msg.slice(0,140))}return}
   if(a==="paste"){try{const t=(await navigator.clipboard.readText()).trim();if(t){$("rollIn").value=t;rollReady(t)}}catch(err){$("rollIn").focus();toast(th?"กดค้างในช่องแล้วเลือก วาง":"Hold your finger in the box and choose Paste")}return}
+  if(a==="whymic"){if(rollRec){rollRec.stop();return}const i=$("rollWhy");if(!SR){i.focus();toast(th?"กด 🎤 บนแป้นพิมพ์":"Tap the 🎤 on your keyboard");return}
+    const rec=new SR();rec.lang=th?"th-TH":"en-US";rec.interimResults=true;rec.onresult=ev=>{let x="";for(const r of ev.results)x+=r[0].transcript;roll.why=x;if($("rollWhy"))$("rollWhy").value=x};rec.onerror=()=>{};rec.onend=()=>{rollRec=null;b.classList.remove("on");b.textContent="🎤"};
+    try{rollRec=rec;rec.start();b.classList.add("on");b.textContent="■"}catch(err){rollRec=null;toast(th?"ไมค์ใช้ไม่ได้":"Microphone not available")}return}
   if(a==="mic"){if(rollRec){rollRec.stop();return}if(!SR){$("rollIn").focus();toast(th?"กด 🎤 บนแป้นพิมพ์":"Tap the 🎤 on your keyboard");return}
     const rec=new SR();rec.lang=th?"th-TH":"en-US";rec.interimResults=true;let txt="",bad=false;
     rec.onresult=ev=>{txt="";for(const r of ev.results)txt+=r[0].transcript;const i=$("rollIn");if(i)i.value=txt};rec.onerror=()=>{bad=true};
@@ -1472,7 +1546,8 @@ render();
   db.doc("settings/buddy").onSnapshot(d=>{buddyPin=d.exists&&d.data().pin?String(d.data().pin):null},()=>{});
   if(window.lrLine)db.collection("linefollowers").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.userId)o[x.id]=v});lineFollowers=o;if(sheetOpen&&sheetKind==="send"&&editContact)renderSheet()},()=>{});
   db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visitsAll=o;rebuild();renderRm();renderHead();renderDaySum();renderClock();if(!$("prodBox").contains(document.activeElement))renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
-  db.collection("msgs").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});msgs=o;if(document.activeElement?.id!=="talkIn"||!recog)renderTalk()},()=>{});
+  db.collection("msgs").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});msgs=o;renderRide();if(document.activeElement?.id!=="talkIn"||!recog)renderTalk()},()=>{});
+  db.collection("rolls").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.startedAt)o[x.id]=v});rollsAll=o;renderRide()},()=>{});
   db.collection("notes").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});notes=o;if(!document.activeElement||document.activeElement.id!=="nText")renderNotes()},()=>{});
   const payRender=()=>{rebuild();renderPay();renderBal();renderRm();renderDaySum();renderClock()};
   db.collection("pay").onSnapshot(snap=>{const keep=payAll.buddy;payAll={};snap.docs.forEach(x=>{payAll[x.id]=x.data()});if(keep)payAll.buddy=keep;payRender()},()=>{});
