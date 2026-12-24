@@ -16,7 +16,7 @@
 <script src="install.js"></script>
 <title>Let's Roll</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mali:wght@600;700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mali:wght@600;700&family=Zilla+Slab:wght@700&family=Overpass:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cheerful and playful, a little toy dispatch app for a family and their driver; bilingual.
    IDEA: a sticker sheet + toy road: round place stickers you tap 1-2-3 to build the day's drive.
@@ -40,7 +40,11 @@ div.road .rl svg{width:24px;height:24px;animation:spin .9s linear infinite;displ
 @keyframes rl{from{left:-40px}to{left:100%}}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;max-width:900px;margin:auto}
 .brand{font:700 20px Mali,sans-serif;display:flex;gap:8px;align-items:center}
-.brand{font-size:24px}.brand svg{width:40px;height:40px}.brand .wheel{animation:spin 8s linear infinite}.brand:hover .wheel,.go:hover~* .wheel{animation-duration:1s}
+.brand{font-size:24px}.brand svg{width:40px;height:40px}
+.hwy{position:relative;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(#0b7d49,#00683a);color:#fff;border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 3px #00683a,0 8px 16px -6px rgba(0,40,20,.55);font:800 25px/1 Overpass,"Highway Gothic",Anuphan,sans-serif;letter-spacing:.2px;padding:11px 12px 8px 14px;margin:20px 3px 4px}
+.hwy .ar,.brand .hwy .ar{width:23px;height:23px;margin-top:-3px;flex:none}
+.hwy .tab{position:absolute;right:8px;bottom:100%;margin-bottom:3px;background:#00683a;border:2px solid #fff;border-radius:7px;box-shadow:0 0 0 2px #00683a;font:700 11px/1 Overpass,Anuphan,sans-serif;padding:4px 7px 2px;letter-spacing:.6px;white-space:nowrap}
+.hwy.go2{animation:hwg .5s ease-in-out 3}@keyframes hwg{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
 .seg{display:flex;background:light-dark(#f1f3f8,#262c52);border-radius:999px;padding:4px}
 .seg button{border:0;background:none;color:var(--mute);padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(20,30,80,.15)}
@@ -383,22 +387,33 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 .bdg{width:76px;height:76px}.stops li{grid-template-columns:52px minmax(0,1fr)}.stops li>a.btn{grid-column:2;justify-self:start}.item{grid-template-columns:76px minmax(0,1fr)}.item .pill{grid-column:2;justify-self:start}.card{padding:18px}}
 /* Hey, let's roll: always sunny yellow with dark text, in light and dark mode */
 .roll{background:linear-gradient(160deg,#fff3bf,#ffd84d);color:#1b2140;display:grid;gap:12px;border:3px solid #1b2140;overflow:hidden}
+.roll{position:relative}.roll>*{position:relative}
+.rsky{margin:-22px -22px 2px;height:124px;background:linear-gradient(#ff7e5f,#ffb35c 58%,#ffe08a);display:grid;place-items:center;overflow:hidden;border-bottom:3px solid #1b2140}
+.rsky .s{position:absolute;left:50%;bottom:-46px;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#ffef9e}
+.rsky svg.p{position:absolute;bottom:-4px;width:62px;height:92px;fill:#3a1f4d}
+.rsky .hwy{font-size:27px;margin:16px 0 0}
+.tuck{visibility:hidden;pointer-events:none}
 .roll h2{margin:0;font:700 27px/1.15 Mali,sans-serif;color:#1b2140}.roll p{margin:0;font-size:16px;color:#3a3f5c}
 .roll label{color:#1b2140;font-weight:700;font-size:15px;display:grid;gap:4px}
 .roll input,.roll textarea{width:100%;font:18px/1.4 Anuphan,sans-serif;padding:12px 14px;border:2px solid #1b2140;border-radius:14px;background:#fff;color:#1b2140}
 .roll textarea{min-height:190px;resize:vertical;font-size:16px}
 .roll .rr{display:flex;gap:8px;flex-wrap:wrap}.roll .rr>*{flex:1 1 120px}
 .roll .rb{min-height:52px;border-radius:14px;border:2px solid #1b2140;background:#fff;color:#1b2140;font:700 16px Anuphan,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;padding:0 6px;text-align:center}
+.roll .rr>.rb{flex:1 1 88px}.roll .rb.next{background:#00683a;border-color:#00683a;color:#fff;font-size:18px}.roll .rb.wide{flex:1 1 140px}
 .roll .rb.on{background:#d93a4a;color:#fff}.roll .rb.line{background:#06c755;color:#fff;border-color:#06c755}
 .roll .rgo{min-height:72px;border:0;border-radius:20px;background:#d93a4a;color:#fff;font:700 26px Mali,sans-serif;cursor:pointer;box-shadow:inset 0 -7px 0 rgba(0,0,0,.18)}
 .roll .rgo:active{transform:translateY(3px)}.roll .rgo:disabled,.roll .rb:disabled{opacity:.55}
-body.rolling .bring,body.rolling .disco{display:none!important}
 .roll .rst{font-weight:700;color:#1b2140;font-size:17px}
-.rollshow{position:fixed;inset:0;z-index:70;overflow:hidden;background:linear-gradient(#7fd0ff 0 58%,#8ed36b 58% 64%,#3b4058 64% 86%,#8ed36b 86%);color:#1b2140}
-.rollshow .sun{position:absolute;top:7%;right:9%;width:76px;height:76px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 12px rgba(255,210,63,.35)}
+.rollshow{position:fixed;inset:0;z-index:70;overflow:hidden;background:linear-gradient(#f2577a 0,#ff8a5c 26%,#ffc56b 50%,#ffe39a 57%,#2f7f9e 57% 63%,#d9b27a 63% 66%,#3b4058 66% 87%,#d9b27a 87%);color:#1b2140}
+.rollshow .sun{position:absolute;top:calc(57% - 92px);left:50%;margin-left:-92px;width:184px;height:92px;border-radius:184px 184px 0 0;background:#fff0a3}
+.rollshow .palms{position:absolute;left:0;width:200%;top:calc(66% - 236px);height:240px;display:flex;animation:rpalm 2.5s linear both}.rollshow .palms svg{flex:0 0 25vw;height:240px;fill:#3a1f4d}
+.rollshow .post{position:absolute;top:0;width:12px;height:66%;background:#6d7488}
+@keyframes rpalm{to{transform:translateX(-60vw)}}
 .rollshow .dash{position:absolute;left:0;width:200%;top:74%;height:8px;background:repeating-linear-gradient(90deg,#ffd23f 0 46px,transparent 46px 92px);animation:rdash .35s linear infinite}
-.rollshow .sign{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:min(86vw,440px);background:#16a36a;color:#fff;border:5px solid #fff;border-radius:18px;padding:16px 18px;text-align:center;box-shadow:0 0 0 4px #16a36a;animation:rsign .5s cubic-bezier(.2,1.6,.4,1) both}
-.rollshow .sign b{display:block;font:700 clamp(32px,10vw,46px)/1.1 Mali,sans-serif}.rollshow .sign span{display:block;margin-top:6px;font:700 19px/1.3 Anuphan,sans-serif;overflow-wrap:anywhere}
+.rollshow .sign{position:absolute;left:50%;top:13%;transform:translateX(-50%);width:min(90vw,460px);animation:rsign .5s cubic-bezier(.2,1.6,.4,1) both}
+.rollshow .sign .hwy{display:grid;justify-items:center;gap:8px;margin:0;padding:20px 14px 14px;border-width:5px;border-radius:18px;text-align:center}
+.rollshow .sign .hwy .tab{font-size:17px;padding:7px 12px 4px;border-width:3px;margin-bottom:5px;right:14px}
+.rollshow .sign b{font:800 clamp(38px,12vw,56px)/1 Overpass,Anuphan,sans-serif}.rollshow .sign .to{font:700 22px/1.25 Overpass,Anuphan,sans-serif;overflow-wrap:anywhere}.rollshow .sign .dn{width:38px;height:38px}
 .rollshow .car{position:absolute;left:0;top:63%;width:170px;height:96px;animation:rcar 2.5s cubic-bezier(.5,0,.8,.5) both}
 .rollshow .car svg{width:170px;height:96px;overflow:visible;animation:rbump .16s ease-in-out infinite alternate}
 .rollshow .puff{position:absolute;top:77%;font-size:30px;opacity:0;animation:rpuff 1s ease-out both}
@@ -414,7 +429,7 @@ body.rolling .bring,body.rolling .disco{display:none!important}
 <body>
 <header class="sky">
   <div class="top">
-    <div class="brand"><svg class="wheel" viewBox="0 0 64 64" aria-hidden="true"><use href="#offroad"/></svg>Let's <span style="color:var(--red)">Roll</span></div>
+    <div class="brand"><span class="hwy" id="hwy"><span class="tab" id="hwyTab" aria-hidden="true"></span>Let's Roll<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 17 7M8 5.5h10.5V16" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="square"/></svg></span></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="sosmini" type="button" id="sosBtn" aria-label="Emergency"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg><span id="sosLbl">SOS</span></button><button class="qrbtn" type="button" id="qrTop" hidden aria-label="Kitty balance and QR codes">📲<b id="qrBal">฿</b></button><button class="budbtn" type="button" id="budBtn">🛞 <span id="budLbl">My Buddy</span></button><div class="seg" role="group" aria-label="Language"><button id="mEn" type="button">EN</button><button id="mTh" type="button">ไทย</button></div></div>
   </div>
   <p class="stats" id="stats"></p>
@@ -440,7 +455,7 @@ body.rolling .bring,body.rolling .disco{display:none!important}
 <g id="ic-coffee"><path d="M14 22h30l-3 32H17z" fill="#fff" stroke="#c7d0e6" stroke-width="2"/><rect x="12" y="16" width="34" height="7" rx="2" fill="#6f4a1f"/><rect x="16" y="32" width="26" height="12" fill="#c89b6a"/><path d="M28 8c-3 3 3 5 0 8M34 8c-3 3 3 5 0 8" stroke="#9aa6c4" stroke-width="2" fill="none"/><path d="M44 30h4c4 0 4 10 0 10h-5" stroke="#c7d0e6" stroke-width="3" fill="none"/></g>
 <g id="ic-pizza"><path d="M32 58L8 14c15-8 33-8 48 0z" fill="#ffd23f"/><path d="M8 14c15-8 33-8 48 0l-3 6c-13-6-29-6-42 0z" fill="#e08a00"/><g fill="#e5243b"><circle cx="26" cy="26" r="4"/><circle cx="38" cy="28" r="4"/><circle cx="32" cy="40" r="3.5"/></g></g>
 <g id="ic-star"><path d="M32 6l7.6 15.6 17.2 2.4-12.4 12 3 17-15.4-8.2-15.4 8.2 3-17L7.2 24l17.2-2.4z" fill="#ffd23f" stroke="#e08a00" stroke-width="2" stroke-linejoin="round"/></g>
-<g id="ic-snack"><path d="M14 8h36l-4 6 4 6-2 34c0 2-2 4-4 4H20c-2 0-4-2-4-4L14 20l4-6z" fill="#ff7a45"/><circle cx="32" cy="36" r="11" fill="#ffd23f"/><path d="M26 34l3 3 3-3 3 3 3-3" stroke="#ff7a45" stroke-width="2" fill="none"/><text x="32" y="17" text-anchor="middle" font-size="7" font-weight="800" fill="#fff" font-family="Anuphan,sans-serif">SNACK</text></g><g id="car">
+<g id="ic-snack"><path d="M14 8h36l-4 6 4 6-2 34c0 2-2 4-4 4H20c-2 0-4-2-4-4L14 20l4-6z" fill="#ff7a45"/><circle cx="32" cy="36" r="11" fill="#ffd23f"/><path d="M26 34l3 3 3-3 3 3 3-3" stroke="#ff7a45" stroke-width="2" fill="none"/><text x="32" y="17" text-anchor="middle" font-size="7" font-weight="800" fill="#fff" font-family="Anuphan,sans-serif">SNACK</text></g><g id="palm"><path d="M31 34c-3 26-3 48-9 66h9c4-18 5-42 5-66z"/><path d="M34 34C24 18 10 18 2 30c12-6 22-4 32 4zM34 34C44 18 58 18 66 30c-12-6-22-4-32 4zM34 34C32 16 20 6 8 9c12 4 20 13 26 25zM34 34C36 16 48 6 60 9c-12 4-20 13-26 25zM34 34C22 30 11 38 8 54c8-12 16-17 26-20zM34 34c12-4 23 4 26 20-8-12-16-17-26-20zM34 34C30 20 32 8 38 0c1 12 1 22-4 34z"/></g><g id="car">
   <path d="M6 24c0-5 3-7 8-8l7-7c2-2 4-3 7-3h12c3 0 5 1 7 3l6 7c5 1 7 3 7 8v3c0 1-1 2-2 2H8c-1 0-2-1-2-2z" fill="#e5243b"/>
   <path d="M23 11c1-1 3-2 5-2h4v7H17zM36 9h4c2 0 3 1 5 2l5 5H36z" fill="#dff1ff"/>
   <circle cx="18" cy="29" r="6" fill="#1b2140"/><circle cx="18" cy="29" r="2.5" fill="#ffd23f"/>
@@ -555,7 +570,7 @@ function renderHead(){const l=L(),today=ymd(new Date()),th=isTh(),bud=!fam(),out
     out.push(`<button class="day${i<0?" past":""}" type="button" data-d="${k}" aria-pressed="${k===sel}"><span>${esc(fmtDay(k,th,{weekday:"short"}))}</span><b>${x.getDate()}</b>${act?`<em class="dact">${act}</em>`:""}${t?`<i class="${esc(t.status)}"${t.night?' style="background:linear-gradient(135deg,#c13cff,#ff3fa4,#ffb020)"':""}></i>`:""}</button>`)}
   $("week").innerHTML=out.join("");
   {const w=$("week"),se=w.querySelector('[aria-pressed=true]');if(se&&w._sel!==sel){w._sel=sel;w.scrollLeft=se.offsetLeft-w.offsetLeft-(w.clientWidth-se.offsetWidth)/2}}
-  $("mEn").setAttribute("aria-pressed",!th);$("mTh").setAttribute("aria-pressed",th);$("budBtn").setAttribute("aria-pressed",!fam());$("budLbl").textContent=fam()?(th?"บัดดี้":"My Buddy"):(th?"ออกจากโหมดบัดดี้":"Exit buddy");document.documentElement.lang=th?"th":"en"}
+  $("mEn").setAttribute("aria-pressed",!th);$("mTh").setAttribute("aria-pressed",th);$("budBtn").setAttribute("aria-pressed",!fam());$("budLbl").textContent=fam()?(th?"บัดดี้":"My Buddy"):(th?"ออกจากโหมดบัดดี้":"Exit buddy");document.documentElement.lang=th?"th":"en";$("hwyTab").textContent=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}).toUpperCase()}
 
 /* ---------- planner (family) ---------- */
 function startPlan(){const t=trips[sel];
@@ -1203,7 +1218,7 @@ $("veil").addEventListener("click",async e=>{if(e.target===$("veil"))return clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetOpen)closeSheet()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-al]");if(!b||!db)return;
   try{if(b.dataset.al==="coming")await db.doc("alerts/current").update({status:"coming"});else await db.doc("alerts/current").update({active:false})}catch(err){}});
-function render(){renderRoll();renderBal();renderRm();renderDrvBar();renderFleet();if(document.activeElement?.id!=="talkIn")renderTalk();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
+function render(){renderRoll();renderBal();renderRm();renderDrvBar();renderFleet();if(document.activeElement?.id!=="talkIn")renderTalk();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";rollTuck();renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
 
 /* ---------- translation ---------- */
 async function translate(names,note){const fb={stops:names.map(()=>""),note:""};if(!sample||(!names.some(Boolean)&&!note))return fb;
@@ -1249,7 +1264,7 @@ $("send").addEventListener("click",async()=>{if(!db||!plan)return;const l=L();
   const long=$("fLong").checked,doc={date:sel,time:plan.time,night:!!(plan.night&&isAdult),nightKind:plan.night?plan.nightKind:"",nightExtras:plan.night?plan.extras.filter(k=>k==="tequila"||k==="doink"):[],longTrip:long,ret:long?$("fRet").value:"",stops,note,
     noteTh:tr.note||(note===(old?.note||"")?(old?.noteTh||""):""),status:"pending",driver:drv,bookedBy:me()||old?.bookedBy||null,driverNote:old?.driverNote||"",driverNoteEn:old?.driverNoteEn||"",updatedAt:new Date().toISOString()};
   try{await db.doc(tp(sel)).set(doc);window.lrPush?.send("trip",drvKey(drv,sel));store.set("ds-time",plan.time);$("fStatus").textContent="";
-    document.querySelector(".brand .wheel").style.animationDuration=".6s";setTimeout(()=>document.querySelector(".brand .wheel").style.animationDuration="",1600);const lane=$("lane");lane.classList.remove("drive");void lane.offsetWidth;lane.classList.add("drive");toast(l.sent);
+    $("hwy").classList.add("go2");setTimeout(()=>$("hwy").classList.remove("go2"),1600);const lane=$("lane");lane.classList.remove("drive");void lane.offsetWidth;lane.classList.add("drive");toast(l.sent);
     setTimeout(()=>{editing=false;plan=null;lane.classList.remove("drive");render()},1300)}
   catch(e){$("fStatus").textContent=e?.code==="invalid_argument"?l.ro:(e?.message||"Error")}
   $("send").disabled=false});
@@ -1376,28 +1391,31 @@ async function rollReady(src){const d=typeof src==="string"?rollParse(src):{...s
     if(!d.nameTh||(d.address&&!d.addressTh)){const tr=await translate([d.nameTh?"":d.name,d.addressTh?"":(d.address||"")],"");d.nameTh=d.nameTh||tr.stops[0]||"";d.addressTh=d.addressTh||tr.stops[1]||""}}
   if(d.note&&!d.noteTh){if(TH_RE.test(d.note))d.noteTh=d.note;else if(sample)d.noteTh=(await translate([],d.note)).note||""}
   d.id="m"+Date.now().toString(36);rollBusy=false;roll={step:"ok",text:"",d,msg:rollMsg(d),res:null};renderRoll(true);$("rollBox").scrollIntoView({block:"start"})}
-function renderRoll(force){const el=$("rollBox");if(!el)return;if(!(db&&canWrite&&fam()&&isAdult)){el.hidden=true;document.body.classList.remove("rolling");return}
+function renderRoll(force){const el=$("rollBox");if(!el)return;if(!(db&&canWrite&&fam()&&isAdult)){el.hidden=true;rollTuck();return}
   if(!force&&!el.hidden&&(rollBusy||rollRec||el.contains(document.activeElement)))return;
-  const th=isTh(),n=esc(drvInfo(drv).name),keep=$("rollIn")?.value;el.hidden=false;document.body.classList.toggle("rolling",roll.step==="ok");
-  if(roll.step==="in"){el.innerHTML=`<h2>🛞 ${th?"เฮ้ Let's roll!":"Hey, let's roll!"}</h2><p>${th?"จะไปไหน? พูด พิมพ์ หรือวางที่อยู่":"Where to? Say it, type it, or paste an address or map link."}</p>
-    <textarea id="rollIn" style="min-height:84px;font-size:18px" aria-label="${th?"ไปไหน":"Where to"}" placeholder="${th?"เช่น Let's roll to House of Strains":"e.g. Let's roll to House of Strains"}">${esc(force?roll.text:(keep??roll.text))}</textarea>
-    <div class="rr"><button class="rb${rollRec?" on":""}" type="button" data-roll="mic">${rollRec?"■ "+(th?"หยุด":"Stop"):"🎤 "+(th?"พูด":"Say it")}</button><button class="rb" type="button" data-roll="paste">📋 ${th?"วาง":"Paste"}</button></div>
-    <button class="rgo" type="button" data-roll="ready" ${rollBusy?"disabled":""} style="background:#1b2140">${rollBusy?(th?"กำลังเตรียม…":"Getting it ready…"):(th?"เตรียมข้อความ":"Get it ready")}</button>`;return}
+  const th=isTh(),n=esc(drvInfo(drv).name),keep=$("rollIn")?.value;el.hidden=false;requestAnimationFrame(rollTuck);
+  if(roll.step==="in"){el.innerHTML=`${rollSky("HEY, LET'S ROLL!")}
+    <textarea id="rollIn" style="min-height:80px;font-size:18px" aria-label="${th?"ไปไหน":"Where to"}" placeholder="${th?"จะไปไหน? พิมพ์ชื่อ ที่อยู่ หรือลิงก์แผนที่":"Where to? A name, an address or a map link"}">${esc(force?roll.text:(keep??roll.text))}</textarea>
+    <div class="rr"><button class="rb${rollRec?" on":""}" type="button" data-roll="mic">${rollRec?"■ "+(th?"หยุด":"Stop"):"🎤 "+(th?"พูด":"Say it")}</button><button class="rb" type="button" data-roll="paste">📋 ${th?"วาง":"Paste"}</button><button class="rb next" type="button" data-roll="ready" ${rollBusy?"disabled":""}>${rollBusy?"…":(th?"ต่อไป":"Next")+" ➜"}</button></div>`;return}
   const d=roll.d;
   if(roll.step==="ok"){el.innerHTML=`<h2>📍 ${esc(th?(d.nameTh||d.name):d.name)}</h2>
     <p>${d.isNew?(th?"ที่ใหม่ จะบันทึกไว้ในสถานที่ของเรา":"New place. It gets saved in your places."):(th?"อยู่ในสถานที่ที่บันทึกแล้ว":"Already in your saved places.")}</p>
     ${d.isNew?`<label>${th?"ชื่อสถานที่":"Name to save it under"}<input id="rollName" value="${esc(d.newName??d.name)}"></label>`:""}
     <label>${th?"ข้อความถึง ":"What goes to "}${n}<textarea id="rollMsg">${esc(roll.msg)}</textarea></label>
-    <div class="rr"><a class="rb" href="${esc(rollMap(d))}" target="_blank" rel="noopener">🗺 ${th?"เช็กแผนที่":"Check the map"}</a><button class="rb" type="button" data-roll="back">✕ ${th?"เปลี่ยนที่":"Somewhere else"}</button></div>
+    <div class="rr"><a class="rb" href="${esc(rollMap(d))}" target="_blank" rel="noopener">🗺 ${th?"เช็กแผนที่":"Check the map"}</a><button class="rb" type="button" data-roll="back">✕ ${th?"เปลี่ยนที่":"Change"}</button></div>
     <button class="rgo" type="button" data-roll="go" ${rollBusy?"disabled":""}>Let's roll! 🚗💨</button>
     <p style="text-align:center">${th?"กดแล้วส่งถึง ":"One tap sends it to "}${n}${th?" ในแอป":" in the app."}</p>`;return}
   const r=roll.res;el.innerHTML=`<h2>${r.ok?"✅ ":"⚠️ "}${esc(d.name)}</h2><p class="rst" role="status">${esc(r.text)}</p><p>🕒 ${esc(rollWhen(r.at))}</p>
     ${r.ok?"":`<button class="rgo" type="button" data-roll="go">${th?"ลองอีกครั้ง":"Try again"}</button>`}
     <div class="rr"><a class="rb line" href="${esc(isPhone?"line://msg/text/"+encodeURIComponent(roll.msg):lineHref(roll.msg))}"${isPhone?"":' target="_blank" rel="noopener"'}>💬 ${th?"ส่งทาง LINE ด้วย":"Send on LINE too"}</a><button class="rb" type="button" data-roll="copy">📋 ${th?"คัดลอก":"Copy"}</button></div>
     <button class="rb" type="button" data-roll="new">🛞 ${th?"ไปที่อื่นอีก":"Roll somewhere else"}</button>`}
+const rollSky=t=>`<div class="rsky" role="heading" aria-level="2"><i class="s"></i><svg class="p" style="left:0" viewBox="0 0 68 100" aria-hidden="true"><use href="#palm"/></svg><svg class="p" style="right:0" viewBox="0 0 68 100" aria-hidden="true"><use href="#palm"/></svg><span class="hwy">${t}<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 17 7M8 5.5h10.5V16" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="square"/></svg></span></div>`;
+/* the floating round buttons step aside while they would cover the card */
+function rollTuck(){const c=$("rollBox"),r=c&&!c.hidden?c.getBoundingClientRect():null;document.querySelectorAll(".bring,.disco").forEach(b=>{const q=b.getBoundingClientRect();b.classList.toggle("tuck",!!r&&q.width>0&&r.bottom+6>q.top&&r.top<q.bottom)})}
+let rollRaf=0;["scroll","resize"].forEach(ev=>window.addEventListener(ev,()=>{if(!rollRaf)rollRaf=requestAnimationFrame(()=>{rollRaf=0;rollTuck()})},{passive:true}));
 function rollHonk(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A();[[0,.13],[.2,.26]].forEach(([at,len])=>[392,494].forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.05,c.currentTime+at);g.gain.setValueAtTime(0,c.currentTime+at+len);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+len+.02)}));setTimeout(()=>c.close(),900)}catch(e){}try{navigator.vibrate?.([80,60,160])}catch(e){}}
 function rollShow(name){return new Promise(done=>{const o=document.createElement("div");o.className="rollshow";o.setAttribute("aria-hidden","true");
-  o.innerHTML=`<div class="sun"></div><div class="dash"></div><div class="sign"><b>LET'S ROLL!</b><span>📍 ${esc(name)}</span></div>${[38,30,22,46].map((x,i)=>`<i class="puff" style="left:${x}%;animation-delay:${1.2+i*.16}s">💨</i>`).join("")}<div class="car"><svg viewBox="0 0 64 36"><use href="#car"/></svg></div>`;
+  o.innerHTML=`<div class="sun"></div><div class="dash"></div><div class="palms">${'<svg viewBox="0 0 68 100" preserveAspectRatio="xMidYMax meet"><use href="#palm"/></svg>'.repeat(8)}</div><div class="post" style="left:9%"></div><div class="post" style="right:9%"></div><div class="sign"><div class="hwy"><span class="tab">${esc(new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}).toUpperCase())}</span><b>LET'S ROLL!</b><span class="to">${esc(name)}</span><svg class="dn" viewBox="0 0 24 24"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="square"/></svg></div></div>${[38,30,22,46].map((x,i)=>`<i class="puff" style="left:${x}%;animation-delay:${1.2+i*.16}s">💨</i>`).join("")}<div class="car"><svg viewBox="0 0 64 36"><use href="#car"/></svg></div>`;
   document.body.appendChild(o);const end=()=>{if(o.isConnected){o.remove();done()}};o.addEventListener("click",end);setTimeout(end,2500)})}
 async function rollGo(){const d=roll.d;if(!d||rollBusy||!db)return;const th=isTh(),n=drvInfo(drv).name,at=new Date().toISOString();
   if($("rollMsg"))roll.msg=$("rollMsg").value.trim()||roll.msg;
