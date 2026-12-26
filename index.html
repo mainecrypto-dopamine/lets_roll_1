@@ -23,9 +23,9 @@
    PICTURE: the grid of big round place badges with number bubbles, and the road that fills as you tap.
    COLOUR and TYPE: sky blue, sunny yellow, bubblegum pink on white; Mali (rounded, Thai+Latin) for titles, Anuphan body.
    LAYOUT: sky band with day bubbles; planner card; trip ticket; places; one column on phones. */
-:root{color-scheme:light dark;
---bg:light-dark(#f3f6ff,#0f1328);--card:light-dark(#fff,#1a2042);--ink:light-dark(#1b2140,#eef1ff);--mute:light-dark(#646d8f,#a3abcf);
---line:light-dark(#e2e7f7,#2b3363);--sky:light-dark(#4a74ff,#3d63e6);--sky2:light-dark(#eaf0ff,#232c5a);--sun:#ffd23f;--pink:#ff6fae;--red:light-dark(#d93a4a,#ff8592)}
+:root{color-scheme:light;
+--bg:light-dark(#faf9f5,#0f1328);--card:light-dark(#fff,#1a2042);--ink:light-dark(#1b2140,#eef1ff);--mute:light-dark(#50566f,#a3abcf);
+--line:light-dark(#dcdfd6,#2b3363);--sky:light-dark(#00683a,#3d63e6);--sky2:light-dark(#e9f3ec,#232c5a);--sun:#ffd23f;--pink:#ff6fae;--red:light-dark(#d93a4a,#ff8592)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Anuphan,system-ui,sans-serif;overflow-x:clip}
@@ -205,7 +205,7 @@ main{padding-bottom:110px}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes sparkle{0%,100%{transform:scale(0);opacity:0}50%{transform:scale(1);opacity:1}}
 @keyframes spin{to{transform:rotate(360deg)}}
-main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
+#ticket{scroll-margin-top:10px}
 .bring{position:fixed;left:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9;border:0;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 18px 8px 8px;border-radius:999px;background:#16a36a;color:#fff;font:700 17px Mali,sans-serif;box-shadow:0 10px 24px -8px rgba(22,163,106,.7)}
 .bring svg{width:40px;height:40px;background:#fff;border-radius:50%;padding:4px}
 .items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -388,10 +388,6 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 /* Hey, let's roll: always sunny yellow with dark text, in light and dark mode */
 .roll{background:linear-gradient(160deg,#fff3bf,#ffd84d);color:#1b2140;display:grid;gap:12px;border:3px solid #1b2140;overflow:hidden}
 .roll{position:relative}.roll>*{position:relative}
-.rsky{margin:-22px -22px 2px;height:124px;background:linear-gradient(#ff7e5f,#ffb35c 58%,#ffe08a);display:grid;place-items:center;overflow:hidden;border-bottom:3px solid #1b2140}
-.rsky .s{position:absolute;left:50%;bottom:-46px;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#ffef9e}
-.rsky svg.p{position:absolute;bottom:-4px;width:62px;height:92px;fill:#3a1f4d}
-.rsky .hwy{font-size:27px;margin:16px 0 0}
 .ride{border:3px solid #00683a;background:#fff;color:#1b2140;display:grid;gap:10px}.ride h2{margin:0;font:700 24px/1.2 Mali,sans-serif;color:#1b2140;overflow-wrap:anywhere}
 .ride .t{font:800 46px/1 Overpass,ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#00683a}.ride p{margin:0;font-size:16px;color:#3a3f5c}
 .ride .here{min-height:68px;border:0;border-radius:20px;background:#00683a;color:#fff;font:700 24px Mali,sans-serif;cursor:pointer;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
@@ -436,20 +432,81 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
 @keyframes rbump{to{transform:translateY(-4px)}}@keyframes rpuff{0%{opacity:0;transform:scale(.4)}30%{opacity:.9}100%{opacity:0;transform:translate(-60px,-24px) scale(1.6)}}
 .bub .body{white-space:pre-wrap;overflow-wrap:anywhere}.bub .body a{color:var(--sky);font-weight:700}
 .bub .gomap{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--red);color:#fff;font:700 17px Anuphan,sans-serif;text-decoration:none;margin-top:4px}
+
+/* ---- Dec 26, 2026: one screen per job (Today, Trips, Money, Chat, More) and what needs the boss in front ---- */
+[data-tab]{display:none}
+body[data-t=today] [data-tab~=today],body[data-t=trips] [data-tab~=trips],body[data-t=chat] [data-tab~=chat],body[data-t=money] [data-tab~=money]:not([data-sub]),body[data-t=more] [data-tab~=more]:not([data-sub]),[data-tab].subon{display:block}
+body[data-t=today] #ticket.none{display:none}
+body.lr-out>header,body.lr-out>main,body.lr-out>nav,body.lr-out>.syncbar{display:none!important}
+.sky{padding:calc(9px + env(safe-area-inset-top)) max(3.5vw,12px) 9px;background:linear-gradient(100deg,#ffe7ad,#ffc27a 45%,#ff8f77);box-shadow:none;border-bottom:3px solid #3b4058}
+.sky .scn{position:absolute;inset:0;width:100%;height:100%}.sky .top{position:relative;max-width:1080px;flex-wrap:nowrap;gap:8px}
+.sky .brand .hwy{font-size:20px;padding:9px 9px 6px 11px;margin:13px 3px 3px;border-width:2px;border-radius:10px;white-space:nowrap}.sky .brand .hwy .ar{width:17px;height:17px}
+.sky .hwy .tab{font-size:10px;padding:3px 6px 1px;border-width:2px;right:6px;margin-bottom:2px}
+.hbtns{display:flex;gap:6px;align-items:center;align-self:flex-end;margin-bottom:3px}.hbtns .qrbtn{font-size:16px;padding:0 12px}.hbtns .lrmenu{background:#fff;color:#1b2140;border-color:#fff}
+.sosmini{padding:0 10px 0 8px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #d5dbea;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.nav button{position:relative;border:0;background:none;color:#4b5270;min-height:54px;display:grid;justify-items:center;align-content:center;gap:2px;font:700 13px/1.1 Anuphan,sans-serif;cursor:pointer;border-radius:14px}
+.nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current=page]{color:#00683a;background:#e6f4ec}
+.nav i{position:absolute;top:3px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#d93a4a;color:#fff;font:800 12px/19px Anuphan,sans-serif;text-align:center}
+main{display:block;max-width:560px;padding:12px max(3.5vw,12px) calc(86px + env(safe-area-inset-bottom))}
+main>*{margin:0 0 12px}
+.card{border-radius:18px;padding:14px;box-shadow:0 0 0 1px var(--line)}
+h2{font-size:22px;margin:0 0 10px}h3{font-size:17px;margin:0 0 8px}
+.drvbar{max-width:560px;margin:auto;padding:10px max(3.5vw,12px) 0}.drvbar button{min-height:42px}
+.syncbar{max-width:560px;margin:10px auto 0;padding:10px 14px;background:#fff1c2;color:#4a3400;font-weight:700;font-size:15px;border-radius:14px;width:calc(100% - 24px)}.syncbar button{border:2px solid #4a3400;background:#fff;color:#4a3400;border-radius:10px;font-weight:700;min-height:40px;padding:0 12px;margin-left:6px;cursor:pointer}
+.now{padding:4px 14px}.now .r{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:58px;padding:8px 0;border:0;background:none;text-align:start;cursor:pointer;color:var(--ink);border-top:1px solid var(--line)}.now .r:first-child{border-top:0}
+.now .r svg{width:26px;height:26px;fill:none;stroke:#00683a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;justify-self:center}
+.now b{display:block;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.now small{display:block;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now .tagx{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e6f4ec;color:#00522d;white-space:nowrap}.now .tagx.w{background:#fff1c2;color:#6b4300}.now .tagx.n{background:#ffe1e4;color:#a31526}
+.roll{gap:9px;background:#fff8dc;border:0;box-shadow:0 0 0 2px #f0c53a}.roll h2{font-size:21px;margin:0}
+.rin{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:7px}.roll .rin textarea{min-height:50px;height:50px;font-size:17px;padding:11px 12px;border-width:2px;border-color:#b9a042;resize:none;overflow:hidden}.roll .rin .rb{padding:0}
+.roll .rin svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.roll .rb{border-color:#b9a042;min-height:48px}.roll .rb.next{border-color:#00683a}.roll input,.roll textarea{border-color:#b9a042}.roll textarea{min-height:150px}.roll .rgo{min-height:62px;font-size:23px}
+.dclock{background:var(--card);color:var(--ink);gap:8px}body[data-t=today] .dclock{display:grid}.dclock .lbl{color:var(--mute)}.dclock .clk{font-size:36px;color:#00683a}.dclock .cost b{color:var(--ink);font-size:22px}.dclock .here{background:#eef2fb}.dclock .here b{color:#00683a}
+.dclock button{min-height:50px;font-size:17px;border-radius:14px}.dclock .start{background:#00683a;color:#fff;min-height:52px;font-size:18px}.dclock .pin{background:#d93a4a}.dclock .end{background:#1b2140;color:#fff}.dclock [data-undostart]{color:#a31526!important}
+.quick{grid-template-columns:1fr 1fr;gap:10px}body[data-t=today] .quick{display:grid}.quick .bring,.quick .disco{position:static;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:4px 10px;border-radius:16px;border:0;box-shadow:0 0 0 1px var(--line);background:var(--card);color:var(--ink);font:700 16px Mali,sans-serif;filter:none;cursor:pointer}
+.quick svg,.quick .disco svg{width:40px;height:40px;flex:none;background:none;padding:0}.quick .disco:active svg{transform:none}
+.weekbar .week{padding:4px 2px 6px;gap:7px}.weekbar .day{width:50px;height:62px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.weekbar .day b{font-size:19px}.weekbar .day span{font-size:12.5px}.weekbar .day[aria-pressed=true]{background:#00683a;transform:none}.weekbar .stats{margin:2px 0 0;font-size:14px}
+#planner h2{font-size:21px}#planner .tiles{gap:8px 4px}#planner .bdg{width:58px;height:58px;font-size:19px}#planner .bdg.slab b{font-size:20px}#planner .bdg small{font-size:7px}#planner .num{width:26px;height:26px;font-size:15px;line-height:26px;right:calc(50% - 38px)}
+#planner .sect{margin-top:10px}#planner .tchip{flex:none}#planner #tOther{flex:none}#planner .status{margin:0}#planner .status:empty{display:none}.dsum .top{margin:0;max-width:none;flex-wrap:nowrap}.leg{grid-template-columns:repeat(2,minmax(0,1fr)) auto}.leg .pendtag{grid-row:3}.leg label:nth-of-type(1){grid-column:1;grid-row:1}.leg label:nth-of-type(2){grid-column:2;grid-row:1}.leg .x{padding:0 8px;min-width:0}.dsum .top>.big{display:block;min-height:0;width:auto;padding:0;background:none;border:0;box-shadow:none;flex:none}.talk .send{background:#00683a;color:#fff}.talk .mic{background:#1b2140}.ql summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 18px Mali,Anuphan,sans-serif}.ql summary::-webkit-details-marker{display:none}.ql summary i{font:700 24px/1 Overpass;color:#00683a}.ql details[open] summary i{transform:rotate(45deg)}.ql .in{display:grid;gap:10px;padding-top:8px}#rmPanel .op{background:#00683a;color:#fff;border-radius:12px;padding:9px 16px}#planner .times{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#planner .go{margin-top:12px;min-height:56px;font-size:20px;background:#00683a}#planner .lane{height:34px;margin-top:6px}.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sky);font-weight:700}
+.list{gap:8px}.item{padding:9px 12px;border-radius:14px;border-width:1px;grid-template-columns:86px minmax(0,1fr) auto}
+.subs{overflow-x:auto;scrollbar-width:none}body[data-t=money] #subs,body[data-t=more] #subs{display:flex;gap:6px;padding:1px}.subs button{flex:1 0 auto;min-height:44px;padding:0 11px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--card);color:var(--ink);font:700 15px Anuphan,sans-serif;cursor:pointer;white-space:nowrap}.subs button[aria-pressed=true]{background:#1b2140;color:#fff}
+.balbox .n{font:800 44px/1.05 Overpass,Anuphan,sans-serif;font-variant-numeric:tabular-nums;color:#00683a}.balbox .n.low{color:#a14b00}.balbox .n.neg{color:#c01f33}.balbox p{margin:4px 0 0;font-size:15px;color:var(--mute)}.balbox .btn{margin-top:10px;width:100%;min-height:50px;justify-content:center}
+.subon.dsum,.subon.hsum,.subon.pay,.subon.notes,body[data-t=chat] .talk,body[data-t=today] .ride,body[data-t=today] .roll{display:grid}body[data-t=today] .stack-col{display:grid}
+[data-tab][hidden]{display:none!important}
+.setbox h3+*{margin-bottom:14px}.setbox .budbtn{width:100%;height:50px;font-size:16px}.setbox .seg{width:max-content}
+.ride .t{font-size:38px}.ride h2{font-size:21px}.ride .here{min-height:56px;font-size:21px}
+.toast{z-index:75;bottom:calc(76px + env(safe-area-inset-bottom))}
+.front{position:fixed;inset:0;z-index:62;display:grid;place-items:center;overflow:auto;padding:14px;background:rgba(27,33,64,.62)}
+.fcard{width:min(100%,430px);background:#fff;color:#1b2140;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px -12px rgba(0,0,0,.5);animation:fin .28s cubic-bezier(.2,1.3,.4,1)}@keyframes fin{from{transform:translateY(26px) scale(.96);opacity:0}}
+.fcard .fh{background:#00683a;color:#fff;padding:15px 18px 13px;display:grid;gap:2px}.fcard .fh b{font:800 24px/1.15 Overpass,Anuphan,sans-serif;overflow-wrap:anywhere}.fcard .fh span{font-size:15px}
+.fcard .fb{padding:16px 18px 18px;display:grid;gap:12px}.fcard .what{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.fcard .ba{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:stretch;gap:6px}.fcard .ba>div{border-radius:14px;padding:10px 12px;background:#f1f1ec}.fcard .ba>div.to{background:#e6f4ec;box-shadow:inset 0 0 0 2px #00683a}.fcard .ba small{display:block;font-size:14px;color:#4b5270;font-weight:600}.fcard .ba b{display:block;font:800 21px/1.25 Overpass,Anuphan,sans-serif;overflow-wrap:anywhere}.fcard .ba .gone b{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#d93a4a}.fcard .ba svg{width:24px;align-self:center;fill:none;stroke:#1b2140;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.fcard .ba img{max-width:100%;border-radius:8px;display:block}
+.fcard .eff{font-size:16px;font-weight:600;background:#fff8dc;border-radius:12px;padding:9px 12px}
+.fcard .say{font-size:21px;line-height:1.4;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}.fcard .say small{display:block;font-size:16px;font-weight:400;color:#4b5270}.fcard .says{display:grid;gap:12px;max-height:46vh;overflow:auto}
+.fcard .fa{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fcard .fa button{min-height:60px;border-radius:16px;font:700 19px Mali,Anuphan,sans-serif;cursor:pointer;border:2px solid #1b2140;background:#fff;color:#1b2140;padding:4px 8px;line-height:1.2}.fcard .fa .y{background:#00683a;border-color:#00683a;color:#fff}.fcard .fa .y.del{background:#c01f33;border-color:#c01f33}.fcard .fa button:disabled{opacity:.5}
+.fcard .ft{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#4b5270}.fcard .ft button{border:0;background:none;color:#1b2140;font-weight:700;text-decoration:underline;min-height:44px;cursor:pointer;padding:0}
+#rmPanel{border:0;box-shadow:0 0 0 2px #ffb020}body[data-t=today] #rmPanel{display:grid}#rmPanel button.rl{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;border:0;background:none;text-align:start;font-weight:700;font-size:16px;color:var(--ink);cursor:pointer;padding:0}
+@media(min-width:900px){main,.drvbar,.syncbar{max-width:1080px}.syncbar{width:calc(100% - 48px)}
+.nav{position:sticky;top:0;bottom:auto;display:flex;justify-content:center;gap:6px;padding:7px;border-top:0;border-bottom:1px solid #d5dbea}.nav button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-size:16px}.nav i{position:static}
+body main{columns:2;column-gap:16px;padding:16px 24px 40px}main>*{break-inside:avoid}main>.weekbar,main>.subs{column-span:all}body[data-t=chat] main{columns:1;max-width:640px}.toast{bottom:24px}.sky .brand .hwy{font-size:24px}}
+@media(max-width:480px){body[data-t=more] #subs{gap:4px}body[data-t=more] .subs button{padding:0 7px;font-size:14px}}
+@media(max-width:359px){.sosmini span{display:none}.sosmini{padding:0 11px}.sky .brand .hwy{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
 .rollshow .car{left:calc(50vw - 85px)}}
 </style>
 </head>
 <body>
 <header class="sky">
+  <svg class="scn" viewBox="0 0 400 64" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="262" cy="46" r="24" fill="#fff0a3"/><g fill="#3a1f4d"><use href="#palm" transform="translate(194 6) scale(.58)"/><use href="#palm" transform="translate(300 14) scale(.5)"/><use href="#palm" transform="translate(162 26) scale(.38)"/></g></svg><svg class="scn" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 54C40 38 78 49 118 44s70-14 118-3 86-4 164 5v24H0z" fill="#f2577a" opacity=".55"/><path d="M0 60c60-10 110-2 170-5s120-8 230 0v14H0z" fill="#a23a68" opacity=".6"/></svg>
   <div class="top">
     <div class="brand"><span class="hwy" id="hwy"><span class="tab" id="hwyTab" aria-hidden="true"></span>Let's Roll<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 17 7M8 5.5h10.5V16" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="square"/></svg></span></div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="sosmini" type="button" id="sosBtn" aria-label="Emergency"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg><span id="sosLbl">SOS</span></button><button class="qrbtn" type="button" id="qrTop" hidden aria-label="Kitty balance and QR codes">📲<b id="qrBal">฿</b></button><button class="budbtn" type="button" id="budBtn">🛞 <span id="budLbl">My Buddy</span></button><div class="seg" role="group" aria-label="Language"><button id="mEn" type="button">EN</button><button id="mTh" type="button">ไทย</button></div></div>
+    <div class="hbtns"><button class="qrbtn" type="button" id="qrTop" hidden aria-label="Kitty balance and QR codes"><b id="qrBal">฿</b></button><button class="sosmini" type="button" id="sosBtn" aria-label="Emergency"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg><span id="sosLbl">SOS</span></button></div>
   </div>
-  <p class="stats" id="stats"></p>
-  <nav class="week" id="week" aria-label="Days"></nav>
-  <div class="road" aria-hidden="true"><i></i><span class="rl"><svg viewBox="0 0 64 64"><use href="#offroad"/></svg></span></div>
 </header>
+<nav class="nav" id="nav" aria-label="Sections"></nav>
+<p class="syncbar" id="syncBar" role="status" hidden></p>
 <nav class="drvbar" id="drvBar" hidden aria-label="Drivers"></nav>
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="offroad"><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(0.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(22.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(45.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(67.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(90.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(112.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(135.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(157.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(180.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(202.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(225.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(247.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(270.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(292.5 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(315.0 32 32)"/><rect x="28" y="0" width="8" height="9" rx="1.5" fill="#1a1a1a" transform="rotate(337.5 32 32)"/><circle cx="32" cy="32" r="26" fill="#262626"/><circle cx="32" cy="32" r="24" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="3 3"/><defs><radialGradient id="gold" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".35" stop-color="#ffd84a"/><stop offset=".75" stop-color="#d9a400"/><stop offset="1" stop-color="#8a6400"/></radialGradient><radialGradient id="gold2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#b88a00"/></radialGradient></defs><circle cx="32" cy="32" r="17" fill="url(#gold)" stroke="#7a5800" stroke-width="1"/><circle cx="32" cy="32" r="12.5" fill="url(#gold2)" stroke="#a87c00" stroke-width="1"/><circle cx="46.5" cy="32.0" r="1.4" fill="#e8e8e8"/><circle cx="42.3" cy="42.3" r="1.4" fill="#e8e8e8"/><circle cx="32.0" cy="46.5" r="1.4" fill="#e8e8e8"/><circle cx="21.7" cy="42.3" r="1.4" fill="#e8e8e8"/><circle cx="17.5" cy="32.0" r="1.4" fill="#e8e8e8"/><circle cx="21.7" cy="21.7" r="1.4" fill="#e8e8e8"/><circle cx="32.0" cy="17.5" r="1.4" fill="#e8e8e8"/><circle cx="42.3" cy="21.7" r="1.4" fill="#e8e8e8"/><g stroke="#8a6400" stroke-width="2"><path d="M32 20v24M20 32h24"/></g><circle cx="32" cy="32" r="6.5" fill="url(#gold)" stroke="#7a5800" stroke-width=".8"/><circle cx="32" cy="32" r="2.2" fill="#fff3a8" stroke="#8a6400" stroke-width=".6"/></g>
@@ -476,12 +533,16 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
   <circle cx="48" cy="29" r="6" fill="#1b2140"/><circle cx="48" cy="29" r="2.5" fill="#ffd23f"/>
   <circle cx="60" cy="21" r="2" fill="#ffd23f"/></g></defs></svg>
 <main>
-  <section class="card ride" id="rideBox" hidden></section>
-  <section class="card roll" id="rollBox" hidden></section>
-  <section class="card rlog" id="rollLog" hidden></section>
-  <section id="alertBox" hidden></section>
-  <section id="reqBox" class="stack-col" hidden></section>
-  <section class="card" id="planner" hidden>
+  <section id="alertBox" data-tab="today" hidden></section>
+  <section class="card rmp" id="rmPanel" data-tab="today" hidden></section>
+  <section class="card ride" id="rideBox" data-tab="today" hidden></section>
+  <section class="card now" id="nowBox" data-tab="today" hidden></section>
+  <section class="card roll" id="rollBox" data-tab="today" hidden></section>
+  <section class="card dclock" id="dayClock" data-tab="today" hidden></section>
+  <section id="reqBox" class="stack-col" data-tab="today" hidden></section>
+  <section class="quick" id="quickRow" data-tab="today" hidden><button class="bring" type="button" id="bringBtn" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-bag"/></svg><span id="bringLbl">Bring me</span></button><button class="disco" type="button" id="discoBtn" hidden aria-label="Time to rage"><svg viewBox="0 18 78 78" id="discoSvg" aria-hidden="true"></svg><span id="discoLbl"></span></button></section>
+  <div class="weekbar" data-tab="trips"><nav class="week" id="week" aria-label="Days"></nav><p class="stats" id="stats"></p></div>
+  <section class="card" id="planner" data-tab="trips" hidden>
     <h2 id="pTitle">Where to today?</h2>
     <div class="sect" style="margin-top:4px"><h3 id="timeH">Pick-up time</h3><div class="times" id="times"></div></div>
     <div class="sect"><h3 id="placesH">Where would you like to go?</h3><div class="tiles" id="tiles" hidden></div>
@@ -489,36 +550,36 @@ main{padding-bottom:240px}#ticket{scroll-margin-top:10px}
     <div class="sugg" id="sugg"></div>
     <h3 id="tripH" hidden>Your trip</h3><div id="road"></div></div>
     <div class="sect" id="rageBox" hidden><div class="ragehd"><span>🪩 <b id="nightLbl">Rage night</b></span><button type="button" class="lnk" id="rageOff">Turn off</button></div><div class="nk" id="nightKinds"><button type="button" data-nk="tequila">🥃 Bring me a bottle of tequila to the office</button><button type="button" data-nk="doink">🌿 Roll me a 4-gram doink</button><button type="button" data-nk="bender">🌙 You're gonna stay with me all night</button><button type="button" data-nk="dawn">🌅 You'll be going home before sunrise</button></div></div>
-    <div class="sect"><label class="switch"><input type="checkbox" id="fLong"><span id="lLong">Long trip (all day / out of town)</span></label>
+    <details class="more" id="pMore"><summary id="pMoreL">Long trip or a note</summary><div class="sect"><label class="switch"><input type="checkbox" id="fLong"><span id="lLong">Long trip (all day / out of town)</span></label>
       <label id="retWrap" hidden style="margin-top:12px"><span id="lRet">Back home around</span><input type="time" id="fRet"></label></div>
-    <div class="sect"><label><span id="lNote">Note for my buddy</span><textarea id="fNote"></textarea></label></div>
+    <div class="sect"><label><span id="lNote">Note for my buddy</span><textarea id="fNote"></textarea></label></div></details>
     <button class="go" type="button" id="send">Let's Roll!</button>
     <div class="lane" id="lane" aria-hidden="true"><svg viewBox="0 0 64 36"><use href="#car"/></svg></div>
     <div class="row" style="margin-top:12px" id="cancelRow" hidden><button class="btn ghost" type="button" id="cancel">Cancel</button></div>
     <p class="status" id="fStatus" role="status"></p>
   </section>
-  <section class="card talk" id="talkBox" hidden></section>
-  <section class="card dclock" id="dayClock" hidden></section>
-  <section class="card rmp" id="rmPanel" hidden></section>
-  <section class="card dsum" id="daySum" hidden></section>
-  <section class="card" id="ticket" aria-live="polite"></section>
-  <section class="card" id="hoursDay" hidden></section>
-  <section class="card" id="quickLog" hidden></section>
-  <section class="card" id="dropBox" hidden></section>
-  <section class="card" id="prodBox" hidden></section>
-  <section><h3 id="upTitle">Coming up</h3><div class="list" id="upcoming"></div></section>
-  <section class="hsum" id="hoursSum" hidden></section>
-  <section class="pay" id="paySum" hidden></section>
-  <section class="notes" id="notesBox" hidden></section>
-  <section class="card" id="fleetBox" hidden></section>
-  <section id="placesWrap" hidden><h3 id="plTitle">Saved places</h3><div class="pgrid" id="places"></div>
+  <section class="card" id="ticket" data-tab="trips today" aria-live="polite"></section>
+  <section data-tab="trips"><h3 id="upTitle">Coming up</h3><div class="list" id="upcoming"></div></section>
+  <section class="card rlog" id="rollLog" data-tab="trips" hidden></section>
+  <section class="card" id="dropBox" data-tab="trips" hidden></section>
+  <section class="card talk" id="talkBox" data-tab="chat" hidden></section>
+  <div class="subs" id="subs" data-tab="money more" role="group"></div>
+  <section class="card balbox" id="balBox" data-tab="money" data-sub="sum" hidden></section>
+  <section class="card" id="quickLog" data-tab="money" data-sub="sum" hidden></section>
+  <section class="card dsum" id="daySum" data-tab="money" data-sub="sum" hidden></section>
+  <section class="card" id="hoursDay" data-tab="money" data-sub="hours" hidden></section>
+  <section class="hsum" id="hoursSum" data-tab="money" data-sub="hours" hidden></section>
+  <section class="pay" id="paySum" data-tab="money" data-sub="pay" hidden></section>
+  <section class="notes" id="notesBox" data-tab="more" data-sub="notes" hidden></section>
+  <section class="card" id="prodBox" data-tab="more" data-sub="prod" hidden></section>
+  <section class="card" id="fleetBox" data-tab="more" data-sub="fleet" hidden></section>
+  <section class="card setbox" data-tab="more" data-sub="set"><h3 id="setLangH">Language</h3><div class="seg" role="group" aria-label="Language"><button id="mEn" type="button">English</button><button id="mTh" type="button">ไทย</button></div><h3 id="setBudH">On this phone</h3><button class="budbtn" type="button" id="budBtn"><span id="budLbl">My Buddy</span></button></section>
+  <section id="placesWrap" data-tab="more" data-sub="places" hidden><h3 id="plTitle">Saved places</h3><div class="pgrid" id="places"></div>
     <details id="addWrap" style="margin-top:10px"><summary id="addSum">+ Save a new place</summary>
       <form class="add" id="plForm"><label><span id="lPlName">Name</span><input type="text" id="pName"></label><label><span id="lPlAddr">Address or Google Maps link</span><input type="text" id="pAddr"></label><label><span id="lPlTel">Phone (optional)</span><input type="text" id="pTel" inputmode="tel"></label><label><span id="lPlPic">Photo of the entrance (optional)</span><input type="file" id="pPic" accept="image/*"></label><div><b style="font-size:15px">Sticker (optional)</b><div class="ipick" id="pIcons" style="margin-top:6px"></div></div><div class="row"><button class="btn main" type="submit" id="pSave">Save place</button><button class="btn ghost" type="button" id="pCancel">Cancel</button></div><p class="status" id="pStatus"></p></form>
     </details></section>
   <p class="hint" id="conn"></p>
 </main>
-<button class="bring" type="button" id="bringBtn" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-bag"/></svg><span id="bringLbl">Bring me</span></button>
-<button class="disco" type="button" id="discoBtn" hidden aria-label="Time to rage"><svg viewBox="0 0 78 96" id="discoSvg" aria-hidden="true"></svg></button>
 <div class="veil" id="veil" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sosTitle" id="sheet"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -586,13 +647,13 @@ function renderHead(){const l=L(),today=ymd(new Date()),th=isTh(),bud=!fam(),out
     out.push(`<button class="day${i<0?" past":""}" type="button" data-d="${k}" aria-pressed="${k===sel}"><span>${esc(fmtDay(k,th,{weekday:"short"}))}</span><b>${x.getDate()}</b>${act?`<em class="dact">${act}</em>`:""}${t?`<i class="${esc(t.status)}"${t.night?' style="background:linear-gradient(135deg,#c13cff,#ff3fa4,#ffb020)"':""}></i>`:""}</button>`)}
   $("week").innerHTML=out.join("");
   {const w=$("week"),se=w.querySelector('[aria-pressed=true]');if(se&&w._sel!==sel){w._sel=sel;w.scrollLeft=se.offsetLeft-w.offsetLeft-(w.clientWidth-se.offsetWidth)/2}}
-  $("mEn").setAttribute("aria-pressed",!th);$("mTh").setAttribute("aria-pressed",th);$("budBtn").setAttribute("aria-pressed",!fam());$("budLbl").textContent=fam()?(th?"บัดดี้":"My Buddy"):(th?"ออกจากโหมดบัดดี้":"Exit buddy");document.documentElement.lang=th?"th":"en";$("hwyTab").textContent=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}).toUpperCase()}
+  $("mEn").setAttribute("aria-pressed",!th);$("mTh").setAttribute("aria-pressed",th);$("budBtn").setAttribute("aria-pressed",!fam());$("budLbl").textContent=fam()?(th?"ให้บัดดี้ใช้เครื่องนี้":"Hand this phone to my buddy"):(th?"ออกจากโหมดบัดดี้":"Back to my own view");$("setLangH").textContent=th?"ภาษา":"Language";$("setBudH").textContent=th?"เครื่องนี้":"On this phone";$("budBtn").hidden=$("setBudH").hidden=window.lrMember?.role==="buddy";$("pMoreL").textContent=th?"ทริปไกล หรือฝากข้อความ":"Long trip or a note";document.documentElement.lang=th?"th":"en";$("hwyTab").textContent=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}).toUpperCase()}
 
 /* ---------- planner (family) ---------- */
 function startPlan(){const t=trips[sel];
   plan=t?{stops:(t.stops||[]).map(s=>s.pid&&places[s.pid]?{pid:s.pid}:{en:s.en,th:s.th||""}),time:t.time,longTrip:!!t.longTrip,ret:t.ret||"",note:t.note||"",night:!!t.night,nightKind:t.nightKind||"bender",extras:[...(t.nightExtras||[])]}
         :{stops:[],time:store.get("ds-time")||"08:00",longTrip:false,ret:"",note:"",night:false,nightKind:"bender",extras:[]};
-  $("fLong").checked=plan.longTrip;$("fRet").value=plan.ret;$("retWrap").hidden=!plan.longTrip;$("fNote").value=plan.note;$("fStatus").textContent="";$("newIn").value="";renderSugg()}
+  $("fLong").checked=plan.longTrip;$("fRet").value=plan.ret;$("retWrap").hidden=!plan.longTrip;$("fNote").value=plan.note;$("pMore").open=!!(plan.longTrip||plan.note);$("fStatus").textContent="";$("newIn").value="";renderSugg()}
 function renderPlanBits(){if(!plan)return;const l=L();
   const ps=plList().filter(([,p])=>p.kind!=="hospital");
   $("tiles").innerHTML=ps.map(([id,p])=>{const i=plan.stops.findIndex(s=>s.pid===id);return `<button class="tile" type="button" data-pid="${esc(id)}" aria-pressed="${i>=0}">${badge(p)}${i>=0?`<span class="num">${i+1}</span>`:""}<span>${esc(p.name)}</span></button>`}).join("")+
@@ -619,7 +680,7 @@ function stopHtml(s,i,th){const p=s.pid&&places[s.pid];
 function renderTicket(){const t=trips[sel],l=L(),th=isTh(),bud=!fam(),el=$("ticket");
   if(fam()&&!$("planner").hidden){el.hidden=true;return}el.hidden=false;
   const head=`<div class="thead"><h2>${esc(fmtDay(sel,th,{weekday:"long",day:"numeric",month:"long"}))}</h2>${t?(t.status==="accepted"?`<span class="stamp${stampAnim?" anim":""}">${l.stamp}</span>`:`<span class="pill ${esc(t.date<ymd(new Date())&&(t.status==="accepted"||t.status==="pending")?"accepted":t.status)}">${(t.date<ymd(new Date())&&(t.status==="accepted"||t.status==="pending")?(isTh()?"✓ เสร็จแล้ว":"✓ Done"):l[t.status])||l.pending}</span>`):""}</div>`;
-  if(!t){el.innerHTML=head+`<p class="empty">${l.none}</p>`;return}
+  el.classList.toggle("none",!t||fam());if(!t){el.innerHTML=head+`<p class="empty">${l.none}</p>`;return}
   const byHtml=t.bookedBy?.name?`<p style="margin:0 0 6px;font-weight:700">👤 ${th?"จองโดย":"Booked by"} ${esc(t.bookedBy.name)}</p>`:"";
   const r=routeLink(t),note=th?(t.noteTh||t.note):t.note,dn=th?t.driverNote:(t.driverNoteEn||t.driverNote);
   let acts="";
@@ -651,9 +712,9 @@ const sinceMins=(k,hm)=>{const [h,m]=String(hm).split(":").map(Number),d=new Dat
 function hoursCard(){if(!db)return"";const th=isTh(),legs=(hours[sel]||{}).legs||[],open=legs.length&&!legs[legs.length-1].back,tot=dayMins(sel);
   return `<div class="hrs"><div class="hnav"><button type="button" data-hday="-1" aria-label="${th?"วันก่อน":"Previous day"}">‹</button><div><b>⏱ ${sel===ymd(new Date())?(th?"วันนี้":"Today"):esc(fmtDay(sel,th,{weekday:"short",day:"numeric",month:"short"}))}</b><small>${th?"รวม":"Total"} ${fmtDur(tot)}${dayExp(sel)?" · ฿"+dayExp(sel).toLocaleString("en-US"):""}</small></div><button type="button" data-hday="1" aria-label="${th?"วันถัดไป":"Next day"}" ${sel>=ymd(new Date())?"disabled":""}>›</button></div>
    ${sel!==ymd(new Date())?"":(()=>{const ol=openLeg();return `${ol?`<div class="live" data-since="${esc(ol.k)}|${esc(ol.out)}">🟢 ${th?"ออกมาแล้ว":"Out for"} <b>${fmtDur(sinceMins(ol.k,ol.out))}</b> <small>${th?"ตั้งแต่":"since"} ${esc(ol.out)}${ol.k!==ymd(new Date())?(th?" เมื่อวาน":" yesterday"):""}</small></div>`:""}<div class="hrbtns"><button class="out" type="button" data-hr="out" ${ol||!canWrite?"disabled":""}>🚗 ${th?"ออกเดินทาง":"Left"}</button><button class="back" type="button" data-hr="back" ${!ol||!canWrite?"disabled":""}>🏠 ${th?"กลับถึงแล้ว":"Back"}</button></div>`})()}
-   ${legs.map((g,i)=>`<div class="leg"${g.rmReq?' style="outline:2px dashed #ffb020"':""}>${pendTag(g.rmReq)}<label>🚗<input type="time" value="${esc(g.out||"")}" data-hrin="${i}:out" aria-label="Left"></label><label>🏠<input type="time" value="${esc(g.back||"")}" data-hrin="${i}:back" aria-label="Back"></label><span class="dur">${g.back?fmtDur(legMins(g)):(th?"กำลังขับ…":"out now…")}</span>${canWrite?`<button class="x" type="button" data-hrrm="${i}" aria-label="Remove">${th?"ลบ":"Remove"}</button>`:""}</div>`).join("")}
+   ${legs.map((g,i)=>`<div class="leg"${g.rmReq?' style="outline:2px dashed #ffb020"':""}>${pendTag(g.rmReq)}${edTag(g,legTxt)}<label>🚗<input type="time" value="${esc(g.out||"")}" data-hrin="${i}:out" aria-label="Left"></label><label>🏠<input type="time" value="${esc(g.back||"")}" data-hrin="${i}:back" aria-label="Back"></label><span class="dur">${g.back?fmtDur(legMins(g)):(th?"กำลังขับ…":"out now…")}</span>${canWrite?`<button class="x" type="button" data-hrrm="${i}" aria-label="Remove">${th?"ลบ":"Remove"}</button>`:""}</div>`).join("")}
    ${canWrite?`<button class="add" type="button" data-hr="add">+ ${th?"เพิ่มเวลาเอง":"Add times by hand"}</button>`:""}
-   ${((hours[sel]||{}).expenses||[]).map((x,i)=>`<div class="exp"${x.rmReq?' style="outline:2px dashed #ffb020"':""}>${pendTag(x.rmReq)}<input value="${esc(x.label||"")}" data-exin="${i}:label" placeholder="${th?"ค่าอะไร (น้ำมัน, ทางด่วน…)":"What for (fuel, tolls…)"}" aria-label="Expense"><input inputmode="decimal" value="${esc(x.amount??"")}" data-exin="${i}:amount" placeholder="฿" aria-label="Amount">${x.receipt?`<a href="${esc(x.receipt)}" target="_blank" rel="noopener"><img src="${esc(x.receipt)}" alt="Receipt" style="width:40px;height:40px;object-fit:cover;border-radius:8px"></a>`:canWrite?`<label style="cursor:pointer;font-size:22px" title="Receipt photo">📷<input type="file" accept="image/*" capture="environment" data-exph="${i}" hidden></label>`:""}${canWrite?`<button class="x" type="button" data-exrm="${i}" aria-label="Remove">${th?"ลบ":"Remove"}</button>`:""}</div>`).join("")}
+   ${((hours[sel]||{}).expenses||[]).map((x,i)=>`<div class="exp"${x.rmReq?' style="outline:2px dashed #ffb020"':""}>${pendTag(x.rmReq)}${edTag(x,expTxt)}<input value="${esc(x.label||"")}" data-exin="${i}:label" placeholder="${th?"ค่าอะไร (น้ำมัน, ทางด่วน…)":"What for (fuel, tolls…)"}" aria-label="Expense"><input inputmode="decimal" value="${esc(x.amount??"")}" data-exin="${i}:amount" placeholder="฿" aria-label="Amount">${x.receipt?`<a href="${esc(x.receipt)}" target="_blank" rel="noopener"><img src="${esc(x.receipt)}" alt="Receipt" style="width:40px;height:40px;object-fit:cover;border-radius:8px"></a>`:canWrite?`<label style="cursor:pointer;font-size:22px" title="Receipt photo">📷<input type="file" accept="image/*" capture="environment" data-exph="${i}" hidden></label>`:""}${canWrite?`<button class="x" type="button" data-exrm="${i}" aria-label="Remove">${th?"ลบ":"Remove"}</button>`:""}</div>`).join("")}
    ${canWrite?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label class="add" style="display:grid;place-items:center;cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink)">📷 ${th?"ถ่ายใบเสร็จ":"Snap receipt"}<input type="file" accept="image/*" capture="environment" id="exSnap" hidden></label><button class="add" type="button" data-hr="exp">+ ${th?"เพิ่มค่าใช้จ่าย":"Add expense"} ⛽</button></div>`:""}
    ${legs.length?"":`<p class="hint" style="margin:0">${th?"กด ออกเดินทาง ตอนออก และ กลับถึงแล้ว ตอนกลับ":"Tap Left when you head out and Back when you're home. You can fix the times after."}</p>`}</div>`}
 async function saveHours(legs,expenses){const k=sel,cur=hours[k]||{};try{await db.doc(hp(k)).set({date:k,legs:legs??cur.legs??[],expenses:expenses??cur.expenses??[],updatedAt:new Date().toISOString()})}catch(e){toast(L().ro)}}
@@ -670,23 +731,23 @@ document.addEventListener("click",async e=>{const u=e.target.closest("[data-undo
   const cur=hours[ol.k]||{},L2=JSON.parse(JSON.stringify(cur.legs||[]));L2.splice(ol.i,1);try{await db.doc(hp(ol.k)).set({date:ol.k,legs:L2,expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"ยกเลิกแล้ว":"Start cancelled")}catch(err){toast(L().ro)}});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-hr],[data-hrrm]");if(!b||!db)return;
   if(b.dataset.hr==="out"||b.dataset.hr==="back"){const t=ymd(new Date()),ol=openLeg();try{
-      if(b.dataset.hr==="out"){if(ol)return;const cur=hours[t]||{};await db.doc(hp(t)).set({date:t,legs:[...(cur.legs||[]),{out:nowHM(),back:""}],expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลาออกแล้ว 🚗":"Left at "+nowHM()+" 🚗")}
+      if(b.dataset.hr==="out"){if(ol)return;const cur=hours[t]||{};await db.doc(hp(t)).set({date:t,legs:[...(cur.legs||[]),{out:nowHM(),back:"",at:new Date().toISOString()}],expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลาออกแล้ว 🚗":"Left at "+nowHM()+" 🚗")}
       else{if(!ol)return;if(b.classList.contains("end")&&!b.dataset.sure){b.dataset.sure="1";b.textContent=isTh()?"กดอีกครั้ง":"Tap again";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;renderClock()}},3000);return}
         const vis=Object.entries(visits).filter(([,v])=>v.date===ymd(new Date())&&!v.leftAt);for(const [vid,v] of vis)await db.doc("visits/"+vid).set({...v,leftAt:new Date().toISOString()});
-        const cur=hours[ol.k]||{},L=JSON.parse(JSON.stringify(cur.legs||[]));L[ol.i].back=nowHM();await db.doc(hp(ol.k)).set({date:ol.k,legs:L,expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลากลับแล้ว 🏠":"Back at "+nowHM()+" 🏠")}}catch(err){toast(L().ro)}return}const legs=JSON.parse(JSON.stringify((hours[sel]||{}).legs||[]));
-  if(b.dataset.hrrm!=null){await rmTap("leg",{d:sel,i:+b.dataset.hrrm});return}else if(b.dataset.hr==="out")legs.push({out:nowHM(),back:""});else if(b.dataset.hr==="back"&&legs.length)legs[legs.length-1].back=nowHM();else if(b.dataset.hr==="add")legs.push({out:"",back:""});else if(b.dataset.hr==="exp"){const ex=JSON.parse(JSON.stringify((hours[sel]||{}).expenses||[]));ex.push({label:"",amount:""});await saveHours(null,ex);setTimeout(()=>{const ins=$("hoursDay").querySelectorAll('[data-exin$=":label"]');ins[ins.length-1]?.focus()},300);return}
+        const cur=hours[ol.k]||{},L=JSON.parse(JSON.stringify(cur.legs||[]));L[ol.i].back=nowHM();L[ol.i].backAt=new Date().toISOString();await db.doc(hp(ol.k)).set({date:ol.k,legs:L,expenses:cur.expenses||[],updatedAt:new Date().toISOString()});toast(isTh()?"บันทึกเวลากลับแล้ว 🏠":"Back at "+nowHM()+" 🏠")}}catch(err){toast(L().ro)}return}const legs=JSON.parse(JSON.stringify((hours[sel]||{}).legs||[]));
+  if(b.dataset.hrrm!=null){await rmTap("leg",{d:sel,i:+b.dataset.hrrm});return}else if(b.dataset.hr==="out")legs.push({out:nowHM(),back:""});else if(b.dataset.hr==="back"&&legs.length)legs[legs.length-1].back=nowHM();else if(b.dataset.hr==="add")legs.push({out:"",back:"",at:new Date().toISOString()});else if(b.dataset.hr==="exp"){const ex=JSON.parse(JSON.stringify((hours[sel]||{}).expenses||[]));ex.push({label:"",amount:"",at:new Date().toISOString()});await saveHours(null,ex);setTimeout(()=>{const ins=$("hoursDay").querySelectorAll('[data-exin$=":label"]');ins[ins.length-1]?.focus()},300);return}
   await saveHours(legs);if(b.dataset.hr==="add"){setTimeout(()=>{const ins=$("hoursDay").querySelectorAll('[data-hrin$=":out"]');ins[ins.length-1]?.focus()},300);return}if(b.dataset.hr)toast(b.dataset.hr==="out"?(isTh()?"บันทึกเวลาออกแล้ว 🚗":"Left at "+nowHM()+" 🚗"):(isTh()?"บันทึกเวลากลับแล้ว 🏠":"Back at "+nowHM()+" 🏠"))});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-hday]");if(!b)return;const d=parse(sel);d.setDate(d.getDate()+ +b.dataset.hday);const k=ymd(d);if(k>ymd(new Date()))return;sel=k;editing=false;plan=null;render();setTimeout(()=>$("hoursDay").scrollIntoView({block:"start"}),30)});
-document.addEventListener("click",e=>{if(e.target.id!=="hGo")return;const v=$("hDate").value;if(!v)return;sel=v;editing=false;plan=null;render();setTimeout(()=>$("hoursDay").scrollIntoView({behavior:"smooth",block:"center"}),60)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hday]");if(!b)return;const d=parse(sel);d.setDate(d.getDate()+ +b.dataset.hday);const k=ymd(d);if(k>ymd(new Date()))return;sel=k;editing=false;plan=null;render();setTimeout(()=>showAt("hoursDay",{block:"start"}),30)});
+document.addEventListener("click",e=>{if(e.target.id!=="hGo")return;const v=$("hDate").value;if(!v)return;sel=v;editing=false;plan=null;render();setTimeout(()=>showAt("hoursDay",{behavior:"smooth",block:"center"}),60)});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-exrm]");if(!b||!db)return;await rmTap("exp",{d:sel,i:+b.dataset.exrm})});
 document.addEventListener("change",async e=>{const t=e.target;if(!db||!(t.id==="exSnap"||t.dataset.exph!=null)||!t.files?.[0])return;
   let url;try{url=await shrink(t.files[0],900)}catch(_){toast(isTh()?"เปิดรูปไม่ได้":"Couldn't read that photo");return}
   const ex=JSON.parse(JSON.stringify((hours[sel]||{}).expenses||[]));let idx;
-  if(t.id==="exSnap"){ex.push({label:"",amount:"",receipt:url});idx=ex.length-1}else{idx=+t.dataset.exph;if(!ex[idx])return;ex[idx].receipt=url}
+  if(t.id==="exSnap"){ex.push({label:"",amount:"",receipt:url,at:new Date().toISOString()});idx=ex.length-1}else{idx=+t.dataset.exph;if(!ex[idx])return;ex[idx].receipt=url}
   await saveHours(null,ex);toast(isTh()?"บันทึกใบเสร็จแล้ว 🧾 ใส่จำนวนเงินด้วยครับ":"Receipt saved 🧾 add the amount");
   setTimeout(()=>{$("hoursDay").querySelector(`[data-exin="${idx}:amount"]`)?.focus()},350)});
-document.addEventListener("change",async e=>{const inp=e.target.closest("[data-exin]");if(!inp||!db)return;const [i,f]=inp.dataset.exin.split(":"),ex=JSON.parse(JSON.stringify((hours[sel]||{}).expenses||[]));if(!ex[+i])return;ex[+i][f]=f==="amount"?(parseFloat(String(inp.value).replace(/[^0-9.]/g,""))||0):inp.value;await saveHours(null,ex)});
-document.addEventListener("change",async e=>{const inp=e.target.closest("[data-hrin]");if(!inp||!db)return;const [i,f]=inp.dataset.hrin.split(":"),legs=JSON.parse(JSON.stringify((hours[sel]||{}).legs||[]));if(!legs[+i])return;legs[+i][f]=inp.value;await saveHours(legs)});
+document.addEventListener("change",async e=>{const inp=e.target.closest("[data-exin]");if(!inp||!db)return;const [i,f]=inp.dataset.exin.split(":"),ex=JSON.parse(JSON.stringify((hours[sel]||{}).expenses||[])),x=ex[+i];if(!x)return;const val=f==="amount"?(parseFloat(String(inp.value).replace(/[^0-9.]/g,""))||0):inp.value;if(askFirst(x,f)){await askEdit("exp",{d:sel,i:+i},f,val);renderHoursDay();return}x[f]=val;if(!x.at)x.at=new Date().toISOString();await saveHours(null,ex)});
+document.addEventListener("change",async e=>{const inp=e.target.closest("[data-hrin]");if(!inp||!db)return;const [i,f]=inp.dataset.hrin.split(":"),legs=JSON.parse(JSON.stringify((hours[sel]||{}).legs||[])),g=legs[+i];if(!g)return;if(askFirst(g,f)){await askEdit("leg",{d:sel,i:+i},f,inp.value);renderHoursDay();return}if(f==="back"&&!g.back)g.backAt=new Date().toISOString();g[f]=inp.value;await saveHours(legs)});
 let notes={},notePhotos=[],noteBusy=false;
 function renderNotes(){const el=$("notesBox");if(!db||!fam()||!isAdult){el.hidden=true;return}el.hidden=false;const th=isTh();
   const list=Object.entries(notes).sort((a,b)=>(b[1].at||"").localeCompare(a[1].at||"")).slice(0,30);
@@ -762,10 +823,17 @@ function renderPay(){const el=$("paySum");if(!db||!(isAdult||!fam())){el.hidden=
    ${(pay.kitty||[]).length?`<details><summary style="cursor:pointer;color:var(--sky);font-weight:600">💵 ${th?"รายการเติมเงินทั้งหมด":"All kitty payments"} (${(pay.kitty||[]).length})</summary>${(pay.kitty||[]).map((x,i)=>`<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)">${pendTag(x.rmReq)}<span>${esc(fmtDay(x.date,th,{weekday:"short",day:"numeric",month:"short"}))} · <b>${baht(+x.amount)}</b>${x.note?` <small style="color:var(--mute)">${esc(x.note)}</small>`:""}</span>${canWrite?`<button class="btn warn" type="button" data-krm="${i}" style="min-height:44px">${th?"ลบ":"Remove"}</button>`:""}</div>`).join("")}</details>`:""}`}
 document.addEventListener("change",async e=>{if(e.target.id!=="qrPic"||!e.target.files?.[0]||!db)return;try{const u=await shrink(e.target.files[0],1100);await db.doc(payPath()).set({...pay,qr:u});toast(isTh()?"บันทึก QR แล้ว":"QR saved")}catch(err){toast(L().ro)}});
 let qrIdx=0;
-function kittyBal(){const rate=+pay.rate||0,k=(pay.kitty||[]).reduce((t,x)=>t+(+x.amount||0),0),c=Object.keys(hours).reduce((t,k2)=>t+dayMins(k2)/60*rate+dayExp(k2),0);return k-c}
+function balOf(v){const p=Object.assign({rate:+drvInfo(v).rate||200},payAll[v]||{}),rate=+p.rate||0,k=(p.kitty||[]).reduce((t,x)=>t+(+x.amount||0),0);
+  return k-Object.entries(hoursAll).filter(([id])=>keyDrv(id)===v).reduce((t,[,h])=>t+(h.legs||[]).reduce((a,g)=>a+legMins(g),0)/60*rate+(h.expenses||[]).reduce((a,x)=>a+(+x.amount||0),0),0)}
+const kittyBal=()=>balOf(drv);
 function renderBal(){const b=$("qrTop");if(!b)return;b.hidden=!(db&&(isAdult||!fam()));if(b.hidden)return;const v=kittyBal();
   $("qrBal").textContent=(v<0?"−":"")+baht(Math.abs(v));b.style.background=v<0?"var(--red)":v<1000?"#e08a00":"#16a36a";
-  b.title=(isTh()?"เงินกองกลางเหลือ ":"Left in kitty ")+baht(v)}
+  b.title=(isTh()?"เงินกองกลางเหลือ ":"Left in kitty ")+baht(v);renderBalBox(v)}
+function renderBalBox(v){const el=$("balBox"),th=isTh();el.hidden=false;const ol=openLeg(),run=ol?sinceMins(ol.k,ol.out)/60*(+pay.rate||0):0,at=window.lrSync?.at;
+  el.innerHTML=`<h3>${v<0?(th?"ค้างจ่าย ":"Owed to "):(th?"เงินกองกลางของ ":"Kitty with ")}${esc(drvInfo(drv).name)}</h3><div class="n${v<0?" neg":v<1000?" low":""}">${baht(Math.abs(v))}</div>
+   ${ol?`<p>${th?"ทริปที่กำลังวิ่งอยู่ประมาณ ":"The trip running now, about "}${baht(run)}${th?" จะหักเมื่อจบวัน":", comes off when the day ends."}</p>`:""}${at?`<p>${th?"อัปเดต ":"Updated "}${esc(whenTxt(at))}</p>`:""}
+   ${isAdult&&fam()?`<button class="btn main" type="button" data-topup>${th?"เติมเงิน":"Top up"}</button>`:""}`}
+document.addEventListener("click",e=>{if(e.target.closest("[data-topup]"))$("qrTop").click()});
 const qrList=()=>{const l=[...(pay.qrs||[])];if(pay.qr&&!l.some(q=>q.img===pay.qr))l.unshift({name:pay.qrName||"Buddy",img:pay.qr});return l};
 function showQR(adding){const th=isTh(),qs=qrList();$("qrOver")?.remove();if(qrIdx>=qs.length)qrIdx=0;const q=qs[qrIdx];
   const o=document.createElement("div");o.id="qrOver";o.style.cssText="position:fixed;inset:0;z-index:60;background:#fff;display:grid;place-items:start center;padding:18px;overflow:auto;color:#111";
@@ -821,7 +889,7 @@ function renderDrop(){const el=$("dropBox");if(!db||!canWrite){el.hidden=true;re
     const stay=v.leftAt?`🕒 ${th?"อยู่":"Stayed"} ${fmtDur(dm(v.at,v.leftAt))} · ${th?"ออก":"left"} ${esc(tm({at:v.leftAt}))}`:"";
     const hop=nx?`<small>↓ ${th?"ถึงจุดถัดไป":"next stop"} ${esc(tm(nx))} (${fmtDur(dm(v.leftAt||v.at,nx.at))} ${v.leftAt?(th?"เดินทาง":"on the road"):(th?"หลังจากนี้":"later")})</small>`:"";if(v.date!==last){last=v.date;const ps=all.filter(([,x])=>x.date===v.date),rt=dayRoute(v.date);html+=`<div class="vday" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span>${esc(fmtDay(v.date,th,{weekday:"short",day:"numeric",month:"short"}))} · ${ps.length} ${th?"หมุด":"pins"} · ${tm(ps[0][1])}–${tm(ps[ps.length-1][1])}</span>${rt?`<a href="${rt}" target="_blank" rel="noopener" style="font-size:14px;font-weight:700">🗺 ${th?"ดูเส้นทาง":"Open route"}</a>`:""}</div>${trail(v.date)}`}
     const stayS=v.leftAt?fmtDur(dm(v.at,v.leftAt)):(today&&!nx?"🟢":"");
-    html+=`<details class="vis pintab" data-vtab="${id}"${pinOpen.has(id)?" open":""}><summary><span style="font:800 16px Mali,sans-serif;color:var(--sky)">${esc(tm(v))}</span> <b>📍 ${esc(v.name||(th?"หมุดที่ปัก":"Dropped pin"))}</b>${(v.products||[]).length?` <small>🏷${v.products.length}</small>`:""}${v.rmReq?" ⏳":""}<small style="margin-left:auto;color:var(--mute)">${stayS}</small></summary>${pendTag(v.rmReq)}<div class="t"><small>${v.by?esc(v.by):""}</small></div>
+    html+=`<details class="vis pintab" data-vtab="${id}"${pinOpen.has(id)?" open":""}><summary><span style="font:800 16px Mali,sans-serif;color:var(--sky)">${esc(tm(v))}</span> <b>📍 ${esc(v.name||(th?"หมุดที่ปัก":"Dropped pin"))}</b>${(v.products||[]).length?` <small>🏷${v.products.length}</small>`:""}${v.rmReq?" ⏳":""}<small style="margin-left:auto;color:var(--mute)">${stayS}</small></summary>${pendTag(v.rmReq)}${edTag(v,x=>x.edReq?.set?.photo?(isTh()?"รูปใหม่":"a new photo"):x.name)}<div class="t"><small>${v.by?esc(v.by):""}</small></div>
      ${liveP}${stay?`<div style="font-weight:700">${stay}</div>`:(today&&!nx?`<button class="btn" type="button" data-vleft="${id}" style="min-height:48px;background:#ffcc00;color:#111;border:0;font-weight:800">🚗 ${th?"ออกจากที่นี่แล้ว":"Leaving now"}</button>`:"")}
      ${v.photo?`<a href="${v.photo}" target="_blank" rel="noopener"><img src="${v.photo}" alt="Photo" style="max-height:110px;border-radius:10px"></a>`:""}
      ${prodBlock(id,v,th)}
@@ -855,49 +923,98 @@ document.addEventListener("click",async e=>{const t=e.target;
     try{await db.collection("places").add({name:v.name||(isTh()?"หมุดที่ปัก":"Dropped pin")+" "+v.date,address:`${v.lat}, ${v.lng}`,link:mapUrl(v),phone:"",photo:v.photo||"",order:plList().length});toast(L().saved2)}catch(err){toast(L().ro)}return}
   const rm=t.closest("[data-vrm]");if(rm&&db){await rmTap("visit",{id:rm.dataset.vrm})}});
 document.addEventListener("change",async e=>{const t=e.target,db_=db;if(!db_)return;
-  if(t.dataset.vname){const v=visits[t.dataset.vname];if(!v)return;try{await db_.doc("visits/"+t.dataset.vname).set({...v,name:t.value.trim()})}catch(err){toast(L().ro)}return}
-  if(t.dataset.vpic&&t.files?.[0]){const v=visits[t.dataset.vpic];if(!v)return;try{const ph=await shrink(t.files[0],800);await db_.doc("visits/"+t.dataset.vpic).set({...v,photo:ph})}catch(err){toast(L().ro)}}});
+  if(t.dataset.vname){const v=visits[t.dataset.vname];if(!v)return;if(askFirst(v,"name")){await askEdit("visit",{id:t.dataset.vname},"name",t.value.trim());return}try{await db_.doc("visits/"+t.dataset.vname).set({...v,name:t.value.trim()})}catch(err){toast(L().ro)}return}
+  if(t.dataset.vpic&&t.files?.[0]){const v=visits[t.dataset.vpic];if(!v)return;try{const ph=await shrink(t.files[0],800);if(askFirst(v,"photo")){await askEdit("visit",{id:t.dataset.vpic},"photo",ph);return}await db_.doc("visits/"+t.dataset.vpic).set({...v,photo:ph})}catch(err){toast(L().ro)}}});
 const side=()=>{const m=window.lrMember;if(m&&m.role)return m.role==="owner"?"boss":"buddy";return fam()?"boss":"buddy"};
 const sideName=sd=>sd==="boss"?(isTh()?"บอส":"Boss"):(isTh()?"บัดดี้":"Buddy");
-function rmGet(kind,loc){if(kind==="leg")return(hours[loc.d]?.legs||[])[loc.i];if(kind==="exp")return(hours[loc.d]?.expenses||[])[loc.i];
-  if(kind==="kitty")return(pay.kitty||[])[loc.i];if(kind==="visit")return visits[loc.id];if(kind==="trip"){const t=trips[loc.d];return t&&{rmReq:t.cancelReq}}}
+const rmHours=l=>hoursAll[drvKey(l.v||drv,l.d)]||{},rmPay=l=>payAll[l.v||drv]||{},rmPayPath=l=>(l.v||drv)==="buddy"?"settings/pay":"pay/"+(l.v||drv);
+function rmGet(kind,loc){if(kind==="leg")return(rmHours(loc).legs||[])[loc.i];if(kind==="exp")return(rmHours(loc).expenses||[])[loc.i];
+  if(kind==="kitty")return(rmPay(loc).kitty||[])[loc.i];if(kind==="visit")return visitsAll[loc.id];if(kind==="prod")return(visitsAll[loc.id]?.products||[])[loc.i];if(kind==="trip"){const t=tripsAll[drvKey(loc.v||drv,loc.d)];return t&&{rmReq:t.cancelReq}}}
+/* change one record: fn gets a copy and returns it changed, or null to take it out */
+async function recPut(kind,loc,fn){const cp=x=>JSON.parse(JSON.stringify(x));
+  if(kind==="leg"||kind==="exp"){const cur=rmHours(loc),f=kind==="leg"?"legs":"expenses",arr=cp(cur[f]||[]);if(!arr[loc.i])return;const n=fn(arr[loc.i]);n?arr[loc.i]=n:arr.splice(loc.i,1);
+    await db.doc("hours/"+drvKey(loc.v||drv,loc.d)).set({date:loc.d,legs:cur.legs||[],expenses:cur.expenses||[],...{[f]:arr},updatedAt:new Date().toISOString()});return}
+  if(kind==="kitty"){const cur=rmPay(loc),k=cp(cur.kitty||[]);if(!k[loc.i])return;const n=fn(k[loc.i]);n?k[loc.i]=n:k.splice(loc.i,1);await db.doc(rmPayPath(loc)).set({...cur,kitty:k});return}
+  if(kind==="visit"){const v=visitsAll[loc.id];if(!v)return;const n=fn(cp(v));if(n)await db.doc("visits/"+loc.id).set(n);else await db.doc("visits/"+loc.id).delete();return}
+  if(kind==="prod"){const v=visitsAll[loc.id],l=cp(v?.products||[]);if(!l[loc.i])return;const n=fn(l[loc.i]);n?l[loc.i]=n:l.splice(loc.i,1);await db.doc("visits/"+loc.id).set({...v,products:l})}}
 async function rmWrite(kind,loc,req,remove){
-  if(kind==="leg"||kind==="exp"){const cur=hours[loc.d]||{},f=kind==="leg"?"legs":"expenses",arr=JSON.parse(JSON.stringify(cur[f]||[]));if(!arr[loc.i])return;
-    if(remove)arr.splice(loc.i,1);else if(req)arr[loc.i].rmReq=req;else delete arr[loc.i].rmReq;
-    await db.doc(hp(loc.d)).set({date:loc.d,legs:cur.legs||[],expenses:cur.expenses||[],...{[f]:arr},updatedAt:new Date().toISOString()});return}
-  if(kind==="kitty"){const k=JSON.parse(JSON.stringify(pay.kitty||[]));if(!k[loc.i])return;if(remove)k.splice(loc.i,1);else if(req)k[loc.i].rmReq=req;else delete k[loc.i].rmReq;await db.doc(payPath()).set({...pay,kitty:k});return}
-  if(kind==="visit"){const v=visits[loc.id];if(!v)return;if(remove){await db.doc("visits/"+loc.id).delete();return}const n={...v};if(req)n.rmReq=req;else delete n.rmReq;await db.doc("visits/"+loc.id).set(n);return}
-  if(kind==="trip"){if(remove){const rq=trips[loc.d]?.cancelReq;window.lrPush?.send("trip",drvKey(drv,loc.d));await db.doc(tp(loc.d)).update({status:"cancelled",cancelReq:null,cancelledBy:(rq?.name||"")+" + "+whoAmI(),cancelledAt:new Date().toISOString()});return}
-    await db.doc(tp(loc.d)).update({cancelReq:req||null})}}
+  if(kind==="trip"){const id=drvKey(loc.v||drv,loc.d);if(remove){const rq=tripsAll[id]?.cancelReq;window.lrPush?.send("trip",id);await db.doc("trips/"+id).update({status:"cancelled",cancelReq:null,cancelledBy:(rq?.name||"")+" + "+whoAmI(),cancelledAt:new Date().toISOString()});return}
+    await db.doc("trips/"+id).update({cancelReq:req||null});return}
+  await recPut(kind,loc,x=>{if(remove)return null;if(req)x.rmReq=req;else delete x.rmReq;return x})}
+/* The buddy's changes to something already written down wait for the boss. Filling in a blank, or fixing what he entered in the last 10 minutes, goes straight in. */
+const isNewRec=(rec,f)=>{const t=Date.parse((f==="back"&&rec.backAt)||rec.at||0);return !!t&&Date.now()-t<6e5};
+const askFirst=(rec,f)=>side()==="buddy"&&!["","0"].includes(String(rec[f]??""))&&!isNewRec(rec,f);
+async function askEdit(kind,loc,f,val){try{await recPut(kind,loc,x=>{const set={...(x.edReq?.set||{}),[f]:val};if(String(x[f]??"")===String(val))delete set[f];if(Object.keys(set).length)x.edReq={by:side(),name:whoAmI(),at:new Date().toISOString(),set};else delete x.edReq;return x});
+  toast(isTh()?"ส่งให้บอสยืนยันแล้ว":"Sent to the boss to OK")}catch(err){toast(L().ro)}}
 async function rmTap(kind,loc){if(!db)return;const it=rmGet(kind,loc);if(!it)return;const th=isTh(),rq=it.rmReq;
   try{if(!rq){await rmWrite(kind,loc,{by:side(),name:whoAmI(),at:new Date().toISOString()});toast(th?`ขอ${kind==="trip"?"ยกเลิก":"ลบ"}แล้ว — รอ${sideName(side()==="boss"?"buddy":"boss")}ยืนยัน`:`Requested — waiting for ${sideName(side()==="boss"?"buddy":"boss")} to agree`)}
     else if(rq.by===side())toast(th?"รออีกฝ่ายยืนยันอยู่":"Still waiting for the other side");
     else{await rmWrite(kind,loc,null,true);toast(th?"ตกลงแล้ว ✓":"Agreed ✓")}}catch(err){toast(L().ro)}}
-async function rmKeep(kind,loc){try{await rmWrite(kind,loc,null,false)}catch(err){toast(L().ro)}}
+const edTag=(x,f)=>x.edReq?`<div class="pendtag">${x.edReq.by===side()?(isTh()?"รอบอสยืนยัน: ":"Waiting for the boss to OK: "):esc(x.edReq.name||sideName(x.edReq.by))+(isTh()?" ขอเปลี่ยนเป็น ":" wants ")}<b>${esc(f({...x,...x.edReq.set}))}</b></div>`:"";
+const legTxt=g=>(g.out||"?")+"–"+(g.back||"…"),expTxt=x=>(x.label||(isTh()?"ค่าใช้จ่าย":"Expense"))+" "+baht(+x.amount||0);
 const pendTag=(rq)=>rq?`<div class="pendtag">⏳ ${rq.by===side()?(isTh()?"คุณขอลบแล้ว — รออีกฝ่าย":"You asked to remove — waiting"):(isTh()?`${esc(rq.name||sideName(rq.by))} ขอลบ — กด ลบ เพื่อยืนยัน`:`${esc(rq.name||sideName(rq.by))} asked to remove — tap Remove to agree`)}</div>`:"";
-function rmPending(){const out=[],th=isTh(),dd=k=>fmtDay(k,th,{weekday:"short",day:"numeric",month:"short"});
-  Object.keys(hours).sort().forEach(d=>{(hours[d].legs||[]).forEach((g,i)=>g.rmReq&&out.push({kind:"leg",loc:{d,i},rq:g.rmReq,txt:`⏱ ${dd(d)} · ${g.out||"?"}–${g.back||"?"}`}));
-    (hours[d].expenses||[]).forEach((x,i)=>x.rmReq&&out.push({kind:"exp",loc:{d,i},rq:x.rmReq,txt:`⛽ ${dd(d)} · ${x.label||""} ${baht(+x.amount||0)}`}))});
-  (pay.kitty||[]).forEach((x,i)=>x.rmReq&&out.push({kind:"kitty",loc:{i},rq:x.rmReq,txt:`💵 ${th?"เงินกองกลาง":"Kitty"} ${dd(x.date)} · ${baht(+x.amount||0)}`}));
-  Object.entries(visits).forEach(([id,v])=>v.rmReq&&out.push({kind:"visit",loc:{id},rq:v.rmReq,txt:`📍 ${dd(v.date)} · ${v.name||(th?"หมุด":"Pin")}`}));
-  Object.entries(trips).forEach(([d,t])=>t.cancelReq&&t.status!=="cancelled"&&out.push({kind:"trip",loc:{d},rq:t.cancelReq,txt:`🚗 ${th?"ยกเลิกงาน":"Cancel trip"} ${dd(d)} ${t.time||""}`}));
+/* everything waiting for a yes, across every driver the boss has */
+function rmPending(){const out=[],th=isTh(),dd=k=>fmtDay(k,th,{weekday:"short",day:"numeric",month:"short"}),vs=fam()&&isAdult?drvList().map(([id])=>id):[drv];
+  const add=(kind,loc,x,p)=>{if(x.rmReq)out.push({...p,kind,loc,rq:x.rmReq});if(x.edReq)out.push({...p,kind,loc,rq:x.edReq,ed:1})};
+  for(const v of vs){const rate=+(payAll[v]?.rate??drvInfo(v).rate)||200;
+    Object.entries(hoursAll).filter(([id])=>keyDrv(id)===v).sort().forEach(([id,h])=>{const d=keyDate(id);
+      (h.legs||[]).forEach((g,i)=>{if(!g.rmReq&&!g.edReq)return;const n={...g,...g.edReq?.set},m=legMins(g);add("leg",{v,d,i},g,{v,t:(th?"เวลา ":"Hours, ")+dd(d),was:legTxt(g),wasS:m?fmtDur(m):"",now:legTxt(n),nowS:legMins(n)?fmtDur(legMins(n)):"",cost:m/60*rate,cost2:legMins(n)/60*rate})});
+      (h.expenses||[]).forEach((x,i)=>{if(!x.rmReq&&!x.edReq)return;const n={...x,...x.edReq?.set};add("exp",{v,d,i},x,{v,t:(th?"ค่าใช้จ่าย ":"Expense, ")+dd(d),was:expTxt(x),now:expTxt(n),cost:+x.amount||0,cost2:+n.amount||0})})});
+    (payAll[v]?.kitty||[]).forEach((x,i)=>x.rmReq&&add("kitty",{v,i},x,{v,t:(th?"เงินที่เติม ":"Kitty payment, ")+dd(x.date),was:baht(+x.amount||0),wasS:x.note||"",cost:-(+x.amount||0),cost2:0}));
+    Object.entries(visitsAll).filter(([,x])=>(x.driver||"buddy")===v).forEach(([id,x])=>{const s=x.edReq?.set||{};if(x.rmReq||x.edReq)add("visit",{v,id},x,{v,t:(th?"หมุด ":"Pin, ")+dd(x.date),was:x.name||(th?"หมุด":"Pin"),now:s.name||x.name||"",wasImg:s.photo?x.photo:"",img:s.photo||""});
+      (x.products||[]).forEach((q,i)=>q.rmReq&&add("prod",{v,id,i},q,{v,t:(th?"สินค้าที่ ":"Product at ")+(x.name||(th?"หมุด":"a pin")),was:q.name}))});
+    Object.entries(tripsAll).forEach(([id,t])=>{if(keyDrv(id)===v&&t.cancelReq&&t.status!=="cancelled"&&(!onlyMine()||trips[keyDate(id)]))out.push({v,kind:"trip",loc:{v,d:keyDate(id)},rq:t.cancelReq,t:(th?"ทริป ":"Trip, ")+dd(keyDate(id)),was:(t.time||"")+" "+tripNames(t,th)})})}
+  return out.sort((a,b)=>String(a.rq.at||"").localeCompare(b.rq.at||""))}
+const tripNames=(t,th)=>(t.stops||[]).map(x=>th?(x.labelTh||x.label||x.th||x.en):(x.label||x.en)).filter(x=>x&&!isUrl(x)).join(" → ");
+const rmKey=p=>[p.kind,p.v,p.loc.d||p.loc.id||"",p.loc.i??"",p.ed?"e":"r",p.rq.at||""].join("|");
+function renderRm(){const el=$("rmPanel");if(!el)return;renderFront();const th=isTh(),ps=db?rmPending():[],mine=ps.filter(p=>p.rq.by===side()),theirs=ps.length-mine.length;
+  el.hidden=!ps.length;if(!ps.length){el.innerHTML="";return}
+  el.innerHTML=(theirs?`<button type="button" class="rl" data-frontopen><span>${theirs} ${th?"คำขอรอคุณ":theirs===1?"change waits for you":"changes wait for you"}</span><span class="op">${th?"เปิดดู":"Open"}</span></button>`:"")+
+   mine.map(p=>`<div class="rmi"><b>${esc(p.t)}: ${esc(p.was)}${p.ed?" → "+esc(p.now||""):""}</b><small style="color:var(--mute)">${th?"คุณขอไว้ รออีกฝ่ายยืนยัน":"You asked, waiting for the other side"}</small><div class="r"><button type="button" data-rmk="${esc(rmKey(p))}">${th?"ยกเลิกคำขอ":"Undo request"}</button></div></div>`).join("")}
+
+/* ---------- in front: whatever the other side sent, the moment the app opens or it arrives ---------- */
+let frontLater=new Set(),frontBusy=false;
+function frontItems(){if(!db)return[];const bud=!fam(),out=[];if(!bud&&!isAdult)return rmPending().filter(p=>p.rq.by!==side()).map(p=>({k:rmKey(p),p}));
+  rmPending().filter(p=>p.rq.by!==side()).forEach(p=>out.push({k:rmKey(p),p}));
+  if(!bud)Object.entries(tripsAll).forEach(([id,t])=>{if(t.status==="declined"&&!t.declineSeenAt&&keyDate(id)>=ymd(new Date()))out.push({k:"no|"+id+"|"+(t.driverNote||""),no:id,t})});
+  const ms=Object.entries(msgs).filter(([id,m])=>m.from===(bud?"boss":"buddy")&&!m.readAt&&(bud?(m.driver||"buddy")===drv&&!m.map&&!rollsAll[id]:true)).sort((a,b)=>(a[1].at||"").localeCompare(b[1].at||""));
+  const by={};ms.forEach(x=>(by[x[1].driver||"buddy"]??=[]).push(x));
+  if(tab!=="chat"||!bud&&Object.keys(by).some(v=>v!==drv))Object.entries(by).forEach(([v,l])=>{if(tab==="chat"&&v===drv)return;out.push({k:"msg|"+l.map(x=>x[0]).join(),v,ms:l})});
   return out}
-function renderRm(){const el=$("rmPanel");if(!el)return;if(!db){el.hidden=true;return}const th=isTh(),ps=rmPending(),mine=ps.filter(p=>p.rq.by===side()),theirs=ps.filter(p=>p.rq.by!==side());
-  if(!ps.length){el.hidden=true;el.innerHTML="";return}el.hidden=false;
-  const row=(p,i,own)=>`<div class="rmi"><b>${esc(p.txt)}</b><small style="color:var(--mute)">${own?(th?"คุณขอไว้ · รออีกฝ่ายยืนยัน":"You asked · waiting for the other side"):`${esc(p.rq.name||sideName(p.rq.by))} ${th?"ขอให้ลบ/ยกเลิก":"wants to remove this"}`}</small>
-    <div class="r">${own?`<button type="button" data-rmk="${i}">↺ ${th?"ยกเลิกคำขอ":"Undo request"}</button>`:`<button class="ok" type="button" data-rmok="${i}">✓ ${th?"ตกลง ลบเลย":"Agree, remove"}</button><button type="button" data-rmk="${i}">${th?"เก็บไว้":"Keep it"}</button>`}</div></div>`;
-  rmCache=ps;
-  el.innerHTML=`<h3>⏳ ${th?"รอยืนยันการลบ":"Waiting to be removed"}</h3>${theirs.map(p=>row(p,ps.indexOf(p),false)).join("")}${mine.map(p=>row(p,ps.indexOf(p),true)).join("")}`;
-  const sig=theirs.map(p=>p.txt+"|"+(p.rq.at||"")).join(";");let pop=document.getElementById("rmPop");
-  if(!theirs.length){if(pop)pop.remove();return}
-  if(sig===rmSeen&&!pop)return;
-  if(!pop){pop=document.createElement("div");pop.id="rmPop";pop.setAttribute("role","dialog");pop.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px";document.body.appendChild(pop)}
-  pop.innerHTML=`<div class="card rmp" style="max-width:440px;width:100%;margin:0">${`<h3>⏳ ${th?"มีคำขอให้ยืนยัน":"Please confirm"}</h3>`}${theirs.map(p=>row(p,ps.indexOf(p),false)).join("")}<button type="button" class="btn ghost" data-rmpopx style="margin-top:8px;width:100%">${th?"ไว้ทีหลัง":"Later"}</button></div>`;rmSeen=sig}
-let rmCache=[],rmSeen="";
-document.addEventListener("click",e=>{if(e.target.closest("[data-rmpopx],#rmPop [data-rmok],#rmPop [data-rmk]")){setTimeout(()=>document.getElementById("rmPop")?.remove(),0)}});
-document.addEventListener("click",async e=>{const ok=e.target.closest("[data-rmok]"),kp=e.target.closest("[data-rmk]");
-  if(ok){const p=rmCache[+ok.dataset.rmok];if(p){try{await rmWrite(p.kind,p.loc,null,true);toast(isTh()?"ลบแล้ว ✓":"Removed ✓")}catch(err){toast(L().ro)}}return}
-  if(kp){const p=rmCache[+kp.dataset.rmk];if(p)await rmKeep(p.kind,p.loc)}});
+const whenTxt=iso=>iso?new Date(iso).toLocaleString(isTh()?"th-TH":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+function renderFront(){const all=frontItems().filter(x=>!frontLater.has(x.k));let el=$("front");if(!all.length){el?.remove();return}
+  const x=all[0],th=isTh(),sig=x.k+"|"+all.length+th+JSON.stringify(x.p?[x.p.was,x.p.now]:0);if(el&&el.dataset.k===sig)return;
+  if(!el){document.activeElement?.blur?.();el=document.createElement("div");el.id="front";el.className="front";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.tabIndex=-1;document.body.appendChild(el);el.focus({preventScroll:true})}
+  el.dataset.k=sig;frontBusy=false;const who=v=>v?drvInfo(v).name:"";let h="",b="",a="";
+  if(x.p){const p=x.p,trip=p.kind==="trip",nm=fam()?who(p.v):(p.rq.name||sideName(p.rq.by)),diff=p.cost==null?0:(p.ed?p.cost-p.cost2:p.cost),left=payAll[p.v]||p.cost!=null?balOf(p.v):0;
+    h=`<b>${esc(nm)} ${p.ed?(th?"ขอเปลี่ยน":"wants a change"):trip?(th?"ขอยกเลิกทริป":"wants to cancel a trip"):(th?"ขอลบรายการ":"wants to remove this")}</b><span>${esc(whenTxt(p.rq.at))}</span>`;
+    const ar='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+    b=`<div class="what">${esc(p.t)}</div><div class="ba"><div class="${p.ed?"":"gone"}"><small>${p.ed?(th?"เดิม":"Now"):(th?"ที่บันทึกไว้":"On record")}</small>${p.wasImg&&okImg(p.wasImg)?`<img src="${esc(p.wasImg)}" alt="">`:""}<b>${esc(p.was)}</b>${p.wasS?`<small>${esc(p.wasS)}</small>`:""}</div>${ar}<div class="to"><small>${p.ed?(th?"เปลี่ยนเป็น":"Would be"):(th?"หลังจากนี้":"After")}</small>${p.img&&okImg(p.img)?`<img src="${esc(p.img)}" alt="">`:""}<b>${p.ed?esc(p.now):trip?(th?"ยกเลิก":"Cancelled"):(th?"ถูกลบ":"Gone")}</b>${p.ed&&p.nowS?`<small>${esc(p.nowS)}</small>`:""}</div></div>`+
+      (diff?`<div class="eff">${th?"เงินกองกลาง ":"Kitty goes "}${diff>0?(th?"เพิ่ม ":"up "):(th?"ลด ":"down ")}${baht(Math.abs(diff))}${th?" เหลือ ":", to "}<span style="white-space:nowrap">${left+diff<0?"−":""}${baht(Math.abs(left+diff))}</span></div>`:"");
+    a=`<button type="button" data-fk="keep">${th?"เก็บไว้เหมือนเดิม":"Keep as is"}</button><button type="button" class="y${p.ed?"":" del"}" data-fk="ok">${p.ed?(th?"ตกลง เปลี่ยนเลย":"OK, change it"):trip?(th?"ตกลง ยกเลิก":"OK, cancel it"):(th?"ตกลง ลบเลย":"OK, remove it")}</button>`}
+  else if(x.no){const d=keyDate(x.no);h=`<b>${esc(who(keyDrv(x.no)))} ${th?"ไปไม่ได้":"can't make this trip"}</b><span>${esc(fmtDay(d,th,{weekday:"long",day:"numeric",month:"long"}))} ${esc(x.t.time||"")}</span>`;
+    b=`<div class="what">${esc(tripNames(x.t,th))}</div>${x.t.driverNote?`<div class="say">${esc(th?x.t.driverNote:(x.t.driverNoteEn||x.t.driverNote))}${!th&&x.t.driverNoteEn?`<small>${esc(x.t.driverNote)}</small>`:""}</div>`:""}`;
+    a=`<button type="button" data-fk="seen">${th?"รับทราบ":"Got it"}</button><button type="button" class="y" data-fk="trip">${th?"เปิดทริป":"Open the trip"}</button>`}
+  else{h=`<b>${fam()?esc(who(x.v))+(th?" ส่งข้อความมา":" sent you a message"):"ข้อความจากบอส"}</b><span>${esc(whenTxt(x.ms.at(-1)[1].at))}</span>`;
+    b=`<div class="says">${x.ms.map(([,m])=>{const bud=!fam(),main=bud?(m.textTh||m.text):(m.textEn||m.text),sub=main!==m.text?m.text:"";return `<div class="say">${linkify(esc(main))}${sub?`<small>${linkify(esc(sub))}</small>`:""}</div>`}).join("")}</div>`;
+    a=`<button type="button" data-fk="read">${th?"รับทราบ":"Got it"}</button><button type="button" class="y" data-fk="reply">${th?"ตอบกลับ":"Reply"}</button>`}
+  el.setAttribute("aria-label",h.replace(/<[^>]+>/g," ").trim());
+  el.innerHTML=`<div class="fcard"><div class="fh">${h}</div><div class="fb">${b}<div class="fa">${a}</div><div class="ft"><button type="button" data-fk="later">${th?"ไว้ทีหลัง":"Later"}</button><span>${all.length>1?(th?`อีก ${all.length-1} รายการ`:`${all.length-1} more after this`):""}</span></div></div></div>`}
+document.addEventListener("click",async e=>{if(e.target.closest("[data-frontopen]")){frontLater.clear();renderFront();return}
+  const k=e.target.closest("[data-rmk]");if(k){const p=rmPending().find(p=>rmKey(p)===k.dataset.rmk);if(p)try{await frontWrite(p,false)}catch(err){toast(L().ro)}return}
+  const b=e.target.closest("[data-fk]");if(!b||frontBusy)return;const x=frontItems().find(x=>!frontLater.has(x.k)),act=b.dataset.fk,th=isTh();if(!x)return;
+  if(act==="later"){frontItems().forEach(i=>frontLater.add(i.k));renderFront();return}
+  frontBusy=true;$("front")?.querySelectorAll("button").forEach(q=>q.disabled=true);
+  try{if(x.p){await frontWrite(x.p,act==="ok");toast(act==="ok"?(x.p.ed?(th?"เปลี่ยนแล้ว ✓":"Changed ✓"):(th?"เรียบร้อย ✓":"Done ✓")):(th?"เก็บไว้เหมือนเดิม":"Kept as it was"))}
+    else if(x.no){await db.doc("trips/"+x.no).update({declineSeenAt:new Date().toISOString()});if(act==="trip"){if(keyDrv(x.no)!==drv)setDrv(keyDrv(x.no));sel=keyDate(x.no);goTab("trips",0,true);render()}}
+    else{await markRead(x.ms.map(m=>m[0]));if(act==="reply"){if(fam()&&x.v!==drv)setDrv(x.v);goTab("chat");setTimeout(()=>$("talkIn")?.focus(),60)}}}
+  catch(err){toast(L().ro)}frontBusy=false;const f=$("front");if(f)f.dataset.k="";renderFront()});
+/* write only if this very request is still the one on the record */
+async function frontWrite(p,yes){if(p.kind==="trip"){const t=tripsAll[drvKey(p.v,p.loc.d)];if(!t?.cancelReq||t.cancelReq.at!==p.rq.at)return;return rmWrite("trip",p.loc,null,yes)}
+  const x=rmGet(p.kind,p.loc),f=p.ed?"edReq":"rmReq";if(!x||!x[f]||x[f].at!==p.rq.at)return;
+  await recPut(p.kind,p.loc,r=>{if(yes&&!p.ed)return null;if(yes)Object.assign(r,r.edReq.set,{changedAt:new Date().toISOString(),changedBy:p.rq.name||""});delete r[f];return r})}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("front"))$("front").querySelector("[data-fk=later]")?.click()});
+let hidAt=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hidAt=Date.now();return}if(hidAt){frontLater.clear();renderFront()}});
 setInterval(()=>{document.querySelectorAll("[data-since]").forEach(el=>{const v=el.dataset.since,b=el.querySelector("b");if(!b)return;
   const m=v[0]==="@"?Math.max(0,Math.round((Date.now()-new Date(v.slice(1)))/60000)):sinceMins(...v.split("|"));b.textContent=fmtDur(m)})},20000);
 function trailSvg(ps){if(ps.length<2)return"";const la=ps.map(p=>p.lat),ln=ps.map(p=>p.lng),x0=Math.min(...ln),x1=Math.max(...ln),y0=Math.min(...la),y1=Math.max(...la),W=320,H=120,pd=16,sp=Math.max(x1-x0,y1-y0,0.002);
@@ -933,7 +1050,7 @@ const modeTabs=()=>{const th=isTh();return `<div class="tabs2" style="display:fl
 document.addEventListener("click",e=>{const dd=e.target.closest(".day[data-d]");if(dd&&sumMode==="recent")sumMode="day"},true);
 document.addEventListener("click",e=>{const sm=e.target.closest("[data-sm]");if(sm){sumMode=sm.dataset.sm;renderDaySum();return}
   const wk=e.target.closest("[data-wk]");if(wk){const d=parse(sel);d.setDate(d.getDate()+7*(+wk.dataset.wk));sel=ymd(d);editing=false;plan=null;render();return}
-  const wd=e.target.closest("[data-wday]");if(wd){sel=wd.dataset.wday;sumMode="day";editing=false;plan=null;render();setTimeout(()=>$("daySum").scrollIntoView({block:"start",behavior:"smooth"}),40)}});
+  const wd=e.target.closest("[data-wday]");if(wd){sel=wd.dataset.wday;sumMode="day";editing=false;plan=null;render();setTimeout(()=>showAt("daySum",{block:"start",behavior:"smooth"}),40)}});
 function renderDaySum(){const el=$("daySum");if(!el)return;if(!db||!(isAdult||!fam())){el.hidden=true;return}const th=isTh(),k=sel,rate=+pay.rate||0;
   if(sumMode==="week"){el.hidden=false;renderWeekSum(el);return}
   if(sumMode==="recent"){el.hidden=false;renderRecent(el);return}
@@ -973,7 +1090,7 @@ document.addEventListener("click",async e=>{const t=e.target;
   const pa=t.closest("[data-padd]");if(pa&&db){const id=pa.dataset.padd,v=visits[id];if(!v)return;const n=(document.querySelector(`[data-pn="${id}"]`)?.value||"").trim();if(!n)return;
     const pr=parseFloat(String(document.querySelector(`[data-pp2="${id}"]`)?.value||"").replace(/[^0-9.]/g,""))||0;const known=prodNames().find(x=>x.toLowerCase()===n.toLowerCase())||n;
     try{await db.doc("visits/"+id).set({...v,products:[...(v.products||[]),{name:known,...(pr?{price:pr}:{}),by:whoAmI()}]});toast((isTh()?"บันทึกสินค้า ":"Noted ")+known)}catch(err){toast(L().ro)}return}
-  const pr=t.closest("[data-prm]");if(pr&&db){const [id,i]=pr.dataset.prm.split("|"),v=visits[id];if(!v)return;const l=[...(v.products||[])];l.splice(+i,1);try{await db.doc("visits/"+id).set({...v,products:l})}catch(err){toast(L().ro)}}});
+  const pr=t.closest("[data-prm]");if(pr&&db){const [id,i]=pr.dataset.prm.split("|"),v=visits[id];if(!v)return;if(side()==="buddy"){await rmTap("prod",{id,i:+i});return}const l=[...(v.products||[])];l.splice(+i,1);try{await db.doc("visits/"+id).set({...v,products:l})}catch(err){toast(L().ro)}}});
 const hms=ms=>{const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`};
 const legStart=ol=>{const [h,m]=String(ol.out).split(":").map(Number),d=new Date(ol.k+"T00:00:00");d.setHours(h||0,m||0,0,0);return d.getTime()};
 function renderClock(){const el=$("dayClock");if(!el)return;const today=ymd(new Date());if(!db||!canWrite||sel!==today){el.hidden=true;return}el.hidden=false;const th=isTh(),ol=openLeg(),rate=+pay.rate||0;
@@ -992,6 +1109,25 @@ function renderClock(){const el=$("dayClock");if(!el)return;const today=ymd(new 
    <div class="lbl" style="text-align:center">${th?"กด 🏁 จบวัน 2 ครั้งเพื่อหยุดนาฬิกา":"Tap 🏁 End day twice to stop the clock"}${Date.now()-legStart(ol)<15*60000?` · <button type="button" data-undostart="1" style="all:unset;cursor:pointer;text-decoration:underline;color:#ffd23f">${th?"กดผิด? ยกเลิกการเริ่ม":"Started by mistake? Cancel it"}</button>`:""}</div>`}
 setInterval(()=>{document.querySelectorAll("#dayClock [data-clock]").forEach(e=>e.textContent=hms(Date.now()-(+e.dataset.clock)+(+e.dataset.base||0)));
   document.querySelectorAll("[data-costclk]").forEach(e=>{const m=(Date.now()-(+e.dataset.costclk))/60000+(+e.dataset.cbase||0);e.textContent=baht(m/60*(+e.dataset.rate||0)+(+e.dataset.exp||0))})},1000);
+let tab="today",sub={money:"sum",more:"places"};
+const NAVI={today:'<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',trips:'<path d="M5 16h14M6 16l1.5-6h9L18 16v3h-2v-1H8v1H6z"/><path d="M8.5 13h.1M15.500 13h.1"/>',money:'<rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10h18M16 15h2"/>',chat:'<path d="M4 5h16v11H11l-4 4v-4H4z"/>',more:'<path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="4"/>'};
+const navL=()=>isTh()?{today:"วันนี้",trips:"ทริป",money:"เงิน",chat:"แชท",more:"อื่นๆ"}:{today:"Today",trips:"Trips",money:"Money",chat:"Chat",more:"More"};
+const subL=()=>isTh()?{money:{sum:"สรุป",hours:"ชั่วโมง",pay:"ค่าจ้าง"},more:{places:"สถานที่",notes:"บันทึก",prod:"สินค้า",fleet:"คนขับ",set:"ตั้งค่า"}}:{money:{sum:"Summary",hours:"Hours",pay:"Pay"},more:{places:"Places",notes:"Notes",prod:"Products",fleet:"Drivers",set:"Settings"}};
+let navUnread=0;
+function paintNav(n){if(n!=null)navUnread=n;const l=navL(),w=db?rmPending().filter(p=>p.rq.by!==side()).length:0,h=Object.keys(l).map(k=>{const c=k==="chat"?navUnread:k==="today"?w:0;return `<button type="button" data-go="${k}"${k===tab?' aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${NAVI[k]}</svg><span>${l[k]}</span>${c?`<i>${c}</i>`:""}</button>`}).join("");if($("nav")._h!==h){$("nav")._h=h;$("nav").innerHTML=h}}
+function paintTab(){document.body.dataset.t=tab;const s=sub[tab];document.querySelectorAll("[data-sub]").forEach(e=>e.classList.toggle("subon",e.dataset.tab===tab&&e.dataset.sub===s));
+  const l=subL()[tab],hide={notes:!isAdult||!fam(),fleet:!isAdult};$("subs").innerHTML=l?Object.entries(l).filter(([k])=>!hide[k]).map(([k,v])=>`<button type="button" data-subgo="${k}" aria-pressed="${k===s}">${v}</button>`).join(""):"";paintNav()}
+function goTab(t,sb,keep){if(sb&&sub[t])sub[t]=sb;const ch=t!==tab;tab=t;if(t==="today"&&!keep){sel=ymd(new Date());editing=false;plan=null}if(ch){$("week")._sel=null;scrollTo(0,0)}render()}
+function showAt(id,o){const el=$(id),b=el.closest("[data-tab]");if(b&&!b.dataset.tab.split(" ").includes(tab)||b?.dataset.sub&&b.dataset.sub!==sub[tab])goTab(b.dataset.tab.split(" ")[0],b.dataset.sub,true);el.scrollIntoView(o)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]"),u=e.target.closest("[data-subgo]");if(g)goTab(g.dataset.go);else if(u){sub[tab]=u.dataset.subgo;render()}});
+/* today in three lines: next trip, the clock's owner, the last word */
+function renderNow(){const el=$("nowBox");if(!db){el.hidden=true;return}el.hidden=false;const th=isTh(),l=L(),today=ymd(new Date()),n=drvInfo(drv).name,ks=Object.keys(trips).filter(k=>k>=today&&trips[k].status!=="cancelled").sort(),k=ks[0],t=trips[k];
+  const day=d=>d===today?(th?"วันนี้":"Today"):d===ymd(new Date(Date.now()+864e5))?(th?"พรุ่งนี้":"Tomorrow"):fmtDay(d,th,{weekday:"short",day:"numeric",month:"short"});
+  const last=Object.values(msgs).filter(m=>(m.driver||"buddy")===drv).sort((a,b)=>(b.at||"").localeCompare(a.at||""))[0],lt=last&&(fam()?(last.from==="buddy"?(last.textEn||last.text):last.text):(last.textTh||last.text));
+  const ic=x=>`<svg viewBox="0 0 24 24" aria-hidden="true">${NAVI[x]}</svg>`;
+  el.innerHTML=(t?`<button type="button" class="r" data-d="${esc(k)}">${ic("trips")}<span><b>${esc(day(k))} ${esc(t.time||"")}</b><small>${esc(tripNames(t,th)||l.stopsN((t.stops||[]).length))}</small></span><span class="tagx${t.status==="accepted"?"":t.status==="declined"?" n":" w"}">${t.status==="accepted"?(th?"รับแล้ว":esc(n)+" is on it"):t.status==="declined"?(th?"ไปไม่ได้":"Can't make it"):(fam()?(th?"รอตอบ":"Not answered yet"):(th?"รอคุณตอบ":"Answer it"))}</span></button>`
+    :`<button type="button" class="r" data-go="trips">${ic("trips")}<span><b>${th?"ยังไม่มีทริป":"No trip booked"}</b><small>${fam()?(th?"วางแผนวันไหนก็ได้":"Plan one for any day"):(th?"จะขึ้นตรงนี้เมื่อบอสจอง":"It shows here when the boss books one")}</small></span>${fam()?`<span class="tagx">${th?"วางแผน":"Plan a trip"}</span>`:""}</button>`)
+   +(last?`<button type="button" class="r" data-go="chat">${ic("chat")}<span><b>${esc(String(lt||"").replace(/\s+/g," "))}</b><small>${esc(last.from===(fam()?"boss":"buddy")?(th?"คุณ":"You"):fam()?n:(th?"บอส":"Boss"))}, ${esc(whenTxt(last.at))}</small></span></button>`:"")}
 let drv=store.get("ds-drv")||"buddy",drivers={},tripsAll={},hoursAll={},visitsAll={},payAll={},drvLocked=false;
 const DEF_PAY={rate:200,kitty:[]};
 const VEH={car:{i:"🚗",en:"Car",th:"รถเก๋ง"},van:{i:"🚐",en:"Van",th:"รถตู้"},truck:{i:"🚚",en:"Truck",th:"รถบรรทุก"},fridge:{i:"🧊",en:"Refrigerated truck",th:"รถห้องเย็น"},bike:{i:"🛵",en:"Motorbike",th:"มอเตอร์ไซค์"}};
@@ -1012,11 +1148,11 @@ function setDrv(id){if(drvLocked)return;drv=id;store.set("ds-drv",id);rebuild();
 function lockDrv(){const m=window.lrMember;if(!m||m.role!=="buddy"){drvLocked=false;return}const e=String(m.email||"").toLowerCase();
   const hit=Object.entries(drivers).find(([,d])=>String(d.email||"").toLowerCase()===e);drv=hit?hit[0]:"buddy";drvLocked=true}
 function renderDrvBar(){const el=$("drvBar");if(!el)return;const th=isTh();if(!db||drvLocked||!fam()){el.hidden=true;return}
-  const act=drvList().filter(([id,d])=>!d.backup||id===drv),today=ymd(new Date());if(act.length<2&&!isAdult){el.hidden=true;return}el.hidden=false;
+  const act=drvList().filter(([id,d])=>!d.backup||id===drv),today=ymd(new Date());if(act.length<2||tab==="more"){el.hidden=true;return}el.hidden=false;
   const up=id=>Object.entries(tripsAll).filter(([k,t])=>keyDrv(k)===id&&keyDate(k)>=today&&t.status!=="cancelled"&&(!onlyMine()||String(t.bookedBy?.email||"").toLowerCase()===myEmail())).length;
-  el.innerHTML=act.map(([id,d])=>{const v=VEH[d.vehicle]||VEH.car,n=up(id);return `<button type="button" data-drv="${esc(id)}" aria-pressed="${id===drv}">${v.i} ${esc(d.name)}${d.seats?` <small>${esc(d.seats)}👤</small>`:""}${n?` <small>· ${n}</small>`:""}</button>`}).join("")+(isAdult?`<button type="button" class="add" data-fleet="1">+ ${th?"คนขับ":"Driver"}</button>`:"");requestAnimationFrame(()=>el.querySelector("[aria-pressed=true]")?.scrollIntoView({inline:"nearest",block:"nearest"}))}
+  el.innerHTML=act.map(([id,d])=>{const v=VEH[d.vehicle]||VEH.car,n=up(id);return `<button type="button" data-drv="${esc(id)}" aria-pressed="${id===drv}">${v.i} ${esc(d.name)}${d.seats?` <small>${esc(d.seats)}👤</small>`:""}${n?` <small>· ${n}</small>`:""}</button>`}).join("");requestAnimationFrame(()=>el.querySelector("[aria-pressed=true]")?.scrollIntoView({inline:"nearest",block:"nearest"}))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-drv]");if(b){setDrv(b.dataset.drv);return}
-  if(e.target.closest("[data-fleet]")){fleetForm={};renderFleet();setTimeout(()=>{$("fleetBox").scrollIntoView({behavior:"smooth",block:"start"});$("dfName")?.focus()},50)}});
+  if(e.target.closest("[data-fleet]")){fleetForm={};renderFleet();setTimeout(()=>{showAt("fleetBox",{behavior:"smooth",block:"start"});$("dfName")?.focus()},50)}});
 let fleetForm=null;
 function renderFleet(){const el=$("fleetBox");if(!el)return;if(!db||!isAdult){el.hidden=true;return}el.hidden=false;const th=isTh(),list=drvList();
   const row=([id,d])=>{const v=VEH[d.vehicle]||VEH.car,tel=String(d.phone||"").replace(/[^0-9+]/g,""),uses=(d.uses||[]).map(u=>th?USES[u]?.th:USES[u]?.en).filter(Boolean).join(", ");
@@ -1066,8 +1202,8 @@ function renderTalk(){const el=$("talkBox");if(!el)return;if(!db||!canWrite){el.
    ${!SR?`<small style="color:var(--mute)">${th?"เครื่องนี้ใช้ปุ่ม 🎤 บนแป้นพิมพ์เพื่อพูดแทนได้":"On this phone, use the 🎤 on your keyboard to speak."}</small>`:""}`;
   const t=$("thread");if(t)t.scrollTop=t.scrollHeight;
   try{const n=unread+(!fam()?Object.values(trips).filter(x=>x.status==="pending"&&x.date>=ymd(new Date())).length:0);if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(_){}
-  if(unread&&document.visibilityState==="visible")setTimeout(markRead,1500)}
-async function markRead(){const bud=!fam(),now=new Date().toISOString();for(const [id,m] of Object.entries(msgs)){if((m.driver||"buddy")===drv&&m.from!==(bud?"buddy":"boss")&&!m.readAt){try{await db.doc("msgs/"+id).set({...m,readAt:now})}catch(e){}}}}
+  if(unread&&tab==="chat"&&document.visibilityState==="visible")setTimeout(()=>tab==="chat"&&markRead(),1500);paintNav(unread)}
+async function markRead(ids){const bud=!fam(),now=new Date().toISOString();for(const [id,m] of Object.entries(msgs)){if((ids?ids.includes(id):(m.driver||"buddy")===drv)&&m.from!==(bud?"buddy":"boss")&&!m.readAt){try{await db.doc("msgs/"+id).set({...m,readAt:now})}catch(e){}}}}
 document.addEventListener("click",async e=>{const t=e.target;
   if(t.closest("#talkMic")){if(recog){recog.stop();return}if(!SR){$("talkIn")?.focus();toast(isTh()?"กด 🎤 บนแป้นพิมพ์":"Tap the 🎤 on your keyboard");return}
     const base=$("talkIn").value?$("talkIn").value.trim()+" ":"";recog=new SR();recog.lang=isTh()?"th-TH":"en-US";recog.interimResults=true;recog.continuous=true;
@@ -1081,24 +1217,24 @@ document.addEventListener("click",async e=>{const t=e.target;
       toast(isTh()?"ส่งแล้ว ✓":"Sent ✓");
       if(!bud){const ln="https://line.me/R/msg/text/?"+encodeURIComponent(tx||text);const tb=$("talkBox");const a=document.createElement("a");a.href=ln;a.target="_blank";a.rel="noopener";a.className="btn ghost";a.style.cssText="min-height:44px;display:grid;place-items:center";a.textContent=(isTh()?"ส่งทาง LINE ด้วย":"Also send on LINE")+" 💬";tb.appendChild(a)}}
     catch(err){talkBusy=false;renderTalk();toast(L().ro)}}});
-let qlPhoto="";
+let qlPhoto="",qlOpen=false;document.addEventListener("toggle",e=>{if(e.target.id==="qlD")qlOpen=e.target.open},true);
 const me=()=>{const m=window.lrMember;return m&&m.role!=="owner"&&m.role!=="buddy"?{name:m.name||String(m.email||"").split("@")[0],email:m.email||""}:null};
 const forName=k=>trips[k]?.bookedBy?.name||"";
 function renderQuick(){const el=$("quickLog");if(!db||!canWrite){el.hidden=true;return}el.hidden=false;const th=isTh(),keep={};
   el.querySelectorAll("input[id^=ql]").forEach(i=>{if(i.type!=="file")keep[i.id]=i.value});
-  el.innerHTML=`<div class="ql"><h3 style="margin:0">⚡ ${th?"บันทึกด่วน":"Quick log"} <small style="font-weight:400;color:var(--mute)">${th?"วันที่ เวลา รูป แล้วกดบันทึก":"date, times, photo — save"}</small></h3>
+  el.innerHTML=`<div class="ql"><details id="qlD"${qlOpen?" open":""}><summary>${th?"บันทึกเวลาหรือค่าใช้จ่าย":"Log hours or an expense"}<i>+</i></summary><div class="in">
    <div class="g"><label>📅 ${th?"วันที่":"Date"}<input type="date" id="qlDate" value="${ymd(new Date())}" max="${ymd(new Date())}"></label>
     <label>🚗 ${th?"เริ่ม":"Start"}<input type="time" id="qlOut"></label><label>🏠 ${th?"เลิก":"Stop"}<input type="time" id="qlBack"></label></div>
    <label class="snap">${qlPhoto?`<img src="${qlPhoto}" alt="Receipt" style="max-height:120px;border-radius:10px">`:`📷 ${th?"ถ่ายใบเสร็จ (ถ้ามี)":"Snap receipt (optional)"}`}<input type="file" accept="image/*" capture="environment" id="qlPic" hidden></label>
    <div class="g"><label>⛽ ${th?"ค่าอะไร":"What for"}<input id="qlLabel" placeholder="${th?"น้ำมัน, ทางด่วน…":"Fuel, tolls…"}"></label><label>฿ ${th?"จำนวนเงิน":"Amount"}<input id="qlAmt" inputmode="decimal" placeholder="0"></label></div>
-   <button class="btn main" type="button" id="qlSave" style="min-height:52px;font-size:18px">✓ ${th?"บันทึก":"Log it"}</button></div>`;
+   <button class="btn main" type="button" id="qlSave" style="min-height:52px;font-size:18px">${th?"บันทึก":"Log it"}</button></div></details></div>`;
   Object.entries(keep).forEach(([k,v])=>{const i=$(k);if(i&&v)i.value=v})}
 document.addEventListener("change",async e=>{if(e.target.id!=="qlPic"||!e.target.files?.[0])return;try{qlPhoto=await shrink(e.target.files[0],900);renderQuick();$("qlAmt")?.focus()}catch(_){toast(isTh()?"เปิดรูปไม่ได้":"Couldn't read that photo")}});
 document.addEventListener("click",async e=>{if(e.target.id!=="qlSave"||!db)return;const th=isTh(),d=$("qlDate").value,o=$("qlOut").value,b=$("qlBack").value,amt=parseFloat(String($("qlAmt").value).replace(/[^0-9.]/g,""))||0,lab=$("qlLabel").value.trim();
   if(!/^\d{4}-\d\d-\d\d$/.test(d))return toast(th?"เลือกวันที่":"Pick a date");
   if(!o&&!b&&!amt&&!qlPhoto)return toast(th?"ใส่เวลา หรือ ค่าใช้จ่าย":"Add times or an expense");
   const cur=hours[d]||{},legs=[...(cur.legs||[])],ex=[...(cur.expenses||[])];
-  if(o||b)legs.push({out:o,back:b});if(amt||qlPhoto)ex.push({label:lab||(th?"ค่าใช้จ่าย":"Expense"),amount:amt||"",...(qlPhoto?{receipt:qlPhoto}:{}),...(me()?{by:me().name}:{})});
+  if(o||b)legs.push({out:o,back:b,at:new Date().toISOString()});if(amt||qlPhoto)ex.push({at:new Date().toISOString(),label:lab||(th?"ค่าใช้จ่าย":"Expense"),amount:amt||"",...(qlPhoto?{receipt:qlPhoto}:{}),...(me()?{by:me().name}:{})});
   try{await db.doc(hp(d)).set({date:d,legs,expenses:ex,updatedAt:new Date().toISOString()});qlPhoto="";const k=fmtDay(d,th,{weekday:"short",day:"numeric",month:"short"});
     ["qlOut","qlBack","qlAmt","qlLabel"].forEach(i=>{if($(i))$(i).value=""});renderQuick();toast((th?"บันทึกแล้ว ✓ ":"Logged ✓ ")+k)}catch(err){toast(L().ro)}});
 function renderHoursDay(){const el=$("hoursDay");const h=hoursCard();el.hidden=!h;el.innerHTML=h}
@@ -1193,7 +1329,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-rq]"
    <line x1="39" y1="0" x2="39" y2="24" stroke="#9aa6c4" stroke-width="2"/><rect x="34" y="20" width="10" height="6" rx="2" fill="#6f7a99"/>
    <circle cx="39" cy="56" r="32" fill="#3a3560"/><g clip-path="url(#dc)"><g class="ball">${t}</g></g><circle cx="39" cy="56" r="32" fill="url(#dg)"/>${sp}`})();
 $("discoBtn").addEventListener("click",()=>{if(!isAdult)return;if(!fam()){role="boss";store.set("ds-role",role)}editing=true;replyOpen=false;plan=null;render();
-  if(!plan)return;plan.night=true;if(plan.time<"17:00")plan.time="20:00";renderPlanBits();$("rageBox").scrollIntoView({behavior:"smooth",block:"center"})});
+  if(!plan)return;plan.night=true;if(plan.time<"17:00")plan.time="20:00";renderPlanBits();showAt("rageBox",{behavior:"smooth",block:"center"})});
 $("veil").addEventListener("click",async e=>{if(e.target===$("veil"))return closeSheet();
   const kk=e.target.closest("[data-pk]");if(kk){pinPress(kk.dataset.pk);return}
   const pk=e.target.closest("[data-pick]");if(pk){sendTo=pk.dataset.pick;editContact="";renderSheet();return}
@@ -1234,7 +1370,7 @@ $("veil").addEventListener("click",async e=>{if(e.target===$("veil"))return clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetOpen)closeSheet()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-al]");if(!b||!db)return;
   try{if(b.dataset.al==="coming")await db.doc("alerts/current").update({status:"coming"});else await db.doc("alerts/current").update({active:false})}catch(err){}});
-function render(){renderRide();renderRoll();renderBal();renderRm();renderDrvBar();renderFleet();if(document.activeElement?.id!=="talkIn")renderTalk();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";rollTuck();renderReqs();renderAlert();renderSheet();renderHead();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
+function render(){paintTab();renderNow();renderRide();renderRoll();renderBal();renderRm();renderDrvBar();renderFleet();if(document.activeElement?.id!=="talkIn")renderTalk();$("sosLbl").textContent=L().sos;$("discoBtn").hidden=$("quickRow").hidden=!(isAdult&&db&&canWrite&&fam());$("discoLbl").textContent=isTh()?"คืนนี้ปาร์ตี้":"Time to rage";$("bringBtn").hidden=!(isAdult&&db&&canWrite&&fam());$("bringLbl").textContent=L().bring||"Bring me";renderReqs();renderAlert();renderSheet();renderHead();renderSync();renderPlanner();renderClock();renderDaySum();renderTicket();renderUpcoming();renderPlaces();renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()}
 
 /* ---------- translation ---------- */
 async function translate(names,note){const fb={stops:names.map(()=>""),note:""};if(!sample||(!names.some(Boolean)&&!note))return fb;
@@ -1288,7 +1424,7 @@ let editPid="",placeIcon="";
 function paintPicker(){$("pIcons").innerHTML=`<button type="button" data-picon="" aria-pressed="${!placeIcon}" style="font:700 12px Anuphan">Auto</button>`+ICON_LIB.map(ic=>`<button type="button" data-picon="${ic}" aria-pressed="${ic===placeIcon}">${icon(ic)}</button>`).join("")}
 $("pIcons").addEventListener("click",e=>{const b=e.target.closest("[data-picon]");if(b){placeIcon=b.dataset.picon;paintPicker()}});
 function editPlace(id){const p=places[id];if(!p)return;editPid=id;placeIcon=ICON_LIB.includes(p.badge?.icon)?p.badge.icon:"";$("pName").value=p.name||"";$("pAddr").value=p.link||p.address||"";$("pTel").value=p.phone||"";$("pPic").value="";
-  paintPicker();$("addWrap").open=true;$("addSum").textContent="✎ Editing: "+p.name;$("pSave").textContent="Update place";$("pName").focus();$("addWrap").scrollIntoView({behavior:"smooth",block:"center"})}
+  paintPicker();$("addWrap").open=true;$("addSum").textContent="✎ Editing: "+p.name;$("pSave").textContent="Update place";$("pName").focus();showAt("addWrap",{behavior:"smooth",block:"center"})}
 $("pCancel").addEventListener("click",()=>{resetPlaceForm();$("addWrap").open=false});
 function resetPlaceForm(){editPid="";placeIcon="";["pName","pAddr","pTel","pPic"].forEach(i=>$(i).value="");paintPicker();$("addSum").textContent=L().addSum;$("pSave").textContent=L().plSave}
 $("plForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const name=$("pName").value.trim(),addr=$("pAddr").value.trim();if(!name||!addr)return;
@@ -1359,11 +1495,11 @@ document.addEventListener("input",e=>{if(e.target.id!=="msgBox")return;draft=e.t
 document.addEventListener("click",e=>{const b=e.target.closest("[data-send]");if(!b)return;const v=b.dataset.send;sendCtx=v==="trip"?{kind:"trip"}:{kind:"req",id:v.slice(4)};editContact="";draft="";draftFor="";openSheet("send")});
 function thaiText(t){return cuteTrip(t,"th")}
 document.addEventListener("click",async e=>{
-  const d=e.target.closest("[data-d]");if(d){sel=d.dataset.d;editing=false;replyOpen=false;plan=null;render();if(d.classList.contains("item"))setTimeout(()=>$("ticket").scrollIntoView({behavior:"smooth",block:"start"}),30);return}
+  const d=e.target.closest("[data-d]");if(d){sel=d.dataset.d;editing=false;replyOpen=false;plan=null;if(d.closest("#paySum,#hoursSum")){sumMode="day";goTab("money",d.closest("#paySum")?"sum":"hours",true)}else if(d.closest("#nowBox"))goTab("trips",0,true);render();if(d.classList.contains("item"))setTimeout(()=>showAt("ticket",{behavior:"smooth",block:"start"}),30);return}
   const pe=e.target.closest("[data-pedit]");if(pe){closeSheet();editPlace(pe.dataset.pedit);return}
   const pd=e.target.closest("[data-pdel]");if(pd&&db){closeSheet();try{await db.doc("places/"+pd.dataset.pdel).delete()}catch(err){}return}
   const a=e.target.closest("[data-a]");if(!a)return;const t=trips[sel],act=a.dataset.a;
-  if(act==="edit"){editing=true;plan=null;render();scrollTo({top:0,behavior:"smooth"});return}
+  if(act==="edit"){goTab("trips",0,true);editing=true;plan=null;render();scrollTo({top:0,behavior:"smooth"});return}
   if(act==="copy"){const txt=thaiText(t);try{await navigator.clipboard.writeText(txt);toast(L().copied)}catch(err){toast(txt)}return}
   if(act==="reply"){replyOpen=!replyOpen;renderTicket();return}
   if(!db||!t)return;
@@ -1406,13 +1542,13 @@ async function rollReady(src){const d=typeof src==="string"?rollParse(src):{...s
   if(!hit&&sample&&!d.nameTh){if(TH_RE.test(d.name))d.nameTh=d.name;if(TH_RE.test(d.address||""))d.addressTh=d.address;
     if(!d.nameTh||(d.address&&!d.addressTh)){const tr=await translate([d.nameTh?"":d.name,d.addressTh?"":(d.address||"")],"");d.nameTh=d.nameTh||tr.stops[0]||"";d.addressTh=d.addressTh||tr.stops[1]||""}}
   if(d.note&&!d.noteTh){if(TH_RE.test(d.note))d.noteTh=d.note;else if(sample)d.noteTh=(await translate([],d.note)).note||""}
-  d.id="m"+Date.now().toString(36);rollBusy=false;roll={step:"ok",text:"",d,msg:rollMsg(d),res:null};renderRoll(true);$("rollBox").scrollIntoView({block:"start"})}
-function renderRoll(force){const el=$("rollBox");if(!el)return;if(!(db&&canWrite&&fam()&&isAdult)){el.hidden=true;rollTuck();return}
+  d.id="m"+Date.now().toString(36);rollBusy=false;roll={step:"ok",text:"",d,msg:rollMsg(d),res:null};renderRoll(true);showAt("rollBox",{block:"start"})}
+function renderRoll(force){const el=$("rollBox");if(!el)return;if(!(db&&canWrite&&fam()&&isAdult)){el.hidden=true;return}
   if(!force&&!el.hidden&&(rollBusy||rollRec||el.contains(document.activeElement)))return;
-  const th=isTh(),n=esc(drvInfo(drv).name),keep=$("rollIn")?.value;el.hidden=false;requestAnimationFrame(rollTuck);
-  if(roll.step==="in"){el.innerHTML=`${rollSky("HEY, LET'S ROLL!")}
-    <textarea id="rollIn" style="min-height:80px;font-size:18px" aria-label="${th?"ไปไหน":"Where to"}" placeholder="${th?"จะไปไหน? พิมพ์ชื่อ ที่อยู่ หรือลิงก์แผนที่":"Where to? A name, an address or a map link"}">${esc(force?roll.text:(keep??roll.text))}</textarea>
-    <div class="rr"><button class="rb${rollRec?" on":""}" type="button" data-roll="mic">${rollRec?"■ "+(th?"หยุด":"Stop"):"🎤 "+(th?"พูด":"Say it")}</button><button class="rb" type="button" data-roll="paste">📋 ${th?"วาง":"Paste"}</button><button class="rb next" type="button" data-roll="ready" ${rollBusy?"disabled":""}>${rollBusy?"…":(th?"ต่อไป":"Next")+" ➜"}</button></div>`;return}
+  const th=isTh(),n=esc(drvInfo(drv).name),keep=$("rollIn")?.value;el.hidden=false;
+  if(roll.step==="in"){el.innerHTML=`<h2>${th?"Hey, let's roll! ไปไหนดี?":"Hey, let's roll! Where to?"}</h2>
+    <div class="rin"><textarea id="rollIn" rows="1" aria-label="${th?"ไปไหน":"Where to"}" placeholder="${th?"ชื่อ ที่อยู่ หรือลิงก์":"Name, address or map link"}">${esc(force?roll.text:(keep??roll.text))}</textarea><button class="rb${rollRec?" on":""}" type="button" data-roll="mic" aria-label="${rollRec?(th?"หยุด":"Stop"):(th?"พูด":"Say it")}">${rollRec?"■":'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'}</button></div>
+    <div class="rr"><button class="rb" type="button" data-roll="paste">${th?"วาง":"Paste"}</button><button class="rb next" type="button" data-roll="ready" ${rollBusy?"disabled":""}>${rollBusy?"…":(th?"ต่อไป":"Next")}</button></div>`;return}
   const d=roll.d;
   if(roll.step==="ok"){el.innerHTML=`<h2>📍 ${esc(th?(d.nameTh||d.name):d.name)}</h2>
     <p>${d.isNew?(th?"ที่ใหม่ จะบันทึกไว้ในสถานที่ของเรา":"New place. It gets saved in your places."):(th?"อยู่ในสถานที่ที่บันทึกแล้ว":"Already in your saved places.")}</p>
@@ -1427,10 +1563,6 @@ function renderRoll(force){const el=$("rollBox");if(!el)return;if(!(db&&canWrite
     ${r.ok?"":`<button class="rgo" type="button" data-roll="go">${th?"ลองอีกครั้ง":"Try again"}</button>`}
     <div class="rr"><a class="rb line" href="${esc(isPhone?"line://msg/text/"+encodeURIComponent(roll.msg):lineHref(roll.msg))}"${isPhone?"":' target="_blank" rel="noopener"'}>💬 ${th?"ส่งทาง LINE ด้วย":"Send on LINE too"}</a><button class="rb" type="button" data-roll="copy">📋 ${th?"คัดลอก":"Copy"}</button></div>
     <button class="rb" type="button" data-roll="new">🛞 ${th?"ไปที่อื่นอีก":"Roll somewhere else"}</button>`}
-const rollSky=t=>`<div class="rsky" role="heading" aria-level="2"><i class="s"></i><svg class="p" style="left:0" viewBox="0 0 68 100" aria-hidden="true"><use href="#palm"/></svg><svg class="p" style="right:0" viewBox="0 0 68 100" aria-hidden="true"><use href="#palm"/></svg><span class="hwy">${t}<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 17 7M8 5.5h10.5V16" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="square"/></svg></span></div>`;
-/* the floating round buttons step aside while they would cover the card */
-function rollTuck(){const rs=["rollBox","rideBox","rollLog"].map($).filter(c=>c&&!c.hidden).map(c=>c.getBoundingClientRect());document.querySelectorAll(".bring,.disco").forEach(b=>{const q=b.getBoundingClientRect();b.classList.toggle("tuck",q.width>0&&rs.some(r=>r.bottom+6>q.top&&r.top<q.bottom))})}
-let rollRaf=0;["scroll","resize"].forEach(ev=>window.addEventListener(ev,()=>{if(!rollRaf)rollRaf=requestAnimationFrame(()=>{rollRaf=0;rollTuck()})},{passive:true}));
 function rollHonk(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A();[[0,.13],[.2,.26]].forEach(([at,len])=>[392,494].forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.05,c.currentTime+at);g.gain.setValueAtTime(0,c.currentTime+at+len);o.connect(g).connect(c.destination);o.start(c.currentTime+at);o.stop(c.currentTime+at+len+.02)}));setTimeout(()=>c.close(),900)}catch(e){}try{navigator.vibrate?.([80,60,160])}catch(e){}}
 function rollShow(name){return new Promise(done=>{const o=document.createElement("div");o.className="rollshow";o.setAttribute("aria-hidden","true");
   o.innerHTML=`<div class="sun"></div><div class="dash"></div><div class="palms">${'<svg viewBox="0 0 68 100" preserveAspectRatio="xMidYMax meet"><use href="#palm"/></svg>'.repeat(8)}</div><div class="post" style="left:9%"></div><div class="post" style="right:9%"></div><div class="sign"><div class="hwy"><span class="tab">${esc(new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}).toUpperCase())}</span><b>LET'S ROLL!</b><span class="to">${esc(name)}</span><svg class="dn" viewBox="0 0 24 24"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="square"/></svg></div></div>${[38,30,22,46].map((x,i)=>`<i class="puff" style="left:${x}%;animation-delay:${1.2+i*.16}s">💨</i>`).join("")}<div class="car"><svg viewBox="0 0 64 36"><use href="#car"/></svg></div>`;
@@ -1469,7 +1601,7 @@ const ridesTo=(pid,name)=>rideMine().filter(([,r])=>rideMin(r)!=null&&(pid?r.pla
 function lastHtml(pid,name){const l=ridesTo(pid,name);if(!l.length||!isAdult)return"";const th=isTh(),r=l[0][1],ms=l.slice(0,5).map(([,x])=>rideMin(x)),avg=Math.round(ms.reduce((a,b)=>a+b,0)/ms.length);
   return `<div class="last"><b>⏱ ${th?"ครั้งที่แล้วใช้เวลา ":"Last time it took "}${esc(durTxt(rideMin(r)))}</b><span>${esc(rollWhen(r.startedAt))}${r.why?" · "+esc(r.why):""}</span>${ms.length>1?`<span>${th?"เฉลี่ย ":"Usually about "}${esc(durTxt(avg))} (${ms.length}${th?" ครั้งล่าสุด":" trips"})</span>`:""}</div>`}
 function renderRide(){const el=$("rideBox");if(!el)return;const th=isTh(),bud=!fam(),boss=fam()&&isAdult,o=db&&canWrite&&(bud||boss)?openRides()[0]:null;
-  if(!o){el.hidden=true;el.innerHTML="";el.dataset.sig="";renderPop(null);renderLog();rollTuck();return}
+  if(!o){el.hidden=true;el.innerHTML="";el.dataset.sig="";renderPop(null);renderLog();return}
   const [id,r]=o,nm=th?(r.nameTh||r.name):r.name,sig=JSON.stringify([id,{...r,why:""},th,bud,drvInfo(drv).name]);
   if(el.dataset.sig!==sig&&!(el.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")){el.dataset.sig=sig;el.hidden=false;
     el.innerHTML=`<h2>🚗 ${th?"กำลังไป ":"On the way to "}${esc(nm)}</h2><div class="t" data-ride="${Date.parse(r.startedAt)}">${hms(Date.now()-Date.parse(r.startedAt))}</div>
@@ -1478,7 +1610,7 @@ function renderRide(){const el=$("rideBox");if(!el)return;const th=isTh(),bud=!f
      ${boss?`<label style="font-weight:700;font-size:15px;color:#1b2140">${th?"ไปทำไม? (ไม่บังคับ)":"Why are we going? (optional)"}<input data-ridewhy="${esc(id)}" value="${esc(r.why||"")}" placeholder="${th?"เช่น ไปดูตู้เย็น":"e.g. Look at the freezers"}"></label>`:""}
      <div class="r2"${boss?"":' style="grid-template-columns:1fr"'}>${isUrl(r.map||"")?`<a href="${esc(r.map)}" target="_blank" rel="noopener">🗺 ${th?"เปิดแผนที่":"Open the map"}</a>`:""}${boss?`<button type="button" data-rideno="${esc(id)}">✕ ${th?"ไม่ได้ไปแล้ว":"Not going"}</button>`:""}</div>`}
   else{const w=el.querySelector("[data-ridewhy]");if(w&&w!==document.activeElement&&w.value!==(r.why||""))w.value=r.why||""}
-  renderPop(bud&&!r.seenAt?o:null);renderLog();rollTuck()}
+  renderPop(bud&&!r.seenAt?o:null);renderLog()}
 function renderPop(o){let el=$("ridePop");if(!o){el?.remove();return}const [id,r]=o,key=id+"|"+(msgs[id]?.textTh||"");if(el&&el.dataset.k===key)return;el?.remove();
   el=document.createElement("div");el.id="ridePop";el.className="ridepop";el.dataset.k=key;el.setAttribute("role","dialog");el.setAttribute("aria-label","Let's Roll");
   el.innerHTML=`<div class="hwy"><span class="tab">${esc(hmOf(r.startedAt))}</span>LET'S ROLL!<span class="to">${esc(r.nameTh||r.name)}</span></div>
@@ -1492,7 +1624,7 @@ function renderLog(){const el=$("rollLog");if(!el)return;const l=rideMine().filt
     ${logEdit===id?`<div class="ed"><label>${th?"ไปทำไม":"Why we went"}<input id="leWhy" value="${esc(r.why||"")}"></label><div class="g"><label>${th?"ออก":"Left"}<input type="time" id="leOut" value="${hmOf(r.startedAt)}"></label><label>${th?"ถึง":"Got there"}<input type="time" id="leIn" value="${r.arrivedAt?hmOf(r.arrivedAt):""}"></label></div>
       <div class="g"><button type="button" data-logsave="${esc(id)}" style="background:#00683a;color:#fff;border-color:#00683a">✓ ${th?"บันทึก":"Save"}</button><button type="button" data-loghide="${esc(id)}">${th?"เอาออกจากรายการ":"Take off the list"}</button></div></div>`:""}`}).join("")}
    ${l.length>logShow?`<button type="button" class="row1" data-logmore="1"><b>${th?"ดูเพิ่ม":"Show more"}</b></button>`:""}</details>`}
-document.addEventListener("toggle",e=>{if(e.target.id==="rollLogD"){logOpen=e.target.open;requestAnimationFrame(rollTuck)}},true);
+document.addEventListener("toggle",e=>{if(e.target.id==="rollLogD"){logOpen=e.target.open;}},true);
 setInterval(()=>document.querySelectorAll("[data-ride]").forEach(e=>{e.textContent=hms(Date.now()-(+e.dataset.ride))}),1000);
 document.addEventListener("change",async e=>{const i=e.target.closest?.("[data-ridewhy]");if(!i||!db)return;try{await db.doc("rolls/"+i.dataset.ridewhy).update({why:i.value.trim()});toast(isTh()?"บันทึกแล้ว ✓":"Noted ✓")}catch(err){toast(L().ro)}});
 document.addEventListener("click",async e=>{const q=k=>e.target.closest?.("["+k+"]"),th=isTh();let b;if(!db)return;try{
@@ -1500,12 +1632,12 @@ document.addEventListener("click",async e=>{const q=k=>e.target.closest?.("["+k+
     const at=new Date().toISOString();await db.doc("rolls/"+id).update({arrivedAt:at,arrivedBy:whoAmI(),...(w?{why:w.value.trim()}:{})});if(roll.step==="done"){roll={step:"in",text:"",d:null,msg:"",res:null};renderRoll(true)}
     toast((th?"ถึงแล้ว ใช้เวลา ":"Here! It took ")+durTxt(rideMin({...r,arrivedAt:at})));return}
   if(b=q("data-rideno")){if(!b.dataset.sure){b.dataset.sure="1";b.textContent=th?"กดอีกครั้ง":"Tap again";return}await db.doc("rolls/"+b.dataset.rideno).update({cancelled:true,cancelledAt:new Date().toISOString()});return}
-  if(b=q("data-rideseen")){b.disabled=true;await db.doc("rolls/"+b.dataset.rideseen).update({seenAt:new Date().toISOString()});return}
+  if(b=q("data-rideseen")){b.disabled=true;await db.doc("rolls/"+b.dataset.rideseen).update({seenAt:new Date().toISOString()});markRead([b.dataset.rideseen]);return}
   if(b=q("data-logrow")){logEdit=logEdit===b.dataset.logrow?"":b.dataset.logrow;renderLog();return}
   if(q("data-logmore")){logShow+=20;renderLog();return}
   if(b=q("data-loghide")){if(!b.dataset.sure){b.dataset.sure="1";b.textContent=th?"กดอีกครั้ง":"Tap again";return}logEdit="";await db.doc("rolls/"+b.dataset.loghide).update({cancelled:true,cancelledAt:new Date().toISOString()});return}
   if(b=q("data-logsave")){const id=b.dataset.logsave,r=rollsAll[id],o=$("leOut").value,i=$("leIn").value;if(!r)return;const on=(hm,old)=>{const d=new Date(r.startedAt),[h,m]=hm.split(":").map(Number);if(old&&hmOf(old)===hm)return new Date(old);d.setHours(h,m,0,0);return d};
-    const s0=o?on(o,r.startedAt):new Date(r.startedAt),up={why:$("leWhy").value.trim(),startedAt:s0.toISOString(),date:ymd(s0),editedAt:new Date().toISOString()};
+    const s0=o?on(o,r.startedAt):new Date(r.startedAt),_=i&&hmOf(r.arrivedAt)!==i&&s0.setSeconds(0,0),up={why:$("leWhy").value.trim(),startedAt:s0.toISOString(),date:ymd(s0),editedAt:new Date().toISOString()};
     if(i){const a=on(i,r.arrivedAt);if(a<s0)a.setDate(a.getDate()+1);up.arrivedAt=a.toISOString();up.noTime=false}else if(r.arrivedAt){up.arrivedAt="";up.noTime=true}
     logEdit="";document.activeElement?.blur();await db.doc("rolls/"+id).update(up);renderLog();toast(th?"บันทึกแล้ว ✓":"Saved ✓")}
  }catch(err){if(b)b.disabled=false;toast(L().ro)}});
@@ -1527,6 +1659,8 @@ $("rollBox").addEventListener("click",async e=>{const b=e.target.closest("[data-
     rec.onend=()=>{rollRec=null;roll.text=txt;renderRoll(true);if(txt.trim())rollReady(txt);else if(bad)toast(th?"ไมค์ใช้ไม่ได้":"Microphone not available")};
     try{rollRec=rec;rec.start();renderRoll(true)}catch(err){rollRec=null;renderRoll(true);toast(th?"ไมค์ใช้ไม่ได้":"Microphone not available")}}});
 
+function renderSync(){const b=$("syncBar"),y=window.lrSync;if(!y||y.ok){b.hidden=true;return}b.hidden=false;const th=isTh();b.innerHTML=(y.at?(th?"โหลดข้อมูลใหม่ไม่ได้ ตัวเลขนี้มาจาก ":"Couldn't refresh. These numbers are from ")+esc(whenTxt(y.at))+".":(th?"ยังโหลดข้อมูลไม่ได้":"Couldn't load your records yet. They're still saved."))+`<button type="button" data-resync>${th?"ลองใหม่":"Try again"}</button>`}
+window.addEventListener("lr-sync",()=>{renderSync();if(db)renderBal()});document.addEventListener("click",e=>{const b=e.target.closest("[data-resync]");if(b){b.disabled=true;window.lrSync?.again?.()}});
 render();
 (async()=>{
   const user=await claude.use("user");
@@ -1546,8 +1680,8 @@ render();
   db.doc("settings/buddy").onSnapshot(d=>{buddyPin=d.exists&&d.data().pin?String(d.data().pin):null},()=>{});
   if(window.lrLine)db.collection("linefollowers").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.userId)o[x.id]=v});lineFollowers=o;if(sheetOpen&&sheetKind==="send"&&editContact)renderSheet()},()=>{});
   db.collection("visits").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at&&v.lat!=null)o[x.id]=v});visitsAll=o;rebuild();renderRm();renderHead();renderDaySum();renderClock();if(!$("prodBox").contains(document.activeElement))renderProd();if(!$("dropBox").contains(document.activeElement))renderDrop()},()=>{});
-  db.collection("msgs").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});msgs=o;renderRide();if(document.activeElement?.id!=="talkIn"||!recog)renderTalk()},()=>{});
-  db.collection("rolls").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.startedAt)o[x.id]=v});rollsAll=o;renderRide()},()=>{});
+  db.collection("msgs").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});msgs=o;renderRide();renderNow();renderFront();if(document.activeElement?.id!=="talkIn"||!recog)renderTalk()},()=>{});
+  db.collection("rolls").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.startedAt)o[x.id]=v});rollsAll=o;renderRide();renderFront()},()=>{});
   db.collection("notes").onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.at)o[x.id]=v});notes=o;if(!document.activeElement||document.activeElement.id!=="nText")renderNotes()},()=>{});
   const payRender=()=>{rebuild();renderPay();renderBal();renderRm();renderDaySum();renderClock()};
   db.collection("pay").onSnapshot(snap=>{const keep=payAll.buddy;payAll={};snap.docs.forEach(x=>{payAll[x.id]=x.data()});if(keep)payAll.buddy=keep;payRender()},()=>{});

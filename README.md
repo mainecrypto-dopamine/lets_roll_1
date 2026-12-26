@@ -89,3 +89,10 @@ The yellow card at the top of the owner's screen takes a place by voice, typing 
 A link can fill the card in without sending anything: `https://YOUR-APP/#roll=House+of+Strains`, or `#roll=1.` followed by base64url JSON with `n` name, `nt` Thai name, `a` address, `at` Thai address, `ll` "lat,lng", `no` note, `not` Thai note.
 
 **Trip record:** the tap also starts a clock (`rolls/<message id>` in the same `docs` table, no new SQL). The driver's app pops the address up full screen. Either phone taps **We're here** to stop the clock. The owner can add why, fix the times under **Where we went**, and sees how long the same place took last time. No location is read.
+
+## Five screens and what needs a yes (added 26 Dec 2026)
+
+- One long page became five screens: Today, Trips, Money, Chat, More. Sections carry `data-tab` (and `data-sub`), and `goTab()` / `showAt()` move between them.
+- Whatever the other side sent opens in front the moment the app opens, is opened again, or it arrives (`renderFront`): requests to change, remove or cancel, a trip the driver can't make, and unread messages. "Later" leaves a line on Today.
+- The buddy's edits to something already written down are kept on the record as `edReq` until the owner says OK. Filling in a blank, or fixing his own entry within 10 minutes, goes straight in.
+- `loadAll()` reads every page of records (Supabase returns at most 1,000 rows at a time), never replaces records with an empty answer, and the app says when it couldn't refresh.

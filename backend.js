@@ -24,17 +24,37 @@
   }
   function emit() { listeners.forEach(l => { try { l(); } catch (e) { console.error(e); } }); }
 
-  async function loadAll() {
-    const { data, error } = await sb.from("docs").select("path,data");
-    if (error) throw error;
-    cache.clear();
-    data.forEach(r => cache.set(r.path, r.data));
-    loaded = true;
-    emit();
+  // Supabase hands back at most 1,000 rows at a time, so read page by page until every record is here.
+  async function readAll() {
+    const rows = [];
+    for (;;) {
+      const { data, error, count } = await sb.from("docs").select("path,data", { count: "exact" }).order("path").range(rows.length, rows.length + 999);
+      if (error) throw error;
+      rows.push(...data);
+      if (!data.length || rows.length >= (count ?? 0)) return rows;
+    }
+  }
+  // window.lrSync tells the app how fresh its numbers are; it says so on screen when a refresh fails.
+  const sync = window.lrSync = { at: "", ok: true, again: async () => { await sb.auth.refreshSession?.().catch(() => {}); return loadAll().catch(() => {}); } };
+  const told = ok => { sync.ok = ok; if (ok) sync.at = new Date().toISOString(); dispatchEvent(new Event("lr-sync")); };
+  let loading = null, changes = 0;
+  function loadAll() {
+    return loading ||= (async () => {
+      try {
+        let rows, seen, tries = 0;
+        do { seen = changes; rows = await readAll(); } while (seen !== changes && ++tries < 3);   // something changed while reading: read again
+        if (!rows.length && cache.size) throw new Error("Nothing came back");                     // a lapsed sign-in reads as empty: keep what we have and say so
+        cache.clear();
+        rows.forEach(r => cache.set(r.path, r.data));
+        loaded = true;
+        emit(); told(true);
+      } catch (e) { told(false); throw e; } finally { loading = null; }
+    })();
   }
   function goLive() {
     sb.channel("docs-live")
       .on("postgres_changes", { event: "*", schema: "public", table: "docs" }, p => {
+        changes++;
         if (p.eventType === "DELETE") cache.delete(p.old.path);
         else cache.set(p.new.path, p.new.data);
         emit();
@@ -47,12 +67,12 @@
 
   const fail = e => { throw { code: "invalid_argument", message: (e && e.message) || "Not allowed" }; };
   async function write(path, data) {
-    cache.set(path, clone(data)); emit();
+    changes++; cache.set(path, clone(data)); emit();
     const { error } = await sb.from("docs").upsert({ path, coll: collOf(path), data, updated_at: new Date().toISOString() });
     if (error) { await loadAll().catch(() => {}); fail(error); }
   }
   async function remove(path) {
-    cache.delete(path); emit();
+    changes++; cache.delete(path); emit();
     const { error } = await sb.from("docs").delete().eq("path", path);
     if (error) { await loadAll().catch(() => {}); fail(error); }
   }
@@ -113,27 +133,28 @@
   let resolveReady;
   const readyP = new Promise(r => (resolveReady = r));
   function gate(html) {
+    document.body.classList.add("lr-out");
     let el = document.getElementById("lrGate");
     if (!el) {
       el = document.createElement("div"); el.id = "lrGate";
-      el.style.cssText = "position:fixed;inset:0;z-index:50;background:#141416;color:#fff;display:grid;place-items:center;padding:24px;font:16px/1.5 Anuphan,system-ui,sans-serif";
+      el.style.cssText = "position:fixed;inset:0;z-index:50;background:linear-gradient(#ffc27a,#ffe7ad 38%,#fff 38.2%);color:#1b2140;display:grid;place-items:center;overflow:auto;padding:24px;font:16px/1.5 Anuphan,system-ui,sans-serif";
       document.body.appendChild(el);
     }
-    el.innerHTML = `<div style="width:min(100%,380px);display:grid;gap:14px;text-align:center">
-      <img src="icons/icon-192.png" alt="" width="88" height="88" style="justify-self:center;border-radius:24px">
-      <div style="font:700 30px Mali,Anuphan,sans-serif">Let's <span style="color:#ffcc00">Roll</span></div>${html}</div>`;
+    el.innerHTML = `<div style="width:min(100%,380px);display:grid;gap:14px;text-align:center;background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 18px 50px -18px rgba(60,30,80,.45)">
+      <span class="hwy" style="justify-self:center;margin:4px">Let's Roll</span>${html}</div>`;
     return el;
   }
-  const inp = "width:100%;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid #333;background:#1f1f23;color:#fff;box-sizing:border-box";
-  const btn = "min-height:52px;border:0;border-radius:14px;background:#ffcc00;color:#111;font:700 18px Anuphan,sans-serif;cursor:pointer";
+  const inp = "width:100%;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid #1b2140;background:#fff;color:#1b2140;box-sizing:border-box";
+  const btn = "min-height:52px;border:0;border-radius:14px;background:#00683a;color:#fff;font:700 18px Anuphan,sans-serif;cursor:pointer";
   function showEmail(msg) {
-    const el = gate(`<p style="margin:0;color:#c9c9cf">Sign in · เข้าสู่ระบบ</p>
-      ${cfg.googleSignIn ? `<button id="lrGoogle" style="${btn};background:#fff;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
-      <p style="margin:0;color:#8a8a92">or use your email · หรือใช้อีเมล</p>` : ""}
+    const el = gate(`<p style="margin:0;font-size:18px;font-weight:700">Sign in to see your trips and money<br>เข้าสู่ระบบเพื่อดูทริปและเงิน</p>
+      <p style="margin:0;color:#3a3f5c">Your records are saved. They show once you're in.</p>
+      ${cfg.googleSignIn ? `<button id="lrGoogle" style="${btn};background:#fff;color:#1b2140;border:2px solid #1b2140;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+      <p style="margin:0;color:#4b5270">or use your email · หรือใช้อีเมล</p>` : ""}
       <input id="lrEmail" type="email" autocomplete="email" placeholder="you@gmail.com" style="${inp}">
       <button id="lrEnter" style="${btn}">Enter · เข้า</button>
-      <button id="lrSend" style="background:none;border:0;color:#c9c9cf;cursor:pointer;font-size:15px">Owner? Send me a code</button>
-      <button id="lrPw" style="background:none;border:0;color:#c9c9cf;cursor:pointer;font-size:15px">Use a password · ใช้รหัสผ่าน</button><p id="lrMsg" style="margin:0;color:#ff8592;min-height:1.5em">${msg || ""}</p>`);
+      <button id="lrSend" style="background:none;border:0;color:#3a3f5c;cursor:pointer;font-size:15px">Owner? Send me a code</button>
+      <button id="lrPw" style="background:none;border:0;color:#3a3f5c;cursor:pointer;font-size:15px">Use a password · ใช้รหัสผ่าน</button><p id="lrMsg" style="margin:0;color:#b3192c;min-height:1.5em">${msg || ""}</p>`);
     el.querySelector("#lrGoogle")?.addEventListener("click", () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }));
     el.querySelector("#lrEnter").onclick = async () => {
       const email = el.querySelector("#lrEmail").value.trim(), msg = el.querySelector("#lrMsg"), b = el.querySelector("#lrEnter");
@@ -172,13 +193,13 @@
     };
   }
   function showPassword(email) {
-    const el = gate(`<p style="margin:0;color:#c9c9cf">Email and password · อีเมลและรหัสผ่าน</p>
+    const el = gate(`<p style="margin:0;color:#3a3f5c">Email and password · อีเมลและรหัสผ่าน</p>
       <input id="lrEmail" type="email" autocomplete="email" placeholder="you@gmail.com" value="${(email || "").replace(/[<>&"]/g, "")}" style="${inp}">
       <input id="lrPass" type="password" autocomplete="current-password" placeholder="Password · รหัสผ่าน (6+)" style="${inp}">
       <button id="lrIn" style="${btn}">Sign in · เข้าสู่ระบบ</button>
-      <button id="lrNew" style="${btn};background:#2a2a30;color:#fff">First time? Create my password · สร้างรหัสผ่าน</button>
-      <button id="lrBack" style="background:none;border:0;color:#c9c9cf;cursor:pointer">Use an email code instead</button>
-      <p id="lrMsg" style="margin:0;color:#ff8592;min-height:1.5em"></p>`);
+      <button id="lrNew" style="${btn};background:#e6f4ec;color:#00522d">First time? Create my password · สร้างรหัสผ่าน</button>
+      <button id="lrBack" style="background:none;border:0;color:#3a3f5c;cursor:pointer">Use an email code instead</button>
+      <p id="lrMsg" style="margin:0;color:#b3192c;min-height:1.5em"></p>`);
     const v = () => ({ email: el.querySelector("#lrEmail").value.trim(), password: el.querySelector("#lrPass").value });
     const msg = t => (el.querySelector("#lrMsg").textContent = t);
     el.querySelector("#lrBack").onclick = () => showEmail();
@@ -196,10 +217,10 @@
     };
   }
   function showCode(email) {
-    const el = gate(`<p style="margin:0;color:#c9c9cf">We emailed <b>${email.replace(/[<>&"]/g, "")}</b>.<br>Type the code, or tap the link in the email.</p>
+    const el = gate(`<p style="margin:0;color:#3a3f5c">We emailed <b>${email.replace(/[<>&"]/g, "")}</b>.<br>Type the code, or tap the link in the email.</p>
       <input id="lrCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456" style="${inp};text-align:center;letter-spacing:.3em;font-size:24px">
-      <button id="lrGo" style="${btn}">Let's Roll</button><button id="lrBack" style="background:none;border:0;color:#c9c9cf;cursor:pointer">Use a different email</button>
-      <p id="lrMsg" style="margin:0;color:#ff8592;min-height:1.5em"></p>`);
+      <button id="lrGo" style="${btn}">Let's Roll</button><button id="lrBack" style="background:none;border:0;color:#3a3f5c;cursor:pointer">Use a different email</button>
+      <p id="lrMsg" style="margin:0;color:#b3192c;min-height:1.5em"></p>`);
     el.querySelector("#lrBack").onclick = () => showEmail();
     el.querySelector("#lrGo").onclick = async () => {
       const token = el.querySelector("#lrCode").value.trim();
@@ -218,13 +239,13 @@
     if (!s) { showEmail(); return; }
     const { data } = await sb.from("members").select("email,role,name").ilike("email", s.user.email).maybeSingle();
     if (!data) {
-      const el = gate(`<p style="margin:0;color:#c9c9cf">${s.user.email} isn't on the team yet.<br>Ask the owner to add you.</p><button id="lrOut" style="${btn}">Sign out</button>`);
+      const el = gate(`<p style="margin:0;color:#3a3f5c">${s.user.email} isn't on the team yet.<br>Ask the owner to add you.</p><button id="lrOut" style="${btn}">Sign out</button>`);
       el.querySelector("#lrOut").onclick = () => sb.auth.signOut();
       return;
     }
     member = data;
     window.lrMember = data;
-    document.getElementById("lrGate")?.remove();
+    document.getElementById("lrGate")?.remove(); document.body.classList.remove("lr-out");
     if (!loaded) { goLive(); await loadAll().catch(console.error); }
     resolveReady();
   }
@@ -253,7 +274,7 @@
   window.lrSignOut = () => sb && sb.auth.signOut().then(() => location.reload());
 
   document.addEventListener("DOMContentLoaded", () => {
-    if (!sb) { gate(`<p style="margin:0;color:#ff8592">Setup needed: add your Supabase URL and key to <b>config.js</b>.</p>`); return; }
+    if (!sb) { gate(`<p style="margin:0;color:#b3192c">Setup needed: add your Supabase URL and key to <b>config.js</b>.</p>`); return; }
     sb.auth.getSession().then(({ data }) => admit(data.session));
     sb.auth.onAuthStateChange((ev, s) => { if (ev === "SIGNED_IN" && !member) admit(s); if (ev === "SIGNED_OUT") location.reload(); });
   });
