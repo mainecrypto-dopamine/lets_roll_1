@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png?v=4">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=4">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="vendor/supabase-2.119.0.js"></script>
 <script src="config.js"></script>
 <script src="backend.js"></script>
 <script src="install.js"></script>
@@ -590,6 +590,16 @@ const T={
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Pictures are kept inside the records, and phones refuse to open those as a page of their own. So a tapped picture opens here, big. */
+document.addEventListener("click",e=>{const a=e.target.closest?.('a[href^="data:image/"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();showPic(a.getAttribute("href"),(a.querySelector("img")?.alt||a.title||"").trim())},true);
+function showPic(src,name){document.getElementById("bigPic")?.remove();const th=document.documentElement.lang==="th",was=document.activeElement,o=document.createElement("div");o.id="bigPic";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",name||(th?"รูป":"Picture"));
+  o.style.cssText="position:fixed;inset:0;z-index:80;background:#fff;color:#1b2140;display:grid;grid-template-rows:auto minmax(0,1fr);font:16px/1.4 Anuphan,system-ui,sans-serif";
+  o.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid #dcdfd6"><span></span><button type="button" style="flex:none;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:#1b2140;color:#fff;font:700 17px Anuphan,system-ui,sans-serif;cursor:pointer"></button></div><div data-z style="overflow:auto;display:grid;padding:8px 8px calc(8px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch"><img style="margin:auto;max-width:100%;max-height:100%;cursor:zoom-in"></div>';
+  const [lab,btn,z,img]=[o.querySelector("span"),o.querySelector("button"),o.querySelector("[data-z]"),o.querySelector("img")],hint=th?"แตะรูปเพื่อขยาย":"Tap the picture to zoom";lab.textContent=hint;btn.textContent=th?"ปิด":"Close";img.alt=name;
+  const key=e=>{if(e.key==="Escape"){e.stopImmediatePropagation();shut()}},shut=()=>{o.remove();document.removeEventListener("keydown",key,true);was?.focus?.({preventScroll:true})};
+  img.onerror=()=>{img.remove();lab.textContent=th?"รูปนี้เปิดไม่ได้ ไฟล์อาจไม่สมบูรณ์":"This picture can't be opened. The saved file looks damaged."};
+  img.onclick=e=>{const big=img.dataset.big;const r=img.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;if(big){delete img.dataset.big;img.style.cssText="margin:auto;max-width:100%;max-height:100%;cursor:zoom-in"}else{img.dataset.big="1";img.style.cssText="margin:auto;max-width:none;width:"+Math.round(Math.max(r.width*2.2,z.clientWidth*1.6))+"px;cursor:zoom-out";z.scrollLeft=fx*img.offsetWidth-z.clientWidth/2;z.scrollTop=fy*img.offsetHeight-z.clientHeight/2}};
+  btn.onclick=shut;document.addEventListener("keydown",key,true);img.src=src;document.body.appendChild(o);btn.focus()}
 const isUrl=s=>/^https?:\/\//i.test(String(s).trim());
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};

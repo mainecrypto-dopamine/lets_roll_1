@@ -274,6 +274,7 @@
   window.lrSignOut = () => sb && sb.auth.signOut().then(() => location.reload());
 
   document.addEventListener("DOMContentLoaded", () => {
+    if (!sb && ready) { gate(`<p style="margin:0;color:#b3192c">Part of the app didn't load. Your records are safe.<br>โหลดแอปไม่ครบ ข้อมูลยังอยู่ครบ</p><button id="lrRe" style="${btn}">Try again · ลองใหม่</button>`).querySelector("#lrRe").onclick = () => location.reload(); return; }
     if (!sb) { gate(`<p style="margin:0;color:#b3192c">Setup needed: add your Supabase URL and key to <b>config.js</b>.</p>`); return; }
     sb.auth.getSession().then(({ data }) => admit(data.session));
     sb.auth.onAuthStateChange((ev, s) => { if (ev === "SIGNED_IN" && !member) admit(s); if (ev === "SIGNED_OUT") location.reload(); });
