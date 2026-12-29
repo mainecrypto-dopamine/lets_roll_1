@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Save my Let's Roll records</title>
+<link rel="icon" href="icons/icon-192.png">
+<!-- Reads every record once and puts it in a file on this device. It never writes, changes or deletes anything. White Ash LLC, December 29, 2026. -->
+<script src="vendor/supabase-2.119.0.js"></script>
+<script src="config.js"></script>
+<style>body{margin:0;background:#faf9f5;color:#1b2140;font:18px/1.5 system-ui,sans-serif}main{max-width:460px;margin:auto;padding:28px 20px;display:grid;gap:16px}h1{font-size:28px;line-height:1.2;margin:0}p{margin:0}button,a.b{display:grid;place-items:center;min-height:58px;border:2.5px solid #1b2140;border-radius:999px;background:#ffd04a;color:#1b2140;font:700 19px system-ui;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}[hidden]{display:none!important}</style>
+</head>
+<body><main>
+<h1>Save my records</h1>
+<p>Everything in Let's Roll goes into one file on this device. Nothing in Let's Roll changes.</p>
+<button id="go" type="button" disabled>Save my records</button>
+<p id="say" role="status">Checking that you're signed in</p>
+<a class="b" id="in" href="./" hidden>Sign in to Let's Roll</a>
+</main>
+<script>
+(async () => {
+  const $ = i => document.getElementById(i), say = s => { $('say').textContent = s }, c = window.LR_CONFIG || {}, sb = window.supabase?.createClient(c.supabaseUrl, c.supabaseAnonKey);
+  if (!sb) return say("Part of the page didn't load. Try again.");
+  const { data } = await sb.auth.getSession();
+  if (!data.session) { say('Sign in first, in this same browser, then open this page again.'); $('in').hidden = false; return }
+  say(''); $('go').disabled = false;
+  $('go').onclick = async () => {
+    $('go').disabled = true;
+    try {
+      const rows = []; let want = 0;
+      for (;;) { // 50 at a time, because receipts are big
+        const { data, error, count } = await sb.from('docs').select('path,data', { count: 'exact' }).order('path').range(rows.length, rows.length + 49);
+        if (error) throw error; want = count ?? 0; rows.push(...data); say(`Reading ${rows.length} of ${want}`); if (!data.length || rows.length >= want) break;
+      }
+      if (!rows.length) throw new Error('Nothing came back. Sign in to Let\'s Roll again, then try once more.');
+      if (rows.length < want || new Set(rows.map(r => r.path)).size !== rows.length) throw new Error('Something changed while reading. Try again.');
+      const keep = rows.filter(r => r.path !== 'settings/buddy'), day = new Date().toISOString().slice(0, 10); // the PIN stays out of the file
+      const f = new File([JSON.stringify({ app: 'lets-roll', made: new Date().toISOString(), count: keep.length, rows: keep })], `lets-roll-records-${day}.json`, { type: 'application/json' }), u = URL.createObjectURL(f), a = document.createElement('a');
+      a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+      say(`${keep.length} records are in ${f.name}, in your downloads. Keep it private.`);
+    } catch (e) { say(e?.message || 'That didn\'t work. Try again.') }
+    $('go').disabled = false;
+  };
+})();
+</script></body></html>
